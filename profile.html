@@ -308,9 +308,9 @@ if(h.startsWith("#")){
 e.preventDefault();
 const t=h.length>1&&document.getElementById(h.slice(1));
 if(t) t.scrollIntoView({behavior:"smooth"});
-}else if(/^[\w-]+\.html$/.test(h)){
+}else if(/^[\w-]+\.html$/.test(h) && window.parent !== window && typeof window.parent.openPage === "function"){
 e.preventDefault();
-parent.openPage(h);
+window.parent.openPage(h);
 }
 });
 </script>
