@@ -437,7 +437,7 @@ customerForm.style.display="block";
 container.innerHTML=cart.map((item,index)=>`
 <div class="cart-item">
 <div class="item-info">
-<h3>${escapeHTML(item.name)}</h3>
+<h3>${escapeHTML(item.name)}${item.color ? ` — اللون: ${escapeHTML(item.color)}` : ""}</h3>
 <p>${priceText(item)}</p>
 </div>
 
@@ -529,6 +529,7 @@ let message=
 
 cart.forEach(item=>{
 message+="- "+item.name+
+(item.color ? " | اللون: "+item.color : "")+
 " | الكمية: "+item.quantity+" | "+priceText(item)+"\n";
 });
 
