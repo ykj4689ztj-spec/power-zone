@@ -8,81 +8,324 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#101827;color:white;padding:18px;text-align:center}
-header h1{color:#facc15}
+body{font-family:Arial,sans-serif;background:#0e1f26;color:#e2eeeb}
+header{background:#102a3d;color:white;padding:18px;text-align:center}
+header h1{color:#7fcfb4}
 .container{max-width:900px;margin:35px auto;padding:15px}
-.product{background:white;padding:25px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #0001}
+.product{background:#17323a;padding:25px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #0001}
 .product .icon{font-size:55px}
 .product h2{margin:12px 0}
-.product p{color:#64748b;margin:10px}
-input{width:90px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;margin:15px}
-button{background:#facc15;color:#101827;border:0;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
-.back{display:inline-block;margin:20px;color:#101827;text-decoration:none}
+.product p{color:#a7bcbd;margin:10px}
+input{width:90px;padding:10px;border:1px solid #2b4a52;border-radius:7px;margin:15px}
+button{background:#7fcfb4;color:#0b1c26;border:0;padding:12px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+.back{display:inline-block;margin:20px;color:#e2eeeb;text-decoration:none}
+.product{margin-bottom:16px}
+.cart-link{background:#7fcfb4;padding:8px 14px;border-radius:8px;font-weight:bold}
+</style>
+<style>
+header.pz{display:block;position:sticky;top:0;z-index:100;margin:0;padding:10px 12px;background:#102a3d;text-align:right;box-shadow:0 6px 20px #0003}
+.pz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:auto}
+header.pz a{text-decoration:none;white-space:nowrap}
+header.pz .pz-logo{color:#7fcfb4;font-size:22px;font-weight:900;direction:ltr}
+header.pz .pz-cart{background:#7fcfb4;color:#0b1c26;padding:7px 14px;border-radius:30px;font-weight:bold;font-size:14px}
+.pz-names{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:9px auto 0;padding:3px;scrollbar-width:none}
+header.pz .pz-names a{flex:none;color:#e5eaf0;font-size:14px;padding:6px 15px;border-radius:30px;border:1px solid #ffffff26;background:#ffffff0d}
+header.pz .pz-names a:hover{border-color:#7fcfb4;color:#a6e3cf}
+header.pz .pz-names a[aria-current]{background:#7fcfb4;border-color:#7fcfb4;color:#0b1c26;font-weight:bold}
+.pz-line{height:3px;margin-top:8px;overflow:hidden;background:#ffffff14;direction:ltr}
+.pz-line i{display:block;width:22%;height:100%;background:linear-gradient(90deg,transparent,#a6e3cf,transparent)}
+.pz-title{text-align:center;font-size:24px;margin:22px 12px 0;color:#e2eeeb}
+</style>
+<style>
+:root{color-scheme:dark}
+body{background:#0e1f26;color:#e2eeeb}
+input,textarea{background:#0f262e;color:#e2eeeb;border:1px solid #2b4a52}
+header.pz .pz-names a[aria-current],header.pz .pz-cart{color:#0b1c26}
+.lamps .shade{background:#7fcfb4}
+</style>
+<style>
+header.pz .pz-names{flex-wrap:nowrap;justify-content:flex-start}
+.hero-label{color:#a6e3cf!important}
+.price{color:#a6e3cf!important}
+.product-image{background:#1d3b44!important}
+.controls .remove{background:#4a2a30!important;color:#ffc2c2!important}
+p[style*="64748b"]{color:#a7bcbd!important}
+.add-cart,.add-btn,.send-order,button.add{background:#1f7a5c!important;color:#fff!important}
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>POWER ZONE ⚡</h1>
-<p>قسم مفاتيح كيون</p>
+<header class="pz">
+<div class="pz-top">
+<a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
+<a class="pz-cart" href="cart.html">🛒 السلة (<span id="cartCount">0</span>)</a>
+</div>
+<nav class="pz-names" aria-label="الأقسام">
+<a href="index.html">الرئيسية</a>
+<a href="Venus.html">فينوس</a>
+<a href="Sanchi.html">سانشي</a>
+<a href="kyon.html" aria-current="page">كيون</a>
+<a href="hoses.html">الخراطيم</a>
+<a href="lighting.html">الإضاءة</a>
+<a href="cables.html">الأسلاك والكابلات</a>
+<a href="tools.html">الأدوات</a>
+<a href="breakers.html">القواطع</a>
+<a href="magnetic-led.html">ماجنتك ليد</a>
+<a href="profile.html">البروفايل</a>
+</nav>
+<div class="pz-line" aria-hidden="true"><i></i></div>
 </header>
+<h1 class="pz-title">قسم مفاتيح كيون</h1>
 
 <div class="container">
 <a class="back" href="index.html">← الرجوع للرئيسية</a>
 
 <div class="product">
-<div class="icon">🔘</div>
-<h2>مفاتيح كيون</h2>
-<p>قسم مفاتيح كيون الكهربائية</p>
-<p>للاستفسار عن الأنواع والموديلات المتاحة تواصل معنا.</p>
-
-<label for="quantity">الكمية المطلوبة:</label>
-<input type="number" id="quantity" min="1" value="1">
-
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnZWVmNGYzIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWY4ZjgiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNlZWY0ZjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4OGIyYWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2RkZTdlOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWJmMWYxIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZGRlN2U4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2VhNGE4Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc3ZmNmYjQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IyZTJkMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzdmY2ZiNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiOWU3ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSIxNjUiIHk9IjUwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgcng9IjE4IiBmaWxsPSJ1cmwoI2dlZWY0ZjMpIiAvPjxyZWN0IHg9IjE4MCIgeT0iNjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiByeD0iMTIiIGZpbGw9InVybCgjZ2RkZTdlOCkiIC8+PHJlY3QgeD0iMjE1IiB5PSI5MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0idXJsKCNnZWVmNGYzKSIgc3Ryb2tlPSIjOWZiM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIyNDUuMCIgeT0iMTAyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSJ1cmwoI2c3ZmNmYjQpIiAvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGlyZWN0aW9uPSJydGwiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2E3YmNiZCI+2LHYs9mFINiq2YjYttmK2K3ZijwvdGV4dD48L3N2Zz4=" alt="مفتاح كيون مفرد" style="width:100%;max-width:360px;border-radius:10px">
+<h2>مفتاح كيون مفرد</h2>
+<label>الكمية المطلوبة: <input type="number" class="quantity" id="qty1" min="1" value="1"></label>
 <br>
-<button onclick="addToCart()">أضف إلى السلة 🛒</button>
-<p id="message"></p>
+<button onclick="addToCart('مفتاح كيون مفرد',this)">أضف إلى السلة 🛒</button>
+<p class="message" aria-live="polite"></p>
 </div>
+<div class="product">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnZWVmNGYzIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWY4ZjgiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNlZWY0ZjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4OGIyYWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2RkZTdlOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWJmMWYxIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZGRlN2U4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2VhNGE4Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc3ZmNmYjQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IyZTJkMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzdmY2ZiNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiOWU3ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSIxNjUiIHk9IjUwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgcng9IjE4IiBmaWxsPSJ1cmwoI2dlZWY0ZjMpIiAvPjxyZWN0IHg9IjE4MCIgeT0iNjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiByeD0iMTIiIGZpbGw9InVybCgjZ2RkZTdlOCkiIC8+PHJlY3QgeD0iMTg4IiB5PSI5MCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0idXJsKCNnZWVmNGYzKSIgc3Ryb2tlPSIjOWZiM2I4IiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIyMTIuMCIgeT0iMTAyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSI0IiBmaWxsPSJ1cmwoI2c3ZmNmYjQpIiAvPjxyZWN0IHg9IjI1NCIgeT0iOTAiIHdpZHRoPSI1OCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9InVybCgjZ2VlZjRmMykiIHN0cm9rZT0iIzlmYjNiOCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMjc4LjAiIHk9IjEwMiIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0idXJsKCNnN2ZjZmI0KSIgLz48L2c+PHRleHQgeD0iMjUwIiB5PSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRpcmVjdGlvbj0icnRsIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNhN2JjYmQiPtix2LPZhSDYqtmI2LbZitit2Yo8L3RleHQ+PC9zdmc+" alt="مفتاح كيون مزدوج" style="width:100%;max-width:360px;border-radius:10px">
+<h2>مفتاح كيون مزدوج</h2>
+<label>الكمية المطلوبة: <input type="number" class="quantity" id="qty2" min="1" value="1"></label>
+<br>
+<button onclick="addToCart('مفتاح كيون مزدوج',this)">أضف إلى السلة 🛒</button>
+<p class="message" aria-live="polite"></p>
+</div>
+<div class="product">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnZWVmNGYzIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWY4ZjgiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNlZWY0ZjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4OGIyYWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2RkZTdlOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWJmMWYxIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZGRlN2U4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2VhNGE4Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyNDM0M2MiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY0OGRhMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzI0MzQzYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3MjIyNyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSIxNjUiIHk9IjUwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE3MCIgcng9IjE4IiBmaWxsPSJ1cmwoI2dlZWY0ZjMpIiAvPjxyZWN0IHg9IjE4MCIgeT0iNjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiByeD0iMTIiIGZpbGw9InVybCgjZ2RkZTdlOCkiIC8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTM1IiByPSIzOCIgZmlsbD0idXJsKCNnZWVmNGYzKSIgc3Ryb2tlPSIjOWZiM2I4IiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyMzYiIGN5PSIxMzUiIHI9IjciIGZpbGw9InVybCgjZzI0MzQzYykiIC8+PGNpcmNsZSBjeD0iMjY0IiBjeT0iMTM1IiByPSI3IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGlyZWN0aW9uPSJydGwiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2E3YmNiZCI+2LHYs9mFINiq2YjYttmK2K3ZijwvdGV4dD48L3N2Zz4=" alt="بريزة كيون" style="width:100%;max-width:360px;border-radius:10px">
+<h2>بريزة كيون</h2>
+<label>الكمية المطلوبة: <input type="number" class="quantity" id="qty3" min="1" value="1"></label>
+<br>
+<button onclick="addToCart('بريزة كيون',this)">أضف إلى السلة 🛒</button>
+<p class="message" aria-live="polite"></p>
+</div>
+<p style="text-align:center;color:#64748b">للاستفسار عن الأنواع والموديلات المتاحة تواصل معنا.</p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
-function addToCart(){
-  const quantity = Number(document.getElementById("quantity").value);
+(function(){
+const bar=document.querySelector("header.pz");
+const count=document.getElementById("pzCount");
+if(count){
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("powerZoneCart")||"[]");}catch(e){}
+if(Array.isArray(cart)) count.textContent=cart.reduce((s,i)=>s+Number(i.quantity||i.qty||1),0);
+}
+const row=bar.querySelector(".pz-names");
+const active=row.querySelector("[aria-current]");
+if(active){
+const a=active.getBoundingClientRect(),r=row.getBoundingClientRect();
+row.scrollLeft+=a.left+a.width/2-(r.left+r.width/2);
+}
+if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+gsap.from(bar.querySelector(".pz-top"),{y:-40,opacity:0,duration:.6,ease:"power3.out"});
+gsap.from(row.children,{y:-22,opacity:0,duration:.45,stagger:.07,ease:"back.out(2)",clearProps:"all"});
+gsap.fromTo(bar.querySelector(".pz-line i"),{xPercent:-100},{xPercent:460,duration:2.2,repeat:-1,ease:"none"});
+if(active) gsap.fromTo(active,{boxShadow:"0 0 0px #a6e3cf"},{boxShadow:"0 0 12px #a6e3cf",duration:1,repeat:-1,yoyo:true});
+row.querySelectorAll("a").forEach(function(a){
+a.addEventListener("mouseenter",()=>gsap.to(a,{y:-3,duration:.2}));
+a.addEventListener("mouseleave",()=>gsap.to(a,{y:0,duration:.2}));
+});
+})();
+</script>
+<script>
+function getCart(){
+  try{
+    const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+    return Array.isArray(cart) ? cart : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function addToCart(name,button){
+  const card = button.closest(".product");
+  const input = card.querySelector(".quantity");
+  const message = card.querySelector(".message");
+  const quantity = Number(input.value);
 
   if(!Number.isInteger(quantity) || quantity < 1){
-    alert("اكتب كمية صحيحة");
+    message.textContent = "اكتب كمية صحيحة";
     return;
   }
 
-  let cart = [];
-
-  try{
-    cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
-    if(!Array.isArray(cart)) cart = [];
-  }catch(e){
-    cart = [];
-  }
-
-  const existing = cart.find(item => item.name === "مفاتيح كيون");
+  const cart = getCart();
+  const existing = cart.find(item => item.name === name);
 
   if(existing){
     existing.quantity = Number(existing.quantity || existing.qty || 0) + quantity;
     delete existing.qty;
   }else{
-    cart.push({
-      name:"مفاتيح كيون",
-      quantity:quantity
-    });
+    cart.push({name:name, quantity:quantity});
   }
 
   localStorage.setItem("powerZoneCart", JSON.stringify(cart));
-
-  document.getElementById("message").textContent =
-    "تمت إضافة المنتج إلى السلة بنجاح ✅";
+  updateCartCount();
+  message.textContent = "تمت إضافة المنتج إلى السلة بنجاح ✅";
+  input.value = 1;
 }
+
+function updateCartCount(){
+  let cart = [];
+  try{
+    cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+    if(!Array.isArray(cart)) cart = [];
+  }catch(e){}
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,item) => sum + Number(item.quantity || item.qty || 0), 0);
+}
+
+updateCartCount();
+window.addEventListener("pageshow", updateCartCount);
 </script>
 
+<script>
+(function(){
+const pics=document.querySelectorAll(".product img,.product-image img");
+if(!pics.length||!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+pics.forEach(function(img,i){
+const box=img.closest(".product,.product-card")||img.parentElement;
+const show=new IntersectionObserver(function(list){
+if(!list[0].isIntersecting) return;
+show.disconnect();
+gsap.from(img,{scale:.6,rotationY:60,opacity:0,duration:.9,delay:(i%2)*.15,ease:"back.out(1.6)",transformPerspective:700,onComplete:function(){
+gsap.to(img,{y:-6,duration:1.8+(i%3)*.3,repeat:-1,yoyo:true,ease:"sine.inOut"});
+}});
+},{threshold:.2});
+show.observe(img);
+box.addEventListener("pointermove",function(e){
+const r=img.getBoundingClientRect();
+gsap.to(img,{rotationY:((e.clientX-r.left)/r.width-.5)*24,rotationX:-((e.clientY-r.top)/r.height-.5)*18,scale:1.07,duration:.3,transformPerspective:700,overwrite:"auto"});
+});
+["pointerleave","pointercancel"].forEach(function(n){
+box.addEventListener(n,function(){
+gsap.to(img,{rotationX:0,rotationY:0,scale:1,opacity:1,duration:.5});
+gsap.to(img,{y:-6,duration:1.8,repeat:-1,yoyo:true,ease:"sine.inOut"});
+});
+});
+});
+})();
+</script>
+<script>// بيانات ربط Medusa. سيبها فاضية والموقع هيشتغل عادي من غير ربط.
+window.MEDUSA_CONFIG = {
+  backendUrl: "",      // مثال: "https://api.example.com"
+  publishableKey: "",  // بيبدأ بـ pk_ (من لوحة تحكم Medusa). ممنوع تحط هنا مفتاح سري sk_
+  regionId: ""         // اختياري. لو فاضي بيختار منطقة الجنيه المصري
+};
+</script>
+<script>// ربط POWER ZONE بـ Medusa (Store API): الأسعار والصور حسب اسم المنتج.
+(function(){
+const config = window.MEDUSA_CONFIG || {};
+if(!config.backendUrl || !config.publishableKey) return;
+const base = config.backendUrl.replace(/\/+$/, "");
+
+async function get(path){
+  const response = await fetch(base + path, {
+    headers: {"x-publishable-api-key": config.publishableKey}
+  });
+  if(!response.ok) throw new Error("Medusa " + response.status + " " + path);
+  return response.json();
+}
+
+function key(name){
+  return String(name).split(" | ")[0].trim().replace(/\s+/g, " ")
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+}
+
+async function loadProducts(){
+  let regionId = config.regionId;
+  if(!regionId){
+    const {regions} = await get("/store/regions");
+    const region = regions.find(r => r.currency_code === "egp") || regions[0];
+    if(!region) throw new Error("Medusa: no region");
+    regionId = region.id;
+  }
+  const map = new Map();
+  let offset = 0, count = 0;
+  do{
+    const data = await get("/store/products?limit=100&offset=" + offset +
+      "&region_id=" + encodeURIComponent(regionId) +
+      "&fields=" + encodeURIComponent("*variants.calculated_price"));
+    count = data.count;
+    data.products.forEach(product => {
+      const variant = (product.variants || [])[0];
+      const price = variant && variant.calculated_price;
+      map.set(key(product.title), {
+        variantId: variant && variant.id,
+        amount: price ? Number(price.calculated_amount) : 0,
+        currency: price ? price.currency_code : "",
+        image: product.thumbnail
+      });
+    });
+    offset += 100;
+  }while(offset < count);
+  return map;
+}
+
+function priceLabel(item){
+  return item.amount + " " + (item.currency === "egp" ? "جنيه" : item.currency.toUpperCase());
+}
+
+function updatePage(map){
+  document.querySelectorAll(".product, .product-card").forEach(card => {
+    const title = card.querySelector("h2, h3");
+    const item = title && map.get(key(title.textContent));
+    if(!item) return;
+    if(item.amount > 0){
+      let price = card.querySelector(".price");
+      if(!price){
+        price = document.createElement("div");
+        price.className = "price";
+        title.after(price);
+      }
+      price.textContent = priceLabel(item);
+    }
+    const img = card.querySelector("img");
+    if(img && item.image) img.src = item.image;
+  });
+}
+
+// الأسعار في السلة بتتحدث من Medusa (الجنيه المصري بس)
+function updateCart(map){
+  if(!document.getElementById("cartItems") || typeof renderCart !== "function") return;
+  const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+  cart.forEach(line => {
+    const item = map.get(key(line.name));
+    if(item && item.amount > 0 && item.currency === "egp"){
+      line.price = item.amount;
+      line.variantId = item.variantId;
+    }
+  });
+  localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+  renderCart();
+}
+
+loadProducts()
+  .then(map => { updatePage(map); updateCart(map); })
+  .catch(error => console.warn("تعذر الاتصال بـ Medusa:", error.message));
+})();
+</script>
+<script>
+document.addEventListener("click",function(e){
+const a=e.target.closest("a[href]");
+if(!a) return;
+const h=a.getAttribute("href");
+if(h.startsWith("#")){
+e.preventDefault();
+const t=h.length>1&&document.getElementById(h.slice(1));
+if(t) t.scrollIntoView({behavior:"smooth"});
+}else if(/^[\w-]+\.html$/.test(h)){
+e.preventDefault();
+parent.openPage(h);
+}
+});
+</script>
 </body>
 </html>
