@@ -692,6 +692,8 @@ let intro;
 button.addEventListener("click",function(){
 if(intro) intro.progress(1);
 const off=hero.classList.toggle("off");
+if(off) hero.style.setProperty("background","#000","important");
+else hero.style.removeProperty("background");
 button.textContent=off?"💡 نوّر المكان":"💡 اطفي النور";
 button.setAttribute("aria-pressed",String(!off));
 if(motion&&!off) gsap.fromTo(".bulb,.beam",{opacity:0},{opacity:1,duration:.08,repeat:4,yoyo:true,stagger:.08});
