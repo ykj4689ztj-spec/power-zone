@@ -54,6 +54,15 @@ overflow:hidden;box-shadow:0 4px 15px #102a3d09;transition:.25s
 .product h3{font-size:17px;color:#e2eeeb;margin-bottom:8px}
 .price{color:#a6e3cf;font-weight:bold;font-size:19px;margin-bottom:13px}
 .quantity-label{display:block;font-size:13px;color:#a7bcbd;margin-bottom:6px}
+.color-picker{border:0;margin:0 0 12px}
+.color-picker legend{font-size:13px;color:#a6e3cf;font-weight:bold;margin-bottom:7px}
+.color-options{display:flex;flex-wrap:wrap;gap:8px}
+.color-option{cursor:pointer}
+.color-option input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.color-option span{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #2b4a52;border-radius:8px;background:#0f262e;color:#e2eeeb;transition:.2s}
+.color-option input:checked+span{border-color:#7fcfb4;background:#1f7a5c;color:#fff;box-shadow:0 0 0 2px #7fcfb433}
+.color-option input:focus-visible+span{outline:2px solid #a6e3cf;outline-offset:2px}
+.color-option i{width:16px;height:16px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff88;flex:none}
 .quantity{width:100%;padding:11px;border:1px solid #2b4a52;border-radius:8px;margin-bottom:12px;font-size:16px;outline:none}
 .quantity:focus{border-color:#5fb79b}
 .add-btn{
@@ -191,6 +200,9 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <div class="info">
 <h3>بريزة فينوس</h3>
 <div class="price">28 جنيه</div>
+<fieldset class="color-picker"><legend>اختار اللون — الصورة تتغير تلقائيًا:</legend><div class="color-options"><label class="color-option"><input type="radio" name="venus-color-1" value="أبيض" required><span><i style="--swatch:#f5f5f2" aria-hidden="true"></i>أبيض</span></label><label class="color-option"><input type="radio" name="venus-color-1" value="أسود" required><span><i style="--swatch:#202326" aria-hidden="true"></i>أسود</span></label></div></fieldset>
+<fieldset class="color-picker"><legend>اختار اللون — الصورة تتغير تلقائيًا:</legend><div class="color-options"><label class="color-option"><input type="radio" name="venus-color-2" value="أبيض" required><span><i style="--swatch:#f5f5f2" aria-hidden="true"></i>أبيض</span></label><label class="color-option"><input type="radio" name="venus-color-2" value="أسود" required><span><i style="--swatch:#202326" aria-hidden="true"></i>أسود</span></label></div></fieldset>
+<fieldset class="color-picker"><legend>اختار اللون — الصورة تتغير تلقائيًا:</legend><div class="color-options"><label class="color-option"><input type="radio" name="venus-color-3" value="أبيض" required><span><i style="--swatch:#f5f5f2" aria-hidden="true"></i>أبيض</span></label><label class="color-option"><input type="radio" name="venus-color-3" value="أسود" required><span><i style="--swatch:#202326" aria-hidden="true"></i>أسود</span></label></div></fieldset>
 <label class="quantity-label">الكمية المطلوبة</label>
 <input class="quantity" type="number" min="1" step="1" value="1" aria-label="كمية بريزة فينوس">
 <button class="add-btn" onclick="addToCart('بريزة فينوس',28,this)">إضافة إلى السلة 🛒</button>
@@ -278,40 +290,47 @@ document.getElementById('cartCount').textContent=count;
 }
 
 function addToCart(name,price,button){
+const product=button.closest('.product');
 const info=button.parentElement;
 const quantityInput=info.querySelector('.quantity');
 const message=info.querySelector('.message');
+const colorChoice=product.querySelector('.color-options input:checked');
 const quantity=Number(quantityInput.value);
 
 message.textContent='';
 
+if(!colorChoice){
+message.textContent='من فضلك اختر اللون';
+return;
+}
 if(!Number.isInteger(quantity)||quantity<1){
 message.textContent='من فضلك أدخل كمية صحيحة';
 message.style.color='#ff9d9d';
 return;
 }
 
+const color=colorChoice.value;
+const image=product.querySelector('img')?.src||'';
 let cart=getCart();
-const existing=cart.find(item=>item.name===name);
+const existing=cart.find(item=>item.name===name&&item.color===color);
 
 if(existing){
 existing.quantity=Number(existing.quantity||existing.qty||0)+quantity;
 existing.price=price;
+existing.image=image||existing.image;
 delete existing.qty;
 }else{
 cart.push({
 name:name,
 price:price,
-quantity:quantity
+quantity:quantity,
+color:color,
+image:image
 });
 }
 
 localStorage.setItem('powerZoneCart',JSON.stringify(cart));
 updateCartCount();
-
-message.style.color='#6fd69b';
-message.textContent='تمت إضافة المنتج إلى السلة بنجاح ✅';
-
 quantityInput.value=1;
 }
 
@@ -493,6 +512,37 @@ window.parent.openPage(h);
     }, 0);
   }, true);
 })();
+</script>
+<script>
+const venusColorPalettes={
+  "أبيض":{outer:["#ffffff","#f2f4f3","#bcc4c2"],inner:["#fffdf8","#ecefef","#a1aaa9"],stroke:"#a3aaa9"},
+  "أسود":{outer:["#555a5c","#2b2f31","#111416"],inner:["#424648","#262a2c","#101214"],stroke:"#73787a"}
+};
+function updateVenusImageForColor(card,color){
+  const image=card.querySelector("img"),palette=venusColorPalettes[color];
+  if(!image||!palette)return;
+  const original=image.dataset.venusOriginalSrc||image.getAttribute("src");
+  const prefix="data:image/svg+xml;base64,";
+  if(!original||!original.startsWith(prefix))return;
+  let svg=atob(original.slice(prefix.length));
+  const replacements=[
+    ["#f5f8f8",palette.outer[0]],["#eef4f3",palette.outer[1]],["#88b2ab",palette.outer[2]],
+    ["#ebf1f1",palette.inner[0]],["#dde7e8",palette.inner[1]],["#7ea4a8",palette.inner[2]],
+    ["#9fb3b8",palette.stroke]
+  ];
+  replacements.forEach(([from,to])=>{svg=svg.replaceAll(from,to);});
+  image.src=prefix+btoa(svg);
+  const title=card.querySelector("h3")?.textContent.trim()||"منتج فينوس";
+  image.alt=title+" - اللون "+color;
+}
+document.querySelectorAll(".product").forEach(card=>{
+  const image=card.querySelector("img");
+  if(!image)return;
+  image.dataset.venusOriginalSrc=image.getAttribute("src");
+  card.querySelectorAll('.color-options input[type="radio"]').forEach(input=>{
+    input.addEventListener("change",()=>updateVenusImageForColor(card,input.value));
+  });
+});
 </script>
 </body>
 </html>
