@@ -495,5 +495,40 @@ window.parent.openPage(h);
 }
 });
 </script>
+<script data-pz-cart-thumbnails="true">
+(function(){
+  document.addEventListener("click", function(event){
+    const button = event.target.closest("button");
+    if(!button) return;
+    const product = button.closest(".product, .card, .product-card");
+    if(!product) return;
+    const image = product.querySelector("img");
+    const heading = product.querySelector("h2, h3, h4");
+    if(!image || !heading) return;
+
+    const productName = heading.textContent.trim().replace(/\s+/g, " ");
+    const colorInputs = product.querySelector('.color-options input[type="radio"]');
+    const colorChoice = colorInputs ? product.querySelector('.color-options input[type="radio"]:checked') : null;
+    if(colorInputs && !colorChoice) return;
+    const color = colorChoice ? colorChoice.value : "";
+    const imageUrl = image.src || image.currentSrc;
+
+    setTimeout(function(){
+      try{
+        const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+        if(!Array.isArray(cart)) return;
+        const line = cart.find(function(item){
+          const name = String(item.name || "").trim();
+          const matchesName = name === productName || name.startsWith(productName + " | ");
+          return matchesName && (!colorInputs || item.color === color);
+        });
+        if(!line) return;
+        line.image = imageUrl;
+        localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+      }catch(error){}
+    }, 0);
+  }, true);
+})();
+</script>
 </body>
 </html>

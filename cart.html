@@ -84,6 +84,15 @@ box-shadow:0 4px 15px #102a3d09;
 transition:.2s;
 }
 .cart-item:hover{box-shadow:0 8px 22px #102a3d12}
+.cart-product{display:flex;align-items:center;gap:13px;flex:1;min-width:0}
+.cart-thumb{width:76px;height:68px;object-fit:contain;flex:0 0 auto;padding:3px;border:1px solid #2b4a52;border-radius:10px;background:#0e1f26}
+.cart-product .item-info{min-width:0}
+@media(max-width:620px){
+.cart-item{align-items:flex-start}
+.cart-product{width:100%}
+.cart-thumb{width:64px;height:58px}
+.controls{margin-inline-start:auto}
+}
 
 .item-info h3{font-size:17px;margin-bottom:5px}
 .item-info p{color:#a6e3cf;font-size:14px;font-weight:bold}
@@ -436,9 +445,12 @@ customerForm.style.display="block";
 
 container.innerHTML=cart.map((item,index)=>`
 <div class="cart-item">
+<div class="cart-product">
+${typeof item.image === "string" && (/^data:image\//i.test(item.image) || /^https?:\/\//i.test(item.image)) ? `<img class="cart-thumb" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name + (item.color ? " - اللون " + item.color : ""))}" loading="lazy">` : ""}
 <div class="item-info">
 <h3>${escapeHTML(item.name)}${item.color ? ` — اللون: ${escapeHTML(item.color)}` : ""}</h3>
 <p>${priceText(item)}</p>
+</div>
 </div>
 
 <div class="controls">
