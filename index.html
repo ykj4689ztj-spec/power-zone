@@ -280,7 +280,9 @@ footer span {
 .hero>*:not(.lamps):not(.sparks){position:relative;z-index:2}
 .lamps{position:absolute;inset:0 0 auto;height:220px;display:block;direction:ltr;pointer-events:none}
 .magnetic-track{position:absolute;top:22px;left:16%;right:16%;height:8px;border-radius:8px;background:linear-gradient(180deg,#506a70,#16262c 65%,#0b171c);border:1px solid #7fa49c55;box-shadow:0 4px 10px #0006}
-.lamp.magnetic{position:absolute;top:25px;width:54px;height:160px;display:block;transform-origin:50% 0}
+.lamp.magnetic{position:absolute;top:25px;width:54px;height:160px;display:block;transform-origin:50% 0;pointer-events:auto;touch-action:none;user-select:none;cursor:grab;z-index:1}
+.lamp.magnetic:active{cursor:grabbing}
+.lamp.magnetic:focus-visible{outline:2px solid #a6e3cf;outline-offset:4px}
 .lamp.mag-left{left:24%}.lamp.mag-center{left:calc(50% - 27px)}.lamp.mag-right{right:24%}
 .mag-neck{position:absolute;top:-2px;left:calc(50% - 3px);width:6px;height:13px;background:#75958f;border-radius:2px}
 .mag-head{position:absolute;top:9px;left:50%;width:30px;height:34px;transform:translateX(-50%);border-radius:5px 5px 12px 12px;background:linear-gradient(135deg,#405861,#172a31);border:1px solid #829c9a88;box-shadow:0 3px 8px #0008}
@@ -429,13 +431,13 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 </header>
 
 <div class="hero">
-  <div class="lamps" aria-hidden="true">
+  <div class="lamps" role="group" aria-label="إضاءة قابلة للتحريك">
     <div class="magnetic-track"></div>
     <div class="profile-fixture profile-a"><div class="profile-body"></div><div class="bulb"></div><div class="beam"></div></div>
     <div class="profile-fixture profile-b"><div class="profile-body"></div><div class="bulb"></div><div class="beam"></div></div>
-    <div class="lamp magnetic mag-left"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
-    <div class="lamp magnetic mag-center"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
-    <div class="lamp magnetic mag-right"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
+    <div class="lamp magnetic mag-left" role="slider" tabindex="0" aria-label="سبوت ماجنتك قابل للتحريك" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
+    <div class="lamp magnetic mag-center" role="slider" tabindex="0" aria-label="سبوت ماجنتك قابل للتحريك" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
+    <div class="lamp magnetic mag-right" role="slider" tabindex="0" aria-label="سبوت ماجنتك قابل للتحريك" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92"><div class="mag-neck"></div><div class="mag-head"></div><div class="bulb"></div><div class="beam"></div></div>
   </div>
   <div class="sparks" aria-hidden="true"></div>
 
@@ -704,6 +706,69 @@ button.setAttribute("aria-pressed",String(!off));
 if(motion&&!off) gsap.fromTo(".bulb,.beam",{opacity:0},{opacity:1,duration:.08,repeat:4,yoyo:true,stagger:.08});
 });
 
+/* Let visitors reposition magnetic spotlights along the track with mouse, touch, or keyboard. */
+const track=hero.querySelector(".magnetic-track");
+const rail=hero.querySelector(".lamps");
+function moveSpot(spot,clientX){
+const railRect=rail.getBoundingClientRect();
+const trackRect=track.getBoundingClientRect();
+const min=trackRect.left-railRect.left;
+const max=trackRect.right-railRect.left-spot.offsetWidth;
+const left=Math.max(min,Math.min(max,clientX-railRect.left));
+spot.style.left=(left/railRect.width*100)+"%";
+spot.style.right="auto";
+const value=Math.round((left-min)/Math.max(1,max-min)*100);
+spot.setAttribute("aria-valuenow",String(value));
+}
+const positionKey="powerZoneMagneticPositions";
+function savePositions(){
+try{
+localStorage.setItem(positionKey,JSON.stringify(Array.from(document.querySelectorAll(".lamp.magnetic"),spot=>parseFloat(spot.style.left)||0)));
+}catch(error){}
+}
+try{
+const savedPositions=JSON.parse(localStorage.getItem(positionKey)||"[]");
+document.querySelectorAll(".lamp.magnetic").forEach(function(spot,index){
+if(Number.isFinite(savedPositions[index])) moveSpot(spot,rail.getBoundingClientRect().left+rail.clientWidth*savedPositions[index]/100);
+});
+}catch(error){}
+
+document.querySelectorAll(".lamp.magnetic").forEach(function(spot){
+let dragOffset=0;
+spot.addEventListener("pointerdown",function(event){
+if(event.button!==undefined&&event.button!==0) return;
+event.preventDefault();
+dragOffset=event.clientX-spot.getBoundingClientRect().left;
+spot.setPointerCapture(event.pointerId);
+spot.classList.add("is-dragging");
+if(spot._sway) spot._sway.pause();
+});
+spot.addEventListener("pointermove",function(event){
+if(!spot.hasPointerCapture(event.pointerId)) return;
+moveSpot(spot,event.clientX-dragOffset);
+});
+function finishDrag(event){
+if(spot.hasPointerCapture(event.pointerId)) spot.releasePointerCapture(event.pointerId);
+spot.classList.remove("is-dragging");
+}
+spot.addEventListener("pointerup",function(event){finishDrag(event);savePositions();if(spot._sway) spot._sway.resume();});
+spot.addEventListener("pointercancel",function(event){finishDrag(event);savePositions();if(spot._sway) spot._sway.resume();});
+spot.addEventListener("keydown",function(event){
+if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+event.preventDefault();
+const railRect=rail.getBoundingClientRect();
+const current=spot.getBoundingClientRect().left+spot.offsetWidth/2;
+let target=current;
+if(event.key==="ArrowLeft") target-=12;
+if(event.key==="ArrowRight") target+=12;
+if(event.key==="Home") target=track.getBoundingClientRect().left+spot.offsetWidth/2;
+if(event.key==="End") target=track.getBoundingClientRect().right-spot.offsetWidth/2;
+moveSpot(spot,target-spot.offsetWidth/2);
+savePositions();
+});
+});
+
+
 if(!motion) return;
 
 /* lamps drop, then flicker on one by one */
@@ -714,8 +779,9 @@ intro.from(".lamp,.profile-fixture",{y:-220,duration:1,ease:"bounce.out",stagger
 .from(".hero p,.main-btn,.switch",{y:25,opacity:0,duration:.4,stagger:.12});
 
 gsap.utils.toArray(".lamp").forEach(function(lamp,i){
-gsap.fromTo(lamp,{rotation:-3},{rotation:3,duration:2+i*.25,repeat:-1,yoyo:true,ease:"sine.inOut"});
+lamp._sway=gsap.fromTo(lamp,{rotation:-3},{rotation:3,duration:2+i*.25,repeat:-1,yoyo:true,ease:"sine.inOut"});
 });
+
 
 gsap.to(".hero h1",{textShadow:"0 0 24px #a6e3cf",duration:1.2,repeat:-1,yoyo:true});
 gsap.fromTo(".pulse",{xPercent:-100},{xPercent:400,duration:1.8,repeat:-1,ease:"none"});
