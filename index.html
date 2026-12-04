@@ -723,7 +723,7 @@ spot.setAttribute("aria-valuenow",String(value));
 const positionKey="powerZoneMagneticPositions";
 function savePositions(){
 try{
-localStorage.setItem(positionKey,JSON.stringify(Array.from(document.querySelectorAll(".lamp.magnetic"),spot=>parseFloat(spot.style.left)||0)));
+localStorage.setItem(positionKey,JSON.stringify(Array.from(document.querySelectorAll(".lamp.magnetic"),spot=>{const left=parseFloat(getComputedStyle(spot).left);return Math.round(left/rail.clientWidth*10000)/100;})));
 }catch(error){}
 }
 try{
