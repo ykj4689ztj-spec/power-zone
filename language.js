@@ -6,6 +6,8 @@
     'الخراطيم': 'Hoses', 'الإضاءة': 'Lighting', 'الأسلاك والكابلات': 'Wires & Cables',
     'الأدوات': 'Tools', 'القواطع': 'Breakers', 'ماجنتك ليد': 'Magnetic LED',
     'البروفايل': 'LED Profiles', 'العروض': 'Offers', 'من نحن': 'About Us',
+    'اسحب لتحريك المصباح': 'Drag to move the light', 'اسحب لتحريك وحدة الإضاءة': 'Drag to move this light fixture',
+    'وحدات إضاءة قابلة للتحريك': 'Draggable lighting fixtures',
     '🛒 السلة (': '🛒 Cart (', 'سلة المشتريات | POWER ZONE': 'Shopping Cart | POWER ZONE',
     'سلة المشتريات 🛒': 'Shopping Cart 🛒', 'راجع منتجاتك وحدد الكميات المطلوبة قبل إرسال طلبك': 'Review your items and quantities before sending your order.',
     'منتجاتك المختارة': 'Selected Items', 'ملخص الطلب': 'Order Summary', 'إجمالي عدد القطع:': 'Total Items:',
