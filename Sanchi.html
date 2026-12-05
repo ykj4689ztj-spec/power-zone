@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#102a3d">
 <title>POWER ZONE | سانشي SANCHI</title>
 
 <style>
@@ -12,12 +12,12 @@
 
 body{
   font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  color:#172033;
+  background:#0e1f26;
+  color:#e2eeeb;
 }
 
 header{
-  background:#101827;
+  background:#102a3d;
   color:white;
   padding:16px;
   position:sticky;
@@ -38,7 +38,7 @@ header{
 .logo{
   font-size:24px;
   font-weight:bold;
-  color:#facc15;
+  color:#7fcfb4;
 }
 
 nav{
@@ -54,24 +54,24 @@ nav a{
   font-weight:bold;
 }
 
-nav a:hover{color:#facc15}
+nav a:hover{color:#7fcfb4}
 
 .cart-link{
-  background:#facc15;
-  color:#101827;
+  background:#7fcfb4;
+  color:#0b1c26;
   padding:9px 14px;
   border-radius:8px;
 }
 
 .hero{
-  background:linear-gradient(135deg,#101827,#263852);
+  background:linear-gradient(135deg,#102a3d,#263852);
   color:white;
   padding:45px 20px;
   text-align:center;
 }
 
 .hero h1{
-  color:#facc15;
+  color:#7fcfb4;
   font-size:32px;
   margin-bottom:12px;
 }
@@ -93,7 +93,7 @@ nav a:hover{color:#facc15}
   font-size:26px;
 }
 
-.section-title span{color:#eab308}
+.section-title span{color:#5fb79b}
 
 .products{
   display:grid;
@@ -102,7 +102,7 @@ nav a:hover{color:#facc15}
 }
 
 .product{
-  background:white;
+  background:#17323a;
   border-radius:14px;
   overflow:hidden;
   box-shadow:0 4px 12px rgba(0,0,0,.07);
@@ -131,14 +131,14 @@ nav a:hover{color:#facc15}
 }
 
 .price{
-  color:#64748b;
+  color:#a7bcbd;
   margin-bottom:15px;
 }
 
 .quantity{
   width:100%;
   padding:10px;
-  border:1px solid #cbd5e1;
+  border:1px solid #2b4a52;
   border-radius:8px;
   margin-bottom:10px;
   font-size:16px;
@@ -150,25 +150,25 @@ nav a:hover{color:#facc15}
   padding:12px;
   border:none;
   border-radius:8px;
-  background:#facc15;
-  color:#101827;
+  background:#7fcfb4;
+  color:#0b1c26;
   font-weight:bold;
   font-size:16px;
   cursor:pointer;
 }
 
-.add-btn:hover{background:#eab308}
+.add-btn:hover{background:#5fb79b}
 
 .message{
-  color:#15803d;
+  color:#6fd69b;
   font-weight:bold;
   margin-top:12px;
   line-height:1.6;
 }
 
 .notice{
-  background:#fff;
-  border-right:4px solid #facc15;
+  background:#17323a;
+  border-right:4px solid #7fcfb4;
   padding:15px;
   margin:25px 0;
   border-radius:8px;
@@ -178,7 +178,7 @@ nav a:hover{color:#facc15}
 
 .whatsapp{
   display:block;
-  background:#25D366;
+  background:#1f7a5c;
   color:white;
   text-align:center;
   padding:14px;
@@ -190,14 +190,14 @@ nav a:hover{color:#facc15}
 }
 
 footer{
-  background:#101827;
+  background:#102a3d;
   color:white;
   text-align:center;
   padding:22px;
   margin-top:30px;
 }
 
-footer span{color:#facc15}
+footer span{color:#7fcfb4}
 
 @media(max-width:600px){
   .header-content{
@@ -208,20 +208,79 @@ footer span{color:#facc15}
   .hero h1{font-size:26px}
 }
 </style>
+<style>
+header.pz{display:block;position:sticky;top:0;z-index:100;margin:0;padding:10px 12px;background:#102a3d;text-align:right;box-shadow:0 6px 20px #0003}
+.pz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:auto}
+header.pz a{text-decoration:none;white-space:nowrap}
+header.pz .pz-logo{color:#7fcfb4;font-size:22px;font-weight:900;direction:ltr}
+header.pz .pz-cart{background:#7fcfb4;color:#0b1c26;padding:7px 14px;border-radius:30px;font-weight:bold;font-size:14px}
+.pz-names{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:9px auto 0;padding:3px;scrollbar-width:none}
+header.pz .pz-names a{flex:none;color:#e5eaf0;font-size:14px;padding:6px 15px;border-radius:30px;border:1px solid #ffffff26;background:#ffffff0d}
+header.pz .pz-names a:hover{border-color:#7fcfb4;color:#a6e3cf}
+header.pz .pz-names a[aria-current]{background:#7fcfb4;border-color:#7fcfb4;color:#0b1c26;font-weight:bold}
+.pz-line{height:3px;margin-top:8px;overflow:hidden;background:#ffffff14;direction:ltr}
+.pz-line i{display:block;width:22%;height:100%;background:linear-gradient(90deg,transparent,#a6e3cf,transparent)}
+.pz-title{text-align:center;font-size:24px;margin:22px 12px 0;color:#e2eeeb}
+</style>
+<style>
+:root{color-scheme:dark}
+body{background:#0e1f26;color:#e2eeeb}
+input,textarea{background:#0f262e;color:#e2eeeb;border:1px solid #2b4a52}
+header.pz .pz-names a[aria-current],header.pz .pz-cart{color:#0b1c26}
+.lamps .shade{background:#7fcfb4}
+</style>
+<style>
+header.pz .pz-names{flex-wrap:nowrap;justify-content:flex-start}
+.hero-label{color:#a6e3cf!important}
+.price{color:#a6e3cf!important}
+.product-image{background:#1d3b44!important}
+.controls .remove{background:#4a2a30!important;color:#ffc2c2!important}
+p[style*="64748b"]{color:#a7bcbd!important}
+.add-cart,.add-btn,.send-order,button.add{background:#1f7a5c!important;color:#fff!important}
+</style>
+
+<style id="pz-unified-theme">
+:root{color-scheme:dark;--pz-bg:#0e1f26;--pz-surface:#17323a;--pz-nav:#102a3d;--pz-accent:#7fcfb4;--pz-text:#e2eeeb;--pz-muted:#a7bcbd}
+html,body{background:var(--pz-bg)!important;color:var(--pz-text)!important}
+body{font-family:Arial,sans-serif!important}
+body :is(main,section,.container,.content,.main-content,.products,.cart-container,.cart-box){color:var(--pz-text)!important}
+header,header:not(.pz),header.pz{background:var(--pz-nav)!important;color:#fff!important;border-color:#2b4a52!important}
+header a,header nav a,header.pz .pz-names a{color:#e2eeeb!important}
+header .logo,header .pz-logo,.pz-logo,.hero h1,.hero-label,.hero small,.section-title,.section-heading h2,.section-heading small,.price,.category .more{color:var(--pz-accent)!important}
+.hero{background:linear-gradient(135deg,#102a3d,#12433a)!important;color:var(--pz-text)!important}
+.hero.off{background:#07131a!important;color:#fff!important}
+.hero p,.section-heading p,body p{color:var(--pz-muted)!important}
+.product,.product-card,.product-item,.category,.feature,.notice,.cart-item,.cart-summary,.product-info,.info{background:var(--pz-surface)!important;color:var(--pz-text)!important;border-color:#2b4a52!important;box-shadow:0 6px 20px #0003!important}
+.product h2,.product h3,.product-card h2,.product-card h3,.category h3,.feature h3,body h2,body h3,body label{color:var(--pz-text)!important}
+.product-image,.product img,.product-card img{background:#1d3b44!important}
+input,select,textarea{background:#0f262e!important;color:var(--pz-text)!important;border:1px solid #2b4a52!important}
+button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp{background:#1f7a5c!important;color:#fff!important;border-color:#1f7a5c!important}
+a{color:var(--pz-accent)}
+footer{background:#0b1c26!important;color:#a7bcbd!important}
+</style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-content">
-    <div class="logo">POWER ZONE ⚡</div>
-    <nav>
-      <a href="index.html">الرئيسية</a>
-      <a href="cart.html" class="cart-link">
-        🛒 السلة (<span id="cartCount">0</span>)
-      </a>
-    </nav>
-  </div>
+<header class="pz">
+<div class="pz-top">
+<a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
+<a class="pz-cart" href="cart.html">🛒 السلة (<span id="cartCount">0</span>)</a>
+</div>
+<nav class="pz-names" aria-label="الأقسام">
+<a href="index.html">الرئيسية</a>
+<a href="Venus.html">فينوس</a>
+<a href="Sanchi.html" aria-current="page">سانشي</a>
+<a href="kyon.html">كيون</a>
+<a href="hoses.html">الخراطيم</a>
+<a href="lighting.html">الإضاءة</a>
+<a href="cables.html">الأسلاك والكابلات</a>
+<a href="tools.html">الأدوات</a>
+<a href="breakers.html">القواطع</a>
+<a href="magnetic-led.html">ماجنتك ليد</a>
+<a href="profile.html">البروفايل</a>
+</nav>
+<div class="pz-line" aria-hidden="true"><i></i></div>
 </header>
 
 <section class="hero">
@@ -239,7 +298,7 @@ footer span{color:#facc15}
   <div class="products">
 
     <div class="product">
-      <div class="product-image">🔧</div>
+      <div class="product-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnNGY4ZmMwIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5NWJjZDkiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiM0ZjhmYzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZTVlODIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzlmYjNiOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzVkMWQ0Ii8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjOWZiM2I4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWY3OTgwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyNDM0M2MiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY0OGRhMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzI0MzQzYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3MjIyNyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSIxNTAiIHk9Ijc1IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjgwIiByeD0iMjgiIGZpbGw9InVybCgjZzRmOGZjMCkiIC8+PHJlY3QgeD0iMzE4IiB5PSI5MCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjUwIiByeD0iNiIgZmlsbD0idXJsKCNnOWZiM2I4KSIgLz48cGF0aCBkPSJNMzU2IDExNSBINDMwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2YTlmOTYiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM1NiAxMTUgSDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmNGYzIiBzdHJva2Utd2lkdGg9IjYuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM1NiAxMTUgSDQzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjlmYmZiIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLW9wYWNpdHk9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIwNSAxNTAgTDE4NSAyMTUgSDI0NSBMMjU1IDE1MCBaIiBmaWxsPSJ1cmwoI2cyNDM0M2MpIi8+PHJlY3QgeD0iMTcyIiB5PSIyMDgiIHdpZHRoPSI4OCIgaGVpZ2h0PSIzMCIgcng9IjgiIGZpbGw9InVybCgjZzRmOGZjMCkiIC8+PHJlY3QgeD0iMjUyIiB5PSIxNTIiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyNiIgcng9IjQiIGZpbGw9InVybCgjZzI0MzQzYykiIC8+PHBhdGggZD0iTTE3NSA5NSBWMTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDM0M2MiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE5MiA5NSBWMTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDM0M2MiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIwOSA5NSBWMTM1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDM0M2MiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjx0ZXh0IHg9IjI1MCIgeT0iMjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkaXJlY3Rpb249InJ0bCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSIjYTdiY2JkIj7Ysdiz2YUg2KrZiNi22YrYrdmKPC90ZXh0Pjwvc3ZnPg==" alt="شنيور سانشي" style="width:100%;height:100%;object-fit:contain;display:block"></div>
       <div class="product-info">
         <h3>شنيور سانشي</h3>
         <p class="price">السعر عند الطلب</p>
@@ -252,7 +311,7 @@ footer span{color:#facc15}
     </div>
 
     <div class="product">
-      <div class="product-image">🛠️</div>
+      <div class="product-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnN2ZjZmI0IiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMmUyZDIiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiM3ZmNmYjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYjllN2QiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzI0MzQzYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjQ4ZGEyIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjMjQzNDNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcyMjI3Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc5ZmIzYjgiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M1ZDFkNCIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzlmYjNiOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVmNzk4MCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSI5MCIgeT0iMTE1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjU1IiByeD0iMjYiIGZpbGw9InVybCgjZzdmY2ZiNCkiIC8+PHJlY3QgeD0iMjc1IiB5PSIxMDAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI4MCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjxlbGxpcHNlIGN4PSIzNDUiIGN5PSIxOTAiIHJ4PSI4NSIgcnk9IjI2IiBmaWxsPSJ1cmwoI2c5ZmIzYjgpIi8+PGVsbGlwc2UgY3g9IjM0NSIgY3k9IjE5MCIgcng9IjIyIiByeT0iOCIgZmlsbD0idXJsKCNnMjQzNDNjKSIvPjxwYXRoIGQ9Ik0yODUgMTAwIFY2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQxZDIxIiBzdHJva2Utd2lkdGg9IjIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjg1IDEwMCBWNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MzQzYyIgc3Ryb2tlLXdpZHRoPSIxNC4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjg1IDEwMCBWNjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E0YmRjOSIgc3Ryb2tlLXdpZHRoPSIzLjYiIHN0cm9rZS1vcGFjaXR5PSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGlyZWN0aW9uPSJydGwiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2E3YmNiZCI+2LHYs9mFINiq2YjYttmK2K3ZijwvdGV4dD48L3N2Zz4=" alt="صاروخ تجليخ سانشي" style="width:100%;height:100%;object-fit:contain;display:block"></div>
       <div class="product-info">
         <h3>صاروخ تجليخ سانشي</h3>
         <p class="price">السعر عند الطلب</p>
@@ -265,7 +324,7 @@ footer span{color:#facc15}
     </div>
 
     <div class="product">
-      <div class="product-image">⚙️</div>
+      <div class="product-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnZDk3NzZhIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlOGFkYTYiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNkOTc3NmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhNzM5MmIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzlmYjNiOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzVkMWQ0Ii8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjOWZiM2I4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWY3OTgwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImcyNDM0M2MiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY0OGRhMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzI0MzQzYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3MjIyNyIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSIxMzAiIHk9IjgwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9Ijg1IiByeD0iMjQiIGZpbGw9InVybCgjZ2Q5Nzc2YSkiIC8+PHJlY3QgeD0iMzA1IiB5PSIxMDAiIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NiIgcng9IjYiIGZpbGw9InVybCgjZzlmYjNiOCkiIC8+PHBhdGggZD0iTTM1MCAxMjMgSDQ0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmE5Zjk2IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzUwIDEyMyBINDQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZWY0ZjMiIHN0cm9rZS13aWR0aD0iOS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzUwIDEyMyBINDQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmOWZiZmIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2Utb3BhY2l0eT0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTc1IDE2MCBMMTYwIDIyNSBIMjIwIEwyMjggMTYwIFoiIGZpbGw9InVybCgjZzI0MzQzYykiLz48cGF0aCBkPSJNMjgwIDE2NSBMMzAwIDIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQxZDIxIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjgwIDE2NSBMMzAwIDIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQzNDNjIiBzdHJva2Utd2lkdGg9IjEyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yODAgMTY1IEwzMDAgMjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNGJkYzkiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2Utb3BhY2l0eT0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PHRleHQgeD0iMjUwIiB5PSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRpcmVjdGlvbj0icnRsIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNhN2JjYmQiPtix2LPZhSDYqtmI2LbZitit2Yo8L3RleHQ+PC9zdmc+" alt="هيلتي سانشي" style="width:100%;height:100%;object-fit:contain;display:block"></div>
       <div class="product-info">
         <h3>هيلتي سانشي</h3>
         <p class="price">السعر عند الطلب</p>
@@ -278,7 +337,7 @@ footer span{color:#facc15}
     </div>
 
     <div class="product">
-      <div class="product-image">🔩</div>
+      <div class="product-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnZWVmNGYzIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWY4ZjgiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiNlZWY0ZjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4OGIyYWIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzI0MzQzYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjQ4ZGEyIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjMjQzNDNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcyMjI3Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc3ZmNmYjQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IyZTJkMiIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzdmY2ZiNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNiOWU3ZCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnOWZiM2I4IiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjNWQxZDQiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiM5ZmIzYjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1Zjc5ODAiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSIwLjUiIGN5PSIwLjM1IiByPSIwLjc1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYzY2NzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjJiMzMiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZmxvb3IiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxmaWx0ZXIgaWQ9InNoIiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNzAlIj48ZmVEcm9wU2hhZG93IGR4PSI2IiBkeT0iMTAiIHN0ZERldmlhdGlvbj0iNyIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuNSIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCNiZykiLz48ZWxsaXBzZSBjeD0iMjUwIiBjeT0iMjUwIiByeD0iMTcwIiByeT0iMTYiIGZpbGw9InVybCgjZmxvb3IpIi8+PGcgZmlsdGVyPSJ1cmwoI3NoKSI+PGNpcmNsZSBjeD0iMjg1IiBjeT0iMTYwIiByPSI3OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWZiM2I4IiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtZGFzaGFycmF5PSI5IDYiLz48Y2lyY2xlIGN4PSIyODUiIGN5PSIxNjAiIHI9IjY4IiBmaWxsPSJ1cmwoI2dlZWY0ZjMpIiAvPjxjaXJjbGUgY3g9IjI4NSIgY3k9IjE2MCIgcj0iMTQiIGZpbGw9InVybCgjZzI0MzQzYykiIC8+PHBhdGggZD0iTTIwNSAxNjAgQTgwIDgwIDAgMCAxIDM2NSAxNjAgWiIgZmlsbD0idXJsKCNnN2ZjZmI0KSIvPjxwYXRoIGQ9Ik0xNTAgMTUwIFExNTAgNTUgMjU1IDc1IEwyNTAgMTA1IFExOTAgOTUgMTkwIDE2MCBaIiBmaWxsPSJ1cmwoI2cyNDM0M2MpIi8+PHJlY3QgeD0iMTgwIiB5PSIyMTAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTIiIHJ4PSI0IiBmaWxsPSJ1cmwoI2c5ZmIzYjgpIiAvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGlyZWN0aW9uPSJydGwiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2E3YmNiZCI+2LHYs9mFINiq2YjYttmK2K3ZijwvdGV4dD48L3N2Zz4=" alt="منشار كهربائي سانشي" style="width:100%;height:100%;object-fit:contain;display:block"></div>
       <div class="product-info">
         <h3>منشار كهربائي سانشي</h3>
         <p class="price">السعر عند الطلب</p>
@@ -313,6 +372,33 @@ footer span{color:#facc15}
   <p>جميع الحقوق محفوظة <span>©</span></p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+const bar=document.querySelector("header.pz");
+const count=document.getElementById("pzCount");
+if(count){
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("powerZoneCart")||"[]");}catch(e){}
+if(Array.isArray(cart)) count.textContent=cart.reduce((s,i)=>s+Number(i.quantity||i.qty||1),0);
+}
+const row=bar.querySelector(".pz-names");
+const active=row.querySelector("[aria-current]");
+if(active){
+const a=active.getBoundingClientRect(),r=row.getBoundingClientRect();
+row.scrollLeft+=a.left+a.width/2-(r.left+r.width/2);
+}
+if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+gsap.from(bar.querySelector(".pz-top"),{y:-40,opacity:0,duration:.6,ease:"power3.out"});
+gsap.from(row.children,{y:-22,opacity:0,duration:.45,stagger:.07,ease:"back.out(2)",clearProps:"all"});
+gsap.fromTo(bar.querySelector(".pz-line i"),{xPercent:-100},{xPercent:460,duration:2.2,repeat:-1,ease:"none"});
+if(active) gsap.fromTo(active,{boxShadow:"0 0 0px #a6e3cf"},{boxShadow:"0 0 12px #a6e3cf",duration:1,repeat:-1,yoyo:true});
+row.querySelectorAll("a").forEach(function(a){
+a.addEventListener("mouseenter",()=>gsap.to(a,{y:-3,duration:.2}));
+a.addEventListener("mouseleave",()=>gsap.to(a,{y:0,duration:.2}));
+});
+})();
+</script>
 <script>
 function getCart(){
   try{
@@ -347,7 +433,7 @@ function addToCart(button,name){
 
   if(!Number.isInteger(quantity) || quantity<1){
     message.textContent="اكتب كمية صحيحة";
-    message.style.color="#dc2626";
+    message.style.color="#ff9d9d";
     return;
   }
 
@@ -367,7 +453,7 @@ function addToCart(button,name){
   saveCart(cart);
   updateCartCount();
 
-  message.style.color="#15803d";
+  message.style.color="#6fd69b";
   message.textContent="تمت إضافة المنتج إلى السلة بنجاح ✅";
 
   quantityInput.value=1;
@@ -376,5 +462,181 @@ function addToCart(button,name){
 updateCartCount();
 </script>
 
+<script>
+(function(){
+const pics=document.querySelectorAll(".product img,.product-image img");
+if(!pics.length||!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+pics.forEach(function(img,i){
+const box=img.closest(".product,.product-card")||img.parentElement;
+const show=new IntersectionObserver(function(list){
+if(!list[0].isIntersecting) return;
+show.disconnect();
+gsap.from(img,{scale:.6,rotationY:60,opacity:0,duration:.9,delay:(i%2)*.15,ease:"back.out(1.6)",transformPerspective:700,onComplete:function(){
+gsap.to(img,{y:-6,duration:1.8+(i%3)*.3,repeat:-1,yoyo:true,ease:"sine.inOut"});
+}});
+},{threshold:.2});
+show.observe(img);
+box.addEventListener("pointermove",function(e){
+const r=img.getBoundingClientRect();
+gsap.to(img,{rotationY:((e.clientX-r.left)/r.width-.5)*24,rotationX:-((e.clientY-r.top)/r.height-.5)*18,scale:1.07,duration:.3,transformPerspective:700,overwrite:"auto"});
+});
+["pointerleave","pointercancel"].forEach(function(n){
+box.addEventListener(n,function(){
+gsap.to(img,{rotationX:0,rotationY:0,scale:1,opacity:1,duration:.5});
+gsap.to(img,{y:-6,duration:1.8,repeat:-1,yoyo:true,ease:"sine.inOut"});
+});
+});
+});
+})();
+</script>
+<script>// بيانات ربط Medusa. سيبها فاضية والموقع هيشتغل عادي من غير ربط.
+window.MEDUSA_CONFIG = {
+  backendUrl: "",      // مثال: "https://api.example.com"
+  publishableKey: "",  // بيبدأ بـ pk_ (من لوحة تحكم Medusa). ممنوع تحط هنا مفتاح سري sk_
+  regionId: ""         // اختياري. لو فاضي بيختار منطقة الجنيه المصري
+};
+</script>
+<script>// ربط POWER ZONE بـ Medusa (Store API): الأسعار والصور حسب اسم المنتج.
+(function(){
+const config = window.MEDUSA_CONFIG || {};
+if(!config.backendUrl || !config.publishableKey) return;
+const base = config.backendUrl.replace(/\/+$/, "");
+
+async function get(path){
+  const response = await fetch(base + path, {
+    headers: {"x-publishable-api-key": config.publishableKey}
+  });
+  if(!response.ok) throw new Error("Medusa " + response.status + " " + path);
+  return response.json();
+}
+
+function key(name){
+  return String(name).split(" | ")[0].trim().replace(/\s+/g, " ")
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+}
+
+async function loadProducts(){
+  let regionId = config.regionId;
+  if(!regionId){
+    const {regions} = await get("/store/regions");
+    const region = regions.find(r => r.currency_code === "egp") || regions[0];
+    if(!region) throw new Error("Medusa: no region");
+    regionId = region.id;
+  }
+  const map = new Map();
+  let offset = 0, count = 0;
+  do{
+    const data = await get("/store/products?limit=100&offset=" + offset +
+      "&region_id=" + encodeURIComponent(regionId) +
+      "&fields=" + encodeURIComponent("*variants.calculated_price"));
+    count = data.count;
+    data.products.forEach(product => {
+      const variant = (product.variants || [])[0];
+      const price = variant && variant.calculated_price;
+      map.set(key(product.title), {
+        variantId: variant && variant.id,
+        amount: price ? Number(price.calculated_amount) : 0,
+        currency: price ? price.currency_code : "",
+        image: product.thumbnail
+      });
+    });
+    offset += 100;
+  }while(offset < count);
+  return map;
+}
+
+function priceLabel(item){
+  return item.amount + " " + (item.currency === "egp" ? "جنيه" : item.currency.toUpperCase());
+}
+
+function updatePage(map){
+  document.querySelectorAll(".product, .product-card").forEach(card => {
+    const title = card.querySelector("h2, h3");
+    const item = title && map.get(key(title.textContent));
+    if(!item) return;
+    if(item.amount > 0){
+      let price = card.querySelector(".price");
+      if(!price){
+        price = document.createElement("div");
+        price.className = "price";
+        title.after(price);
+      }
+      price.textContent = priceLabel(item);
+    }
+    const img = card.querySelector("img");
+    if(img && item.image) img.src = item.image;
+  });
+}
+
+// الأسعار في السلة بتتحدث من Medusa (الجنيه المصري بس)
+function updateCart(map){
+  if(!document.getElementById("cartItems") || typeof renderCart !== "function") return;
+  const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+  cart.forEach(line => {
+    const item = map.get(key(line.name));
+    if(item && item.amount > 0 && item.currency === "egp"){
+      line.price = item.amount;
+      line.variantId = item.variantId;
+    }
+  });
+  localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+  renderCart();
+}
+
+loadProducts()
+  .then(map => { updatePage(map); updateCart(map); })
+  .catch(error => console.warn("تعذر الاتصال بـ Medusa:", error.message));
+})();
+</script>
+<script>
+document.addEventListener("click",function(e){
+const a=e.target.closest("a[href]");
+if(!a) return;
+const h=a.getAttribute("href");
+if(h.startsWith("#")){
+e.preventDefault();
+const t=h.length>1&&document.getElementById(h.slice(1));
+if(t) t.scrollIntoView({behavior:"smooth"});
+}else if(/^[\w-]+\.html$/.test(h) && window.parent !== window && typeof window.parent.openPage === "function"){
+e.preventDefault();
+window.parent.openPage(h);
+}
+});
+</script>
+<script data-pz-cart-thumbnails="true">
+(function(){
+  document.addEventListener("click", function(event){
+    const button = event.target.closest("button");
+    if(!button) return;
+    const product = button.closest(".product, .card, .product-card");
+    if(!product) return;
+    const image = product.querySelector("img");
+    const heading = product.querySelector("h2, h3, h4");
+    if(!image || !heading) return;
+
+    const productName = heading.textContent.trim().replace(/\s+/g, " ");
+    const colorInputs = product.querySelector('.color-options input[type="radio"]');
+    const colorChoice = colorInputs ? product.querySelector('.color-options input[type="radio"]:checked') : null;
+    if(colorInputs && !colorChoice) return;
+    const color = colorChoice ? colorChoice.value : "";
+    const imageUrl = image.src || image.currentSrc;
+
+    setTimeout(function(){
+      try{
+        const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+        if(!Array.isArray(cart)) return;
+        const line = cart.find(function(item){
+          const name = String(item.name || "").trim();
+          const matchesName = name === productName || name.startsWith(productName + " | ");
+          return matchesName && (!colorInputs || item.color === color);
+        });
+        if(!line) return;
+        line.image = imageUrl;
+        localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+      }catch(error){}
+    }, 0);
+  }, true);
+})();
+</script>
 </body>
 </html>

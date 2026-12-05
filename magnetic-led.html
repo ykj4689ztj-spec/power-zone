@@ -4,45 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#102a3d">
 <title>الماجنتك ليد | POWER ZONE</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#f4f6f9;color:#172033;line-height:1.7}
+body{font-family:Arial,sans-serif;background:#0e1f26;color:#e2eeeb;line-height:1.7}
 
 header{
-background:#101827;color:white;padding:15px 6%;
+background:#102a3d;color:white;padding:15px 6%;
 display:flex;justify-content:space-between;align-items:center;
 flex-wrap:wrap;gap:14px;box-shadow:0 4px 18px #00000018;
 position:sticky;top:0;z-index:10
 }
-.logo{font-size:25px;font-weight:900;color:#facc15}
+.logo{font-size:25px;font-weight:900;color:#7fcfb4}
 .logo span{color:white}
 .header-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 .header-actions a{text-decoration:none}
 .home-link{color:#e5e7eb;font-size:14px}
-.home-link:hover{color:#facc15}
-.cart-link{background:#facc15;color:#101827;padding:10px 15px;border-radius:9px;font-weight:bold;font-size:14px}
+.home-link:hover{color:#7fcfb4}
+.cart-link{background:#7fcfb4;color:#0b1c26;padding:10px 15px;border-radius:9px;font-weight:bold;font-size:14px}
 
 .hero{
-background:radial-gradient(circle at 15% 20%,#facc1520,transparent 30%),linear-gradient(120deg,#101827,#1d3554);
-color:white;text-align:center;padding:65px 20px
+background:radial-gradient(circle at 15% 20%,#7fcfb420,transparent 30%),linear-gradient(120deg,#102a3d,#12433a);
+color:#0b1c26;text-align:center;padding:65px 20px
 }
 .hero-label{
-display:inline-block;color:#facc15;background:#facc1512;
-border:1px solid #facc1555;padding:6px 16px;
+display:inline-block;color:#0b1c26;background:#7fcfb412;
+border:1px solid #7fcfb455;padding:6px 16px;
 border-radius:30px;font-size:13px;margin-bottom:15px
 }
-.hero h1{font-size:36px;color:#facc15;margin-bottom:10px}
+.hero h1{font-size:36px;color:#7fcfb4;margin-bottom:10px}
 .hero p{color:#d1d9e5;line-height:2;font-size:15px}
 
 section{padding:45px 6%}
 .section-heading{text-align:center;margin-bottom:30px}
-.section-heading small{color:#a47c00;font-weight:bold}
-.section-heading h2{font-size:28px;color:#101827;margin:6px 0}
-.section-heading p{color:#7b8492;font-size:14px}
+.section-heading small{color:#a6e3cf;font-weight:bold}
+.section-heading h2{font-size:28px;color:#e2eeeb;margin:6px 0}
+.section-heading p{color:#a7bcbd;font-size:14px}
 
 .products{
 display:grid;
@@ -53,69 +53,69 @@ margin:auto
 }
 
 .product{
-background:white;border:1px solid #e9edf2;border-radius:15px;
-overflow:hidden;box-shadow:0 4px 15px #10182709;transition:.25s
+background:#17323a;border:1px solid #2b4a52;border-radius:15px;
+overflow:hidden;box-shadow:0 4px 15px #102a3d09;transition:.25s
 }
-.product:hover{transform:translateY(-5px);box-shadow:0 12px 28px #10182715}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 28px #102a3d15}
 
 .product img{
 width:100%;height:190px;object-fit:contain;
-background:#fff;display:block;padding:8px
+background:#17323a;display:block;padding:8px
 }
 
 .info{padding:17px}
-.product h3{font-size:17px;color:#172033;margin-bottom:12px}
-.price{color:#a47c00;font-weight:bold;font-size:15px;margin-bottom:13px}
-.quantity-label{display:block;font-size:13px;color:#6b7280;margin-bottom:6px}
+.product h3{font-size:17px;color:#e2eeeb;margin-bottom:12px}
+.price{color:#a6e3cf;font-weight:bold;font-size:15px;margin-bottom:13px}
+.quantity-label{display:block;font-size:13px;color:#a7bcbd;margin-bottom:6px}
 .quantity{
-width:100%;padding:11px;border:1px solid #dce1e8;
+width:100%;padding:11px;border:1px solid #2b4a52;
 border-radius:8px;margin-bottom:12px;font-size:16px;outline:none
 }
-.quantity:focus{border-color:#d6a900}
+.quantity:focus{border-color:#5fb79b}
 
 .add-cart{
-width:100%;background:#101827;color:white;padding:12px;
+width:100%;background:#102a3d;color:white;padding:12px;
 border:0;border-radius:8px;cursor:pointer;font-size:14px;
 font-weight:bold;transition:.2s
 }
-.add-cart:hover{background:#facc15;color:#101827}
+.add-cart:hover{background:#7fcfb4;color:#0b1c26}
 
 .success-message,.error-message{
 display:none;padding:10px;border-radius:8px;
 margin-top:10px;font-size:13px;text-align:center
 }
-.success-message{color:#15803d;background:#dcfce7}
+.success-message{color:#6fd69b;background:#dcfce7}
 .error-message{color:#b91c1c;background:#fee2e2}
 
 .cart-section{
 max-width:1000px;margin:0 auto 40px;
-padding:25px;background:white;border:1px solid #e9edf2;
-border-radius:15px;box-shadow:0 4px 15px #10182709
+padding:25px;background:#17323a;border:1px solid #2b4a52;
+border-radius:15px;box-shadow:0 4px 15px #102a3d09
 }
-.cart-section h2{text-align:center;color:#101827;margin-bottom:20px}
+.cart-section h2{text-align:center;color:#e2eeeb;margin-bottom:20px}
 .cart-list{list-style:none}
 .cart-list li{
 display:flex;justify-content:space-between;align-items:center;
-gap:10px;padding:13px 5px;border-bottom:1px solid #e9edf2;
+gap:10px;padding:13px 5px;border-bottom:1px solid #2b4a52;
 font-size:14px
 }
-.empty-cart{text-align:center;color:#7b8492;padding:15px}
+.empty-cart{text-align:center;color:#a7bcbd;padding:15px}
 .remove{
 background:#dc2626;color:white;border:0;
 padding:7px 12px;border-radius:7px;cursor:pointer
 }
 .send-order{
 width:100%;margin-top:20px;padding:14px;
-background:#25d366;color:white;border:0;border-radius:9px;
+background:#1f7a5c;color:white;border:0;border-radius:9px;
 font-size:15px;font-weight:bold;cursor:pointer
 }
 .send-order:hover{background:#16a34a}
 
-footer{background:#080e18;color:#9ca3af;text-align:center;padding:25px;font-size:13px}
-footer strong{color:#facc15}
+footer{background:#0b1c26;color:#9ca3af;text-align:center;padding:25px;font-size:13px}
+footer strong{color:#7fcfb4}
 
 .whatsapp{
-position:fixed;bottom:20px;left:20px;background:#25d366;
+position:fixed;bottom:20px;left:20px;background:#1f7a5c;
 color:white;text-decoration:none;padding:13px 18px;
 border-radius:30px;font-weight:bold;z-index:8;
 box-shadow:0 4px 15px #00000025
@@ -142,17 +142,83 @@ section{padding:38px 4%}
 .cart-section{padding:15px}
 .cart-list li{font-size:12px}
 }
+#orderLink{display:block;text-align:center;margin-top:10px;background:#1f7a5c;color:white;padding:13px;border-radius:9px;font-weight:bold;text-decoration:none}
+#orderLink[hidden]{display:none}
+#orderStatus{color:#ff9d9d;font-weight:bold;margin-top:8px}
+</style>
+<style>
+header.pz{display:block;position:sticky;top:0;z-index:100;margin:0;padding:10px 12px;background:#102a3d;text-align:right;box-shadow:0 6px 20px #0003}
+.pz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:auto}
+header.pz a{text-decoration:none;white-space:nowrap}
+header.pz .pz-logo{color:#7fcfb4;font-size:22px;font-weight:900;direction:ltr}
+header.pz .pz-cart{background:#7fcfb4;color:#0b1c26;padding:7px 14px;border-radius:30px;font-weight:bold;font-size:14px}
+.pz-names{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:9px auto 0;padding:3px;scrollbar-width:none}
+header.pz .pz-names a{flex:none;color:#e5eaf0;font-size:14px;padding:6px 15px;border-radius:30px;border:1px solid #ffffff26;background:#ffffff0d}
+header.pz .pz-names a:hover{border-color:#7fcfb4;color:#a6e3cf}
+header.pz .pz-names a[aria-current]{background:#7fcfb4;border-color:#7fcfb4;color:#0b1c26;font-weight:bold}
+.pz-line{height:3px;margin-top:8px;overflow:hidden;background:#ffffff14;direction:ltr}
+.pz-line i{display:block;width:22%;height:100%;background:linear-gradient(90deg,transparent,#a6e3cf,transparent)}
+.pz-title{text-align:center;font-size:24px;margin:22px 12px 0;color:#e2eeeb}
+</style>
+<style>
+:root{color-scheme:dark}
+body{background:#0e1f26;color:#e2eeeb}
+input,textarea{background:#0f262e;color:#e2eeeb;border:1px solid #2b4a52}
+header.pz .pz-names a[aria-current],header.pz .pz-cart{color:#0b1c26}
+.lamps .shade{background:#7fcfb4}
+</style>
+<style>
+header.pz .pz-names{flex-wrap:nowrap;justify-content:flex-start}
+.hero-label{color:#a6e3cf!important}
+.price{color:#a6e3cf!important}
+.product-image{background:#1d3b44!important}
+.controls .remove{background:#4a2a30!important;color:#ffc2c2!important}
+p[style*="64748b"]{color:#a7bcbd!important}
+.add-cart,.add-btn,.send-order,button.add{background:#1f7a5c!important;color:#fff!important}
+</style>
+
+<style id="pz-unified-theme">
+:root{color-scheme:dark;--pz-bg:#0e1f26;--pz-surface:#17323a;--pz-nav:#102a3d;--pz-accent:#7fcfb4;--pz-text:#e2eeeb;--pz-muted:#a7bcbd}
+html,body{background:var(--pz-bg)!important;color:var(--pz-text)!important}
+body{font-family:Arial,sans-serif!important}
+body :is(main,section,.container,.content,.main-content,.products,.cart-container,.cart-box){color:var(--pz-text)!important}
+header,header:not(.pz),header.pz{background:var(--pz-nav)!important;color:#fff!important;border-color:#2b4a52!important}
+header a,header nav a,header.pz .pz-names a{color:#e2eeeb!important}
+header .logo,header .pz-logo,.pz-logo,.hero h1,.hero-label,.hero small,.section-title,.section-heading h2,.section-heading small,.price,.category .more{color:var(--pz-accent)!important}
+.hero{background:linear-gradient(135deg,#102a3d,#12433a)!important;color:var(--pz-text)!important}
+.hero.off{background:#07131a!important;color:#fff!important}
+.hero p,.section-heading p,body p{color:var(--pz-muted)!important}
+.product,.product-card,.product-item,.category,.feature,.notice,.cart-item,.cart-summary,.product-info,.info{background:var(--pz-surface)!important;color:var(--pz-text)!important;border-color:#2b4a52!important;box-shadow:0 6px 20px #0003!important}
+.product h2,.product h3,.product-card h2,.product-card h3,.category h3,.feature h3,body h2,body h3,body label{color:var(--pz-text)!important}
+.product-image,.product img,.product-card img{background:#1d3b44!important}
+input,select,textarea{background:#0f262e!important;color:var(--pz-text)!important;border:1px solid #2b4a52!important}
+button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp{background:#1f7a5c!important;color:#fff!important;border-color:#1f7a5c!important}
+a{color:var(--pz-accent)}
+footer{background:#0b1c26!important;color:#a7bcbd!important}
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="logo">⚡ POWER <span>ZONE</span></div>
-<div class="header-actions">
-<a class="home-link" href="index.html">← الرئيسية</a>
-<a class="cart-link" href="cart.html">🛒 السلة (<span id="cartCount">0</span>)</a>
+<header class="pz">
+<div class="pz-top">
+<a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
+<a class="pz-cart" href="cart.html">🛒 السلة (<span id="cartCount">0</span>)</a>
 </div>
+<nav class="pz-names" aria-label="الأقسام">
+<a href="index.html">الرئيسية</a>
+<a href="Venus.html">فينوس</a>
+<a href="Sanchi.html">سانشي</a>
+<a href="kyon.html">كيون</a>
+<a href="hoses.html">الخراطيم</a>
+<a href="lighting.html">الإضاءة</a>
+<a href="cables.html">الأسلاك والكابلات</a>
+<a href="tools.html">الأدوات</a>
+<a href="breakers.html">القواطع</a>
+<a href="magnetic-led.html" aria-current="page">ماجنتك ليد</a>
+<a href="profile.html">البروفايل</a>
+</nav>
+<div class="pz-line" aria-hidden="true"><i></i></div>
 </header>
 
 <div class="hero">
@@ -177,7 +243,7 @@ section{padding:38px 4%}
 <!-- مسار ماجنتك -->
 <div class="product">
 <img
-src="https://media.adeo.com/mkp/92c980629fcfe2990c2d1e1d34515de4/media.png"
+src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMjQzNDNjIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2NDhkYTIiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMyNDM0M2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzIyMjciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2Y2ZDk4ZiIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmFlOGJjIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZjZkOThmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWFhZDEzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc5ZmIzYjgiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M1ZDFkNCIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzlmYjNiOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVmNzk4MCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cmVjdCB4PSI2MCIgeT0iMTE1IiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0idXJsKCNnMjQzNDNjKSIgLz48cmVjdCB4PSI2MCIgeT0iMTI3IiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjYiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dmNmQ5OGYpIiAvPjxyZWN0IHg9IjYwIiB5PSIxMTUiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0MCIgcng9IjMiIGZpbGw9InVybCgjZzlmYjNiOCkiIC8+PHJlY3QgeD0iNDI0IiB5PSIxMTUiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0MCIgcng9IjMiIGZpbGw9InVybCgjZzlmYjNiOCkiIC8+PC9nPjx0ZXh0IHg9IjI1MCIgeT0iMjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkaXJlY3Rpb249InJ0bCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSIjYTdiY2JkIj7Ysdiz2YUg2KrZiNi22YrYrdmKPC90ZXh0Pjwvc3ZnPg=="
 alt="مسار ماجنتك LED"
 loading="lazy">
 <div class="info">
@@ -194,7 +260,7 @@ loading="lazy">
 <!-- كشاف ماجنتك -->
 <div class="product">
 <img
-src="https://lovuslight.com/upload/20240123/115921_13101.png"
+src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMjQzNDNjIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2NDhkYTIiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMyNDM0M2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzIyMjciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZzlmYjNiOCIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzVkMWQ0Ii8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjOWZiM2I4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWY3OTgwIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iMC41IiBjeT0iMC4zNSIgcj0iMC43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2M2NjcwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIyYjMzIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImZsb29yIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48ZmlsdGVyIGlkPSJzaCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTcwJSI+PGZlRHJvcFNoYWRvdyBkeD0iNiIgZHk9IjEwIiBzdGREZXZpYXRpb249IjciIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjUiLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjYmcpIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjI1MCIgcng9IjE3MCIgcnk9IjE2IiBmaWxsPSJ1cmwoI2Zsb29yKSIvPjxnIGZpbHRlcj0idXJsKCNzaCkiPjxyZWN0IHg9IjEwMCIgeT0iNTUiIHdpZHRoPSIzMDAiIGhlaWdodD0iMjYiIHJ4PSI1IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjxyZWN0IHg9IjIyNSIgeT0iNzgiIHdpZHRoPSI1MCIgaGVpZ2h0PSIyNCIgcng9IjQiIGZpbGw9InVybCgjZzlmYjNiOCkiIC8+PHBhdGggZD0iTTI1MCAxMDAgTDIxNSAxNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUwNjc2YyIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI1MCAxMDAgTDIxNSAxNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmYjNiOCIgc3Ryb2tlLXdpZHRoPSI4LjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTAgMTAwIEwyMTUgMTUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZGU0ZTYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2Utb3BhY2l0eT0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTg1IDEyNSBMMjU1IDE2MCBMMjI1IDIxNSBMMTU1IDE4MCBaIiBmaWxsPSJ1cmwoI2cyNDM0M2MpIi8+PHBhdGggZD0iTTE1NSAxODAgTDIyNSAyMTUgTDIxMCAyNTAgTDEwMCAyMjAgWiIgZmlsbD0iI2Y2ZDk4ZjU1Ii8+PC9nPjx0ZXh0IHg9IjI1MCIgeT0iMjg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkaXJlY3Rpb249InJ0bCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmaWxsPSIjYTdiY2JkIj7Ysdiz2YUg2KrZiNi22YrYrdmKPC90ZXh0Pjwvc3ZnPg=="
 alt="كشاف ماجنتك LED"
 loading="lazy">
 <div class="info">
@@ -211,7 +277,7 @@ loading="lazy">
 <!-- ماجنتك لاينر -->
 <div class="product">
 <img
-src="https://image.made-in-china.com/2f0j00oSnlUrBgnFqQ/DC48V-Mainless-Lighting-Design-Decoration-Mini-Linear-Magnet-Track-Lighting-Magnetic-Track-Lights.jpg"
+src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMjQzNDNjIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2NDhkYTIiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMyNDM0M2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzIyMjciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2Y2ZDk4ZiIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmFlOGJjIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZjZkOThmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWFhZDEzIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iMC41IiBjeT0iMC4zNSIgcj0iMC43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2M2NjcwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIyYjMzIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImZsb29yIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC41NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48ZmlsdGVyIGlkPSJzaCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTcwJSI+PGZlRHJvcFNoYWRvdyBkeD0iNiIgZHk9IjEwIiBzdGREZXZpYXRpb249IjciIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjUiLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjYmcpIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjI1MCIgcng9IjE3MCIgcnk9IjE2IiBmaWxsPSJ1cmwoI2Zsb29yKSIvPjxnIGZpbHRlcj0idXJsKCNzaCkiPjxyZWN0IHg9IjcwIiB5PSIxMDUiIHdpZHRoPSIzNjAiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjxyZWN0IHg9IjgyIiB5PSIxMzgiIHdpZHRoPSIzMzYiIGhlaWdodD0iMTgiIHJ4PSI2IiBmaWxsPSJ1cmwoI2dmNmQ5OGYpIiAvPjxwYXRoIGQ9Ik05MCAxNjAgTDU1IDI0NSBINDQ1IEw0MTAgMTYwIFoiIGZpbGw9IiNmNmQ5OGYzMyIvPjwvZz48dGV4dCB4PSIyNTAiIHk9IjI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZGlyZWN0aW9uPSJydGwiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2E3YmNiZCI+2LHYs9mFINiq2YjYttmK2K3ZijwvdGV4dD48L3N2Zz4="
 alt="ماجنتك لاينر LED"
 loading="lazy">
 <div class="info">
@@ -228,7 +294,7 @@ loading="lazy">
 <!-- إكسسوارات ماجنتك -->
 <div class="product">
 <img
-src="https://www.ledeastlighting.com/uploads/magnet-track-rail-10.jpg"
+src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnMjQzNDNjIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjYiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2NDhkYTIiLz48c3RvcCBvZmZzZXQ9IjAuNDUiIHN0b3AtY29sb3I9IiMyNDM0M2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzIyMjciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ2Y2ZDk4ZiIgeDE9IjAiIHkxPSIwIiB4Mj0iMC42IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmFlOGJjIi8+PHN0b3Agb2Zmc2V0PSIwLjQ1IiBzdG9wLWNvbG9yPSIjZjZkOThmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWFhZDEzIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imc5ZmIzYjgiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNiIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M1ZDFkNCIvPjxzdG9wIG9mZnNldD0iMC40NSIgc3RvcC1jb2xvcj0iIzlmYjNiOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVmNzk4MCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjAuNSIgY3k9IjAuMzUiIHI9IjAuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNjNjY3MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMmIzMyIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmbG9vciI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE3MCUiPjxmZURyb3BTaGFkb3cgZHg9IjYiIGR5PSIxMCIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC41Ii8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxlbGxpcHNlIGN4PSIyNTAiIGN5PSIyNTAiIHJ4PSIxNzAiIHJ5PSIxNiIgZmlsbD0idXJsKCNmbG9vcikiLz48ZyBmaWx0ZXI9InVybCgjc2gpIj48cGF0aCBkPSJNMTEwIDgwIFYxOTAgSDIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQxZDIxIiBzdHJva2Utd2lkdGg9IjM0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTEwIDgwIFYxOTAgSDIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQzNDNjIiBzdHJva2Utd2lkdGg9IjIzLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMTAgODAgVjE5MCBIMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNGJkYzkiIHN0cm9rZS13aWR0aD0iNi4xIiBzdHJva2Utb3BhY2l0eT0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTEwIDgwIFYxOTAgSDIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjZkOThmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjI4MCIgeT0iNzUiIHdpZHRoPSIxMzAiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjxyZWN0IHg9IjMwNSIgeT0iNjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxOCIgcng9IjIiIGZpbGw9InVybCgjZ2Y2ZDk4ZikiIC8+PHJlY3QgeD0iMzQwIiB5PSI2MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0idXJsKCNnZjZkOThmKSIgLz48cmVjdCB4PSIzNzUiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTgiIHJ4PSIyIiBmaWxsPSJ1cmwoI2dmNmQ5OGYpIiAvPjxyZWN0IHg9IjI5MCIgeT0iMTYwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjYwIiByeD0iMTAiIGZpbGw9InVybCgjZzlmYjNiOCkiIC8+PGNpcmNsZSBjeD0iMzE1IiBjeT0iMTkwIiByPSI5IiBmaWxsPSJ1cmwoI2cyNDM0M2MpIiAvPjxjaXJjbGUgY3g9IjM3NSIgY3k9IjE5MCIgcj0iOSIgZmlsbD0idXJsKCNnMjQzNDNjKSIgLz48L2c+PHRleHQgeD0iMjUwIiB5PSIyODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRpcmVjdGlvbj0icnRsIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNhN2JjYmQiPtix2LPZhSDYqtmI2LbZitit2Yo8L3RleHQ+PC9zdmc+"
 alt="إكسسوارات مسار الماجنتك"
 loading="lazy">
 <div class="info">
@@ -250,6 +316,8 @@ loading="lazy">
 <h2>طلباتي من الماجنتك ليد</h2>
 <ul class="cart-list" id="cartList"></ul>
 <button class="send-order" onclick="sendOrder()">إرسال الطلب عبر واتساب 💬</button>
+<p id="orderStatus" aria-live="polite"></p>
+<a id="orderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح واتساب وإرسال الطلب 💬</a>
 </div>
 </section>
 
@@ -260,6 +328,33 @@ loading="lazy">
 
 <a class="whatsapp" href="https://wa.me/201155284381" target="_blank" rel="noopener noreferrer">واتساب 💬</a>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+const bar=document.querySelector("header.pz");
+const count=document.getElementById("pzCount");
+if(count){
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("powerZoneCart")||"[]");}catch(e){}
+if(Array.isArray(cart)) count.textContent=cart.reduce((s,i)=>s+Number(i.quantity||i.qty||1),0);
+}
+const row=bar.querySelector(".pz-names");
+const active=row.querySelector("[aria-current]");
+if(active){
+const a=active.getBoundingClientRect(),r=row.getBoundingClientRect();
+row.scrollLeft+=a.left+a.width/2-(r.left+r.width/2);
+}
+if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+gsap.from(bar.querySelector(".pz-top"),{y:-40,opacity:0,duration:.6,ease:"power3.out"});
+gsap.from(row.children,{y:-22,opacity:0,duration:.45,stagger:.07,ease:"back.out(2)",clearProps:"all"});
+gsap.fromTo(bar.querySelector(".pz-line i"),{xPercent:-100},{xPercent:460,duration:2.2,repeat:-1,ease:"none"});
+if(active) gsap.fromTo(active,{boxShadow:"0 0 0px #a6e3cf"},{boxShadow:"0 0 12px #a6e3cf",duration:1,repeat:-1,yoyo:true});
+row.querySelectorAll("a").forEach(function(a){
+a.addEventListener("mouseenter",()=>gsap.to(a,{y:-3,duration:.2}));
+a.addEventListener("mouseleave",()=>gsap.to(a,{y:0,duration:.2}));
+});
+})();
+</script>
 <script>
 const CART_KEY="powerZoneCart";
 
@@ -338,6 +433,7 @@ input.value=1;
 }
 
 function renderCart(){
+document.getElementById("orderLink").hidden=true;
 const cart=getCart();
 const list=document.getElementById("cartList");
 list.innerHTML="";
@@ -385,7 +481,7 @@ magneticNames.includes(item.name)
 );
 
 if(magneticItems.length===0){
-alert("أضف منتجات للطلب أولاً");
+document.getElementById("orderStatus").textContent="أضف منتجات للطلب أولاً";
 return;
 }
 
@@ -398,10 +494,10 @@ message+="\n"+item.name+
 
 const phone="201155284381";
 
-window.open(
-"https://wa.me/"+phone+"?text="+encodeURIComponent(message),
-"_blank"
-);
+document.getElementById("orderStatus").textContent="";
+const link=document.getElementById("orderLink");
+link.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+link.hidden=false;
 }
 
 window.addEventListener("storage",function(){
@@ -413,5 +509,181 @@ updateCartCount();
 renderCart();
 </script>
 
+<script>
+(function(){
+const pics=document.querySelectorAll(".product img,.product-image img");
+if(!pics.length||!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+pics.forEach(function(img,i){
+const box=img.closest(".product,.product-card")||img.parentElement;
+const show=new IntersectionObserver(function(list){
+if(!list[0].isIntersecting) return;
+show.disconnect();
+gsap.from(img,{scale:.6,rotationY:60,opacity:0,duration:.9,delay:(i%2)*.15,ease:"back.out(1.6)",transformPerspective:700,onComplete:function(){
+gsap.to(img,{y:-6,duration:1.8+(i%3)*.3,repeat:-1,yoyo:true,ease:"sine.inOut"});
+}});
+},{threshold:.2});
+show.observe(img);
+box.addEventListener("pointermove",function(e){
+const r=img.getBoundingClientRect();
+gsap.to(img,{rotationY:((e.clientX-r.left)/r.width-.5)*24,rotationX:-((e.clientY-r.top)/r.height-.5)*18,scale:1.07,duration:.3,transformPerspective:700,overwrite:"auto"});
+});
+["pointerleave","pointercancel"].forEach(function(n){
+box.addEventListener(n,function(){
+gsap.to(img,{rotationX:0,rotationY:0,scale:1,opacity:1,duration:.5});
+gsap.to(img,{y:-6,duration:1.8,repeat:-1,yoyo:true,ease:"sine.inOut"});
+});
+});
+});
+})();
+</script>
+<script>// بيانات ربط Medusa. سيبها فاضية والموقع هيشتغل عادي من غير ربط.
+window.MEDUSA_CONFIG = {
+  backendUrl: "",      // مثال: "https://api.example.com"
+  publishableKey: "",  // بيبدأ بـ pk_ (من لوحة تحكم Medusa). ممنوع تحط هنا مفتاح سري sk_
+  regionId: ""         // اختياري. لو فاضي بيختار منطقة الجنيه المصري
+};
+</script>
+<script>// ربط POWER ZONE بـ Medusa (Store API): الأسعار والصور حسب اسم المنتج.
+(function(){
+const config = window.MEDUSA_CONFIG || {};
+if(!config.backendUrl || !config.publishableKey) return;
+const base = config.backendUrl.replace(/\/+$/, "");
+
+async function get(path){
+  const response = await fetch(base + path, {
+    headers: {"x-publishable-api-key": config.publishableKey}
+  });
+  if(!response.ok) throw new Error("Medusa " + response.status + " " + path);
+  return response.json();
+}
+
+function key(name){
+  return String(name).split(" | ")[0].trim().replace(/\s+/g, " ")
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+}
+
+async function loadProducts(){
+  let regionId = config.regionId;
+  if(!regionId){
+    const {regions} = await get("/store/regions");
+    const region = regions.find(r => r.currency_code === "egp") || regions[0];
+    if(!region) throw new Error("Medusa: no region");
+    regionId = region.id;
+  }
+  const map = new Map();
+  let offset = 0, count = 0;
+  do{
+    const data = await get("/store/products?limit=100&offset=" + offset +
+      "&region_id=" + encodeURIComponent(regionId) +
+      "&fields=" + encodeURIComponent("*variants.calculated_price"));
+    count = data.count;
+    data.products.forEach(product => {
+      const variant = (product.variants || [])[0];
+      const price = variant && variant.calculated_price;
+      map.set(key(product.title), {
+        variantId: variant && variant.id,
+        amount: price ? Number(price.calculated_amount) : 0,
+        currency: price ? price.currency_code : "",
+        image: product.thumbnail
+      });
+    });
+    offset += 100;
+  }while(offset < count);
+  return map;
+}
+
+function priceLabel(item){
+  return item.amount + " " + (item.currency === "egp" ? "جنيه" : item.currency.toUpperCase());
+}
+
+function updatePage(map){
+  document.querySelectorAll(".product, .product-card").forEach(card => {
+    const title = card.querySelector("h2, h3");
+    const item = title && map.get(key(title.textContent));
+    if(!item) return;
+    if(item.amount > 0){
+      let price = card.querySelector(".price");
+      if(!price){
+        price = document.createElement("div");
+        price.className = "price";
+        title.after(price);
+      }
+      price.textContent = priceLabel(item);
+    }
+    const img = card.querySelector("img");
+    if(img && item.image) img.src = item.image;
+  });
+}
+
+// الأسعار في السلة بتتحدث من Medusa (الجنيه المصري بس)
+function updateCart(map){
+  if(!document.getElementById("cartItems") || typeof renderCart !== "function") return;
+  const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+  cart.forEach(line => {
+    const item = map.get(key(line.name));
+    if(item && item.amount > 0 && item.currency === "egp"){
+      line.price = item.amount;
+      line.variantId = item.variantId;
+    }
+  });
+  localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+  renderCart();
+}
+
+loadProducts()
+  .then(map => { updatePage(map); updateCart(map); })
+  .catch(error => console.warn("تعذر الاتصال بـ Medusa:", error.message));
+})();
+</script>
+<script>
+document.addEventListener("click",function(e){
+const a=e.target.closest("a[href]");
+if(!a) return;
+const h=a.getAttribute("href");
+if(h.startsWith("#")){
+e.preventDefault();
+const t=h.length>1&&document.getElementById(h.slice(1));
+if(t) t.scrollIntoView({behavior:"smooth"});
+}else if(/^[\w-]+\.html$/.test(h) && window.parent !== window && typeof window.parent.openPage === "function"){
+e.preventDefault();
+window.parent.openPage(h);
+}
+});
+</script>
+<script data-pz-cart-thumbnails="true">
+(function(){
+  document.addEventListener("click", function(event){
+    const button = event.target.closest("button");
+    if(!button) return;
+    const product = button.closest(".product, .card, .product-card");
+    if(!product) return;
+    const image = product.querySelector("img");
+    const heading = product.querySelector("h2, h3, h4");
+    if(!image || !heading) return;
+
+    const productName = heading.textContent.trim().replace(/\s+/g, " ");
+    const colorInputs = product.querySelector('.color-options input[type="radio"]');
+    const colorChoice = colorInputs ? product.querySelector('.color-options input[type="radio"]:checked') : null;
+    if(colorInputs && !colorChoice) return;
+    const color = colorChoice ? colorChoice.value : "";
+    const imageUrl = image.src || image.currentSrc;
+
+    setTimeout(function(){
+      try{
+        const cart = JSON.parse(localStorage.getItem("powerZoneCart") || "[]");
+        if(!Array.isArray(cart)) return;
+        const line = cart.find(function(item){
+          const name = String(item.name || "").trim();
+          const matchesName = name === productName || name.startsWith(productName + " | ");
+          return matchesName && (!colorInputs || item.color === color);
+        });
+        if(!line) return;
+        line.image = imageUrl;
+        localStorage.setItem("powerZoneCart", JSON.stringify(cart));
+      }catch(error){}
+    }, 0);
+  }, true);
+})();
+</script>
 </body>
 </html>
