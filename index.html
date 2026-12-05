@@ -16,7 +16,7 @@ return Object.prototype.hasOwnProperty.call(pages,name)?name:"index.html";
 function show(){
 const frame=document.createElement("iframe");
 frame.title="POWER ZONE";
-frame.srcdoc=pages[current()];
+frame.srcdoc=pages[current()].replace(/<\/body>/i,'<script src="./language.js"><\/script></body>');
 document.body.querySelector("iframe")?.remove();
 document.body.appendChild(frame);
 }
