@@ -27,12 +27,13 @@
     <div class="title"><h1>لوحة إدارة الطلبات</h1><p>الطلبات محفوظة في قاعدة بيانات آمنة. واتساب للتواصل فقط.</p></div>
     <section class="card login" id="loginPanel">
       <h2>تسجيل دخول الإدارة</h2>
-      <p class="help">الدخول متاح فقط للبريد الذي تم اعتماده كمسؤول للموقع.</p>
+      <p class="help">الدخول متاح فقط للبريد الذي تم اعتماده كمسؤول للموقع. لأول مرة، أنشئ حسابًا بهذا البريد وكلمة مرور تختارها بنفسك.</p>
       <form id="loginForm">
         <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
         <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
         <button class="primary" id="loginButton" type="submit">دخول</button>
       </form>
+      <p class="help" style="text-align:center;margin:12px 0 0">أول مرة هنا؟ <button class="subtle" id="registerToggle" type="button">إنشاء حساب المسؤول</button></p>
       <p id="loginError" class="error" role="alert"></p>
     </section>
     <section class="card hidden" id="ordersPanel">
@@ -51,6 +52,10 @@
     const loginError = document.getElementById('loginError');
     const dashboardError = document.getElementById('dashboardError');
     const ordersBody = document.getElementById('ordersBody');
+    const loginTitle = document.querySelector('#loginPanel h2');
+    const loginButton = document.getElementById('loginButton');
+    const passwordInput = document.getElementById('password');
+    let creatingAccount = false;
     const statuses = {new:'جديد',processing:'قيد التجهيز',completed:'مكتمل',cancelled:'ملغي'};
     const money = value => Number(value || 0).toLocaleString('ar-EG',{maximumFractionDigits:2}) + ' جنيه';
     const date = value => new Date(value).toLocaleString('ar-EG');
@@ -87,10 +92,30 @@
     }
 
     document.getElementById('loginForm').addEventListener('submit',async event=>{
-      event.preventDefault();loginError.textContent='';const button=document.getElementById('loginButton');button.disabled=true;
-      try{await PZOrders.signIn(document.getElementById('email').value,document.getElementById('password').value);document.getElementById('password').value='';showLoggedIn();await loadOrders();}
+      event.preventDefault();loginError.textContent='';loginButton.disabled=true;
+      try{
+        const email=document.getElementById('email').value;
+        const password=passwordInput.value;
+        if(creatingAccount){
+          const result=await PZOrders.signUpAdmin(email,password);
+          passwordInput.value='';
+          if(result.needsConfirmation){loginError.textContent='تم إنشاء الحساب. افتح رسالة التأكيد في بريدك، ثم ارجع وسجّل الدخول.';return;}
+        }else{
+          await PZOrders.signIn(email,password);
+        }
+        passwordInput.value='';showLoggedIn();await loadOrders();
+      }
       catch(error){loginError.textContent=error.message||'تعذر تسجيل الدخول.';}
-      finally{button.disabled=false;}
+      finally{loginButton.disabled=false;}
+    });
+    document.getElementById('registerToggle').addEventListener('click',event=>{
+      creatingAccount=!creatingAccount;
+      loginTitle.textContent=creatingAccount?'إنشاء حساب المسؤول':'تسجيل دخول الإدارة';
+      loginButton.textContent=creatingAccount?'إنشاء الحساب':'دخول';
+      passwordInput.autocomplete=creatingAccount?'new-password':'current-password';
+      passwordInput.minLength=creatingAccount?8:1;
+      event.currentTarget.textContent=creatingAccount?'لديك حساب؟ تسجيل الدخول':'إنشاء حساب المسؤول';
+      loginError.textContent='';
     });
     document.getElementById('refreshButton').addEventListener('click',loadOrders);
     document.getElementById('logoutButton').addEventListener('click',async()=>{await PZOrders.signOut();showLoggedOut();});

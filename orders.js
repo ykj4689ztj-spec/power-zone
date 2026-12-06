@@ -80,6 +80,26 @@
     return data.user;
   }
 
+  async function signUpAdmin(email, password) {
+    let redirectTo = window.location.href.split('#')[0];
+    if (window.parent !== window) {
+      try { redirectTo = new URL('order-admin.html', window.parent.location.href).href; } catch (_) {}
+    }
+    const { data, error } = await getClient().auth.signUp({
+      email: cleanText(email, 254).toLowerCase(),
+      password,
+      options: { emailRedirectTo: redirectTo }
+    });
+    if (error) throw new Error("تعذر إنشاء الحساب. تحقق من البريد وكلمة المرور وإعداد تأكيد البريد.");
+    if (!data.session) return { needsConfirmation: true };
+    const { data: allowed, error: permissionError } = await getClient().rpc("is_powerzone_admin");
+    if (permissionError || allowed !== true) {
+      await getClient().auth.signOut();
+      throw new Error("تم إنشاء الحساب، لكن هذا البريد غير مصرح له كمسؤول.");
+    }
+    return { needsConfirmation: false, user: data.user };
+  }
+
   async function getSession() {
     const { data, error } = await getClient().auth.getSession();
     if (error) throw error;
@@ -115,5 +135,5 @@
     if (error) throw error;
   }
 
-  window.PZOrders = { submitOrder, signIn, getSession, isAdmin, listOrders, updateStatus, signOut };
+  window.PZOrders = { submitOrder, signIn, signUpAdmin, getSession, isAdmin, listOrders, updateStatus, signOut };
 })();
