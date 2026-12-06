@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102a3d">
+  <title>إدارة الطلبات | POWER ZONE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0e1f26;--surface:#17323a;--nav:#102a3d;--accent:#7fcfb4;--text:#e2eeeb;--muted:#a7bcbd;--line:#2b4a52;--danger:#ff9d9d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Arial,sans-serif}
+    header{background:var(--nav);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #0004}
+    header a{color:var(--accent);text-decoration:none;font-weight:bold}.brand{font-size:20px;direction:ltr}
+    main{width:min(1180px,94%);margin:34px auto 60px}.title{margin-bottom:24px}.title h1{margin:0;color:var(--accent);font-size:clamp(25px,4vw,34px)}.title p{color:var(--muted);margin:6px 0}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px #0003}
+    .login{max-width:460px;margin:40px auto}.login h2{margin:0 0 12px}.login label{display:block;margin:14px 0 5px;font-weight:bold}.login input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:#0f262e;color:var(--text);font-size:16px}
+    button{border:0;border-radius:9px;background:var(--accent);color:#0b1c26;padding:11px 17px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:20px;padding:13px}.subtle{background:#244750;color:var(--text)}.logout{background:#523439;color:#ffe1e1}
+    .help,.muted{color:var(--muted);font-size:13px}.error{color:var(--danger);min-height:24px;margin-top:12px}.hidden{display:none!important}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.toolbar h2{margin:0}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.count{color:var(--muted);font-size:13px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:850px;background:#122b33}th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th{background:#1d3d45;color:var(--accent);white-space:nowrap}td{max-width:280px;overflow-wrap:anywhere}.items{margin:0;padding:0 18px}.items li{margin:0 0 4px}.phone{direction:ltr;display:inline-block;unicode-bidi:plaintext}.status{border:1px solid var(--line);border-radius:8px;background:#0f262e;color:var(--text);padding:8px;min-width:130px}
+    .empty{text-align:center;padding:38px;color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+    @media(max-width:600px){header{padding:12px 4%}.brand{font-size:17px}.card{padding:16px}main{margin-top:24px}}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="index.html">⚡ POWER ZONE</a><a href="cart.html">العودة للسلة</a></header>
+  <main>
+    <div class="title"><h1>لوحة إدارة الطلبات</h1><p>الطلبات محفوظة في قاعدة بيانات آمنة. واتساب للتواصل فقط.</p></div>
+    <section class="card login" id="loginPanel">
+      <h2>تسجيل دخول الإدارة</h2>
+      <p class="help">الدخول متاح فقط للبريد الذي تم اعتماده كمسؤول للموقع.</p>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" id="loginButton" type="submit">دخول</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+    <section class="card hidden" id="ordersPanel">
+      <div class="toolbar"><div><h2>الطلبات</h2><span class="count" id="orderCount"></span></div><div class="toolbar-actions"><button class="subtle" id="refreshButton" type="button">تحديث</button><button class="logout" id="logoutButton" type="button">تسجيل خروج</button></div></div>
+      <p id="dashboardError" class="error" role="alert"></p>
+      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>رقم الهاتف</th><th>العنوان</th><th>المنتجات</th><th>الإجمالي التقريبي</th><th>الحالة</th></tr></thead><tbody id="ordersBody"></tbody></table><div class="empty hidden" id="emptyOrders">لا توجد طلبات محفوظة حتى الآن.</div></div>
+    </section>
+  </main>
+  <footer>POWER ZONE © 2026 | واتساب للتواصل: <a href="https://wa.me/201155284381" target="_blank" rel="noopener noreferrer">تواصل معنا</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="orders-config.js"></script>
+  <script src="orders.js"></script>
+  <script>
+    const loginPanel = document.getElementById('loginPanel');
+    const ordersPanel = document.getElementById('ordersPanel');
+    const loginError = document.getElementById('loginError');
+    const dashboardError = document.getElementById('dashboardError');
+    const ordersBody = document.getElementById('ordersBody');
+    const statuses = {new:'جديد',processing:'قيد التجهيز',completed:'مكتمل',cancelled:'ملغي'};
+    const money = value => Number(value || 0).toLocaleString('ar-EG',{maximumFractionDigits:2}) + ' جنيه';
+    const date = value => new Date(value).toLocaleString('ar-EG');
+
+    function showLoggedIn(){loginPanel.classList.add('hidden');ordersPanel.classList.remove('hidden');}
+    function showLoggedOut(){ordersPanel.classList.add('hidden');loginPanel.classList.remove('hidden');}
+    function cell(text, className){const td=document.createElement('td');td.textContent=text??'';if(className)td.className=className;return td;}
+
+    async function loadOrders(){
+      dashboardError.textContent='';
+      ordersBody.replaceChildren();
+      document.getElementById('emptyOrders').classList.add('hidden');
+      try{
+        if(!(await PZOrders.isAdmin())){await PZOrders.signOut();showLoggedOut();throw new Error('هذا الحساب غير مصرح له.');}
+        const orders=await PZOrders.listOrders();
+        document.getElementById('orderCount').textContent='آخر '+orders.length+' طلب (الحد الأقصى للعرض 100)';
+        if(!orders.length){document.getElementById('emptyOrders').classList.remove('hidden');return;}
+        orders.forEach(order=>{
+          const row=document.createElement('tr');
+          row.append(cell(date(order.created_at)));
+          row.append(cell(order.customer_name));
+          row.append(cell(order.customer_phone,'phone'));
+          row.append(cell(order.customer_address));
+          const products=document.createElement('td');const list=document.createElement('ul');list.className='items';
+          (Array.isArray(order.items)?order.items:[]).forEach(item=>{const li=document.createElement('li');li.textContent=(item.name||'منتج')+(item.color?' — '+item.color:'')+' × '+Number(item.quantity||0);list.append(li);});
+          if(order.customer_notes){const note=document.createElement('p');note.textContent='ملاحظة: '+order.customer_notes;products.append(note);}
+          products.append(list);row.append(products);row.append(cell(money(order.total)));
+          const statusCell=document.createElement('td');const select=document.createElement('select');select.className='status';select.setAttribute('aria-label','حالة الطلب');
+          Object.entries(statuses).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
+          select.value=order.status;select.addEventListener('change',async()=>{select.disabled=true;try{await PZOrders.updateStatus(order.id,select.value);}catch(error){dashboardError.textContent=error.message;select.value=order.status;}finally{select.disabled=false;}});
+          statusCell.append(select);row.append(statusCell);ordersBody.append(row);
+        });
+      }catch(error){dashboardError.textContent=error.message||'حدث خطأ أثناء تحميل الطلبات.';}
+    }
+
+    document.getElementById('loginForm').addEventListener('submit',async event=>{
+      event.preventDefault();loginError.textContent='';const button=document.getElementById('loginButton');button.disabled=true;
+      try{await PZOrders.signIn(document.getElementById('email').value,document.getElementById('password').value);document.getElementById('password').value='';showLoggedIn();await loadOrders();}
+      catch(error){loginError.textContent=error.message||'تعذر تسجيل الدخول.';}
+      finally{button.disabled=false;}
+    });
+    document.getElementById('refreshButton').addEventListener('click',loadOrders);
+    document.getElementById('logoutButton').addEventListener('click',async()=>{await PZOrders.signOut();showLoggedOut();});
+    (async()=>{try{if(await PZOrders.isAdmin()){showLoggedIn();await loadOrders();}}catch(error){showLoggedOut();}})();
+  </script>
+</body>
+</html>

@@ -327,11 +327,14 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <label for="customerAddress">العنوان بالتفصيل</label>
 <textarea id="customerAddress" placeholder="اكتب عنوان التوصيل بالتفصيل" autocomplete="street-address"></textarea>
 
-<button class="order" onclick="sendOrder()">
-تجهيز الطلب
+<label for="customerNotes">ملاحظات إضافية (اختياري)</label>
+<textarea id="customerNotes" placeholder="أي تفاصيل تساعدنا في تجهيز الطلب"></textarea>
+
+<button class="order" id="submitOrderButton" type="button" onclick="sendOrder()">
+حفظ الطلب وإرساله إلى المتجر
 </button>
 <p id="formError" role="alert" style="color:#ff9d9d;font-weight:bold;margin-top:10px"></p>
-<a id="orderLink" class="order" href="#" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none" hidden>إرسال الطلب على واتساب 💬</a>
+<p style="color:#a7bcbd;font-size:13px;margin-top:8px">سيتم حفظ طلبك في النظام. واتساب مخصص للتواصل فقط.</p>
 
 </div>
 
@@ -340,9 +343,13 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <footer>
 <p><strong>POWER ZONE</strong> © 2026 - جميع الحقوق محفوظة</p>
 <p>متجرك للأدوات الكهربائية ⚡</p>
+<p><a href="order-admin.html">لوحة إدارة الطلبات</a> | <a href="https://wa.me/201155284381" target="_blank" rel="noopener noreferrer">واتساب للتواصل فقط</a></p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="orders-config.js"></script>
+<script src="orders.js"></script>
 <script>
 (function(){
 const bar=document.querySelector("header.pz");
@@ -463,7 +470,6 @@ ${typeof item.image === "string" && (/^data:image\//i.test(item.image) || /^http
 `).join("");
 
 document.getElementById("totalLine").textContent=totalText(cart);
-document.getElementById("orderLink").hidden=true;
 
 document.getElementById("count").textContent=
 cart.reduce((sum,item)=>sum+item.quantity,0);
@@ -504,10 +510,9 @@ renderCart();
 
 function showError(text){
 document.getElementById("formError").textContent=text;
-if(text) document.getElementById("orderLink").hidden=true;
 }
 
-function sendOrder(){
+async function sendOrder(){
 
 const cart=getCart();
 
@@ -532,34 +537,36 @@ showError("من فضلك أدخل رقم موبايل مصري صحيح");
 return;
 }
 
-let message=
-"طلب جديد من متجر POWER ZONE\n\n"+
-"اسم العميل: "+name+"\n"+
-"رقم الموبايل: "+normalizedPhone+"\n"+
-"العنوان: "+address+"\n\n"+
-"المنتجات المطلوبة:\n";
-
-cart.forEach(item=>{
-message+="- "+item.name+
-(item.color ? " | اللون: "+item.color : "")+
-" | الكمية: "+item.quantity+" | "+priceText(item)+"\n";
-});
-
-message+=
-"\n"+totalText(cart)+"\n"+
-"من فضلكم أكدوا الأسعار والتوافر.";
-
-const whatsappURL=
-"https://wa.me/201155284381?text="+encodeURIComponent(message);
-
+const button=document.getElementById("submitOrderButton");
+button.disabled=true;
+button.textContent="جارٍ حفظ الطلب...";
 showError("");
-const link=document.getElementById("orderLink");
-link.href=whatsappURL;
-link.hidden=false;
+try{
+await PZOrders.submitOrder({
+name,
+phone:normalizedPhone,
+address,
+notes:document.getElementById("customerNotes").value,
+items:cart
+});
+localStorage.removeItem(cartKey);
+saveCart([]);
+document.getElementById("customerName").value="";
+document.getElementById("customerPhone").value="";
+document.getElementById("customerAddress").value="";
+document.getElementById("customerNotes").value="";
+renderCart();
+document.getElementById("cartItems").innerHTML='<div class="empty"><h2>تم حفظ طلبك بنجاح ✅</h2><p>سيتواصل معك المتجر لتأكيد التفاصيل. واتساب متاح للتواصل فقط.</p><a href="index.html">العودة إلى المتجر</a></div>';
+}catch(error){
+showError(error.message||"تعذر حفظ الطلب. حاول مرة أخرى.");
+}finally{
+button.disabled=false;
+button.textContent="حفظ الطلب وإرساله إلى المتجر";
+}
 }
 
 document.getElementById("customerForm").addEventListener("input",()=>{
-document.getElementById("orderLink").hidden=true;
+showError("");
 });
 
 renderCart();

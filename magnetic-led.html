@@ -142,8 +142,6 @@ section{padding:38px 4%}
 .cart-section{padding:15px}
 .cart-list li{font-size:12px}
 }
-#orderLink{display:block;text-align:center;margin-top:10px;background:#1f7a5c;color:white;padding:13px;border-radius:9px;font-weight:bold;text-decoration:none}
-#orderLink[hidden]{display:none}
 #orderStatus{color:#ff9d9d;font-weight:bold;margin-top:8px}
 </style>
 <style>
@@ -315,9 +313,8 @@ loading="lazy">
 <div class="cart-section">
 <h2>طلباتي من الماجنتك ليد</h2>
 <ul class="cart-list" id="cartList"></ul>
-<button class="send-order" onclick="sendOrder()">إرسال الطلب عبر واتساب 💬</button>
+<button class="send-order" onclick="sendOrder()">إكمال الطلب من السلة</button>
 <p id="orderStatus" aria-live="polite"></p>
-<a id="orderLink" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح واتساب وإرسال الطلب 💬</a>
 </div>
 </section>
 
@@ -433,7 +430,6 @@ input.value=1;
 }
 
 function renderCart(){
-document.getElementById("orderLink").hidden=true;
 const cart=getCart();
 const list=document.getElementById("cartList");
 list.innerHTML="";
@@ -485,19 +481,12 @@ document.getElementById("orderStatus").textContent="أضف منتجات للطل
 return;
 }
 
-let message="طلب جديد من POWER ZONE - قسم ماجنتك ليد:\n";
-
-magneticItems.forEach(item=>{
-message+="\n"+item.name+
-" - الكمية: "+Number(item.quantity??item.qty??0);
-});
-
-const phone="201155284381";
-
-document.getElementById("orderStatus").textContent="";
-const link=document.getElementById("orderLink");
-link.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
-link.hidden=false;
+document.getElementById("orderStatus").textContent="تم تجهيز المنتجات. أكمل بيانات التوصيل لحفظ الطلب.";
+if(window.parent!==window && typeof window.parent.openPage==="function"){
+window.parent.openPage("cart.html");
+}else{
+window.location.href="cart.html";
+}
 }
 
 window.addEventListener("storage",function(){
