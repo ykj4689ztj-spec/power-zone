@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a3d">
+  <title>متابعة الطلب | POWER ZONE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0e1f26;--surface:#17323a;--nav:#102a3d;--accent:#7fcfb4;--text:#e2eeeb;--muted:#a7bcbd;--line:#2b4a52}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 Arial,sans-serif}
+    header{background:var(--nav);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:var(--accent);text-decoration:none;font-weight:bold}.brand{direction:ltr;font-size:20px}
+    main{width:min(620px,92%);margin:45px auto}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px #0003}
+    h1{color:var(--accent);font-size:clamp(25px,5vw,34px);margin:0 0 8px}p{color:var(--muted);margin:8px 0 18px}label{display:block;font-weight:bold;margin:14px 0 6px}
+    input{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:#0f262e;color:var(--text);font:16px monospace;direction:ltr;text-align:left}
+    button{width:100%;padding:13px;margin-top:15px;border:0;border-radius:9px;background:#1f7a5c;color:white;font-weight:bold;font-size:16px;cursor:pointer}button:disabled{opacity:.6}
+    .message{min-height:28px;margin-top:12px;color:#ffb4b4}.result{margin-top:18px;padding:18px;border-radius:12px;border:1px solid var(--line);background:#102a3d}.result h2{margin:0;color:var(--accent)}.status{font-size:21px;font-weight:bold;color:var(--text)}.date{font-size:14px}
+    footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+  </style>
+</head>
+<body>
+<header><a class="brand" href="index.html">⚡ POWER ZONE</a><a href="cart.html">العودة للسلة</a></header>
+<main>
+  <section class="card">
+    <h1>تابع حالة طلبك</h1>
+    <p>أدخل رمز المتابعة الذي ظهر بعد تسجيل الطلب. الرمز سري؛ احتفظ به ولا تشاركه. سنعرض الحالة وتاريخ الطلب فقط، دون أي بيانات شخصية.</p>
+    <form id="trackingForm">
+      <label for="trackingToken">رمز المتابعة (64 خانة)</label>
+      <input id="trackingToken" name="trackingToken" type="text" minlength="64" maxlength="64" pattern="[a-fA-F0-9]{64}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button id="trackButton" type="submit">عرض حالة الطلب</button>
+    </form>
+    <p id="trackingMessage" class="message" role="alert"></p>
+    <section id="trackingResult" class="result" hidden aria-live="polite">
+      <h2>حالة الطلب</h2>
+      <p id="statusText" class="status"></p>
+      <p id="dateText" class="date"></p>
+    </section>
+  </section>
+</main>
+<footer>POWER ZONE © 2026 | واتساب للتواصل فقط</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="orders-config.js"></script>
+<script src="orders.js"></script>
+<script>
+const labels={new:"تم استلام الطلب",processing:"الطلب قيد التجهيز",completed:"الطلب مكتمل",cancelled:"الطلب ملغي"};
+document.getElementById("trackingForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=document.getElementById("trackButton"), message=document.getElementById("trackingMessage"), result=document.getElementById("trackingResult");
+  message.textContent="";result.hidden=true;button.disabled=true;button.textContent="جارٍ البحث...";
+  try{
+    const order=await PZOrders.trackOrder(document.getElementById("trackingToken").value);
+    document.getElementById("statusText").textContent=labels[order.status]||"حالة غير معروفة";
+    document.getElementById("dateText").textContent="تاريخ الطلب: "+new Date(order.createdAt).toLocaleString("ar-EG");
+    result.hidden=false;
+  }catch(error){message.textContent=error.message||"تعذر العثور على الطلب.";}
+  finally{button.disabled=false;button.textContent="عرض حالة الطلب";}
+});
+</script>
+</body>
+</html>

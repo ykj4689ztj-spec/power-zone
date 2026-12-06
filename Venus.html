@@ -303,7 +303,7 @@ if(!colorChoice){
 message.textContent='من فضلك اختر اللون';
 return;
 }
-if(!Number.isInteger(quantity)||quantity<1){
+if(!Number.isSafeInteger(quantity)||quantity<1){
 message.textContent='من فضلك أدخل كمية صحيحة';
 message.style.color='#ff9d9d';
 return;

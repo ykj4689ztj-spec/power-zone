@@ -63,7 +63,7 @@
         </form>
       </section>
       <p id="dashboardError" class="error" role="alert"></p>
-      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>رقم الهاتف</th><th>العنوان</th><th>المنتجات</th><th>الإجمالي التقريبي</th><th>الحالة</th></tr></thead><tbody id="ordersBody"></tbody></table><div class="empty hidden" id="emptyOrders">لا توجد طلبات محفوظة حتى الآن.</div></div>
+      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>رقم الهاتف</th><th>العنوان</th><th>المنتجات</th><th>الإجمالي التقريبي</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="ordersBody"></tbody></table><div class="empty hidden" id="emptyOrders">لا توجد طلبات محفوظة حتى الآن.</div></div>
     </section>
   </main>
   <footer>POWER ZONE © 2026 | واتساب للتواصل: <a href="https://wa.me/201155284381" target="_blank" rel="noopener noreferrer">تواصل معنا</a></footer>
@@ -112,7 +112,16 @@
           const statusCell=document.createElement('td');statusCell.dataset.label='الحالة';const select=document.createElement('select');select.className='status';select.setAttribute('aria-label','حالة الطلب');
           Object.entries(statuses).forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);});
           select.value=order.status;select.addEventListener('change',async()=>{select.disabled=true;try{await PZOrders.updateStatus(order.id,select.value);}catch(error){dashboardError.textContent=error.message;select.value=order.status;}finally{select.disabled=false;}});
-          statusCell.append(select);row.append(statusCell);ordersBody.append(row);
+          statusCell.append(select);row.append(statusCell);
+          const actionCell=document.createElement('td');actionCell.dataset.label='إجراء';
+          const deleteButton=document.createElement('button');deleteButton.type='button';deleteButton.className='logout';deleteButton.textContent='حذف الطلب';
+          deleteButton.addEventListener('click',async()=>{
+            if(!confirm('هل أنت متأكد من حذف هذا الطلب نهائيًا؟ لا يمكن التراجع عن الحذف.')) return;
+            deleteButton.disabled=true;dashboardError.textContent='';
+            try{await PZOrders.deleteOrder(order.id);row.remove();const remaining=ordersBody.querySelectorAll('tr').length;document.getElementById('orderCount').textContent='آخر '+remaining+' طلب (الحد الأقصى للعرض 100)';if(!remaining)document.getElementById('emptyOrders').classList.remove('hidden');}
+            catch(error){dashboardError.textContent=error.message||'تعذر حذف الطلب.';deleteButton.disabled=false;}
+          });
+          actionCell.append(deleteButton);row.append(actionCell);ordersBody.append(row);
         });
       }catch(error){dashboardError.textContent=error.message||'حدث خطأ أثناء تحميل الطلبات.';}
     }

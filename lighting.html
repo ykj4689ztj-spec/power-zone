@@ -298,7 +298,7 @@ function addToCart(name,button){
   message.textContent = "";
   message.className = "message";
 
-  if(!Number.isInteger(qty) || qty < 1){
+  if(!Number.isSafeInteger(qty) || qty < 1){
     message.classList.add("error-message");
     message.textContent = "من فضلك أدخل كمية صحيحة";
     input.focus();

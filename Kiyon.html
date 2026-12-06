@@ -88,7 +88,7 @@ if(!color){
 alert('من فضلك اختر اللون');
 return;
 }
-if(!Number.isInteger(quantity)||quantity<1){
+if(!Number.isSafeInteger(quantity)||quantity<1){
 alert('من فضلك حدد الكمية');
 return;
 }

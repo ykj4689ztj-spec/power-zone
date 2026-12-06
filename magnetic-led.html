@@ -395,7 +395,7 @@ const quantity=Number(input.value);
 success.style.display="none";
 error.style.display="none";
 
-if(!Number.isInteger(quantity)||quantity<1){
+if(!Number.isSafeInteger(quantity)||quantity<1){
 error.textContent="من فضلك أدخل كمية صحيحة تبدأ من 1";
 error.style.display="block";
 input.focus();

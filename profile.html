@@ -146,7 +146,7 @@ a.addEventListener("mouseleave",()=>gsap.to(a,{y:0,duration:.2}));
 function addToCart(){
   const quantity = Number(document.getElementById("quantity").value);
 
-  if(!Number.isInteger(quantity) || quantity < 1){
+  if(!Number.isSafeInteger(quantity) || quantity < 1){
     document.getElementById("message").textContent = "اكتب كمية صحيحة";
     return;
   }

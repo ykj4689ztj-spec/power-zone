@@ -189,7 +189,7 @@ function addToCart(name,button){
     card.querySelector(".color-options input")?.focus();
     return;
   }
-  if(!Number.isInteger(quantity) || quantity < 1){
+  if(!Number.isSafeInteger(quantity) || quantity < 1){
     message.textContent = "اكتب كمية صحيحة";
     return;
   }

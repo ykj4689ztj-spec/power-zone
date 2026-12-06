@@ -227,6 +227,7 @@ header.pz{display:block;position:sticky;top:0;z-index:100;margin:0;padding:10px 
 header.pz a{text-decoration:none;white-space:nowrap}
 header.pz .pz-logo{color:#7fcfb4;font-size:22px;font-weight:900;direction:ltr}
 header.pz .pz-cart{background:#7fcfb4;color:#0b1c26;padding:7px 14px;border-radius:30px;font-weight:bold;font-size:14px}
+header.pz .pz-track{color:#a6e3cf;border:1px solid #7fcfb455;padding:6px 12px;border-radius:30px;font-size:13px}
 .pz-names{display:flex;gap:8px;overflow-x:auto;max-width:1100px;margin:9px auto 0;padding:3px;scrollbar-width:none}
 header.pz .pz-names a{flex:none;color:#e5eaf0;font-size:14px;padding:6px 15px;border-radius:30px;border:1px solid #ffffff26;background:#ffffff0d}
 header.pz .pz-names a:hover{border-color:#7fcfb4;color:#a6e3cf}
@@ -278,6 +279,7 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <header class="pz">
 <div class="pz-top">
 <a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
+<a class="pz-track" href="order-track.html">متابعة طلب</a>
 <a class="pz-cart" href="cart.html">🛒 السلة (<span id="pzCount">0</span>)</a>
 </div>
 <nav class="pz-names" aria-label="الأقسام">
@@ -314,6 +316,12 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <p id="totalLine"></p>
 </div>
 
+<section class="summary" aria-labelledby="trackPromptTitle">
+<h2 id="trackPromptTitle">عندك طلب سابق؟</h2>
+<p>استخدم رمز المتابعة اللي ظهر لك بعد تسجيل الطلب علشان تعرف حالته.</p>
+<a href="order-track.html" style="display:inline-block;color:#7fcfb4;font-weight:bold">افتح صفحة متابعة الطلب</a>
+</section>
+
 <div class="customer-form" id="customerForm" style="display:none">
 
 <h2>📋 بيانات التوصيل</h2>
@@ -337,6 +345,16 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <p style="color:#a7bcbd;font-size:13px;margin-top:8px">سيتم حفظ طلبك في النظام. واتساب مخصص للتواصل فقط.</p>
 
 </div>
+
+<section class="customer-form" id="orderSuccess" hidden aria-live="polite">
+<h2>تم حفظ طلبك بنجاح</h2>
+<p>احتفظ برمز المتابعة ده؛ هتحتاجه علشان تشوف حالة الطلب. الرمز لا يكشف بياناتك الشخصية.</p>
+<label for="trackingTokenOutput">رمز متابعة طلبك</label>
+<input id="trackingTokenOutput" readonly dir="ltr" style="font-family:monospace;letter-spacing:1px">
+<button class="order" type="button" id="copyTrackingToken">نسخ الرمز</button>
+<a href="order-track.html" class="order" style="display:block;text-align:center;text-decoration:none">تابع حالة الطلب</a>
+<p id="copyTrackingMessage" role="status" style="margin-top:8px"></p>
+</section>
 
 </div>
 
@@ -394,7 +412,7 @@ cart=cart.map(item=>{
 const quantity=Number(item.quantity ?? item.qty ?? 1);
 return {
 ...item,
-quantity:Number.isInteger(quantity)&&quantity>0?quantity:1
+quantity:Number.isSafeInteger(quantity)&&quantity>0?quantity:1
 };
 });
 
@@ -542,7 +560,7 @@ button.disabled=true;
 button.textContent="جارٍ حفظ الطلب...";
 showError("");
 try{
-await PZOrders.submitOrder({
+const trackingToken=await PZOrders.submitOrder({
 name,
 phone:normalizedPhone,
 address,
@@ -556,6 +574,8 @@ document.getElementById("customerPhone").value="";
 document.getElementById("customerAddress").value="";
 document.getElementById("customerNotes").value="";
 renderCart();
+document.getElementById("trackingTokenOutput").value=trackingToken;
+document.getElementById("orderSuccess").hidden=false;
 document.getElementById("cartItems").innerHTML='<div class="empty"><h2>تم حفظ طلبك بنجاح ✅</h2><p>سيتواصل معك المتجر لتأكيد التفاصيل. واتساب متاح للتواصل فقط.</p><a href="index.html">العودة إلى المتجر</a></div>';
 }catch(error){
 showError(error.message||"تعذر حفظ الطلب. حاول مرة أخرى.");
@@ -567,6 +587,11 @@ button.textContent="حفظ الطلب وإرساله إلى المتجر";
 
 document.getElementById("customerForm").addEventListener("input",()=>{
 showError("");
+});
+
+document.getElementById("copyTrackingToken").addEventListener("click",async()=>{
+try{await navigator.clipboard.writeText(document.getElementById("trackingTokenOutput").value);document.getElementById("copyTrackingMessage").textContent="تم نسخ الرمز.";}
+catch(error){document.getElementById("trackingTokenOutput").select();document.getElementById("copyTrackingMessage").textContent="حدد الرمز وانسخه يدويًا.";}
 });
 
 renderCart();

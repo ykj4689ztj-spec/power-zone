@@ -386,7 +386,7 @@ function addToCart(name,button){
   success.style.display = "none";
   error.style.display = "none";
 
-  if(!Number.isInteger(qty) || qty < 1){
+  if(!Number.isSafeInteger(qty) || qty < 1){
     error.textContent = "من فضلك أدخل كمية صحيحة تبدأ من 1";
     error.style.display = "block";
     input.focus();
