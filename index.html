@@ -18,15 +18,15 @@ frame.addEventListener("load",()=>{
 if(current()==="order-admin.html") return;
 const target=frame.contentDocument?.querySelector(".pz-logo,header .brand,header h1");
 if(!target) return;
-let timer=null,armed=false,opened=false;
-const start=()=>{clearTimeout(timer);armed=false;opened=false;timer=setTimeout(()=>{timer=null;armed=true;},1300);};
-const cancel=()=>{if(timer){clearTimeout(timer);timer=null;}armed=false;};
-const finish=event=>{if(timer){clearTimeout(timer);timer=null;}if(armed){event.preventDefault();opened=true;openPage("order-admin.html");}armed=false;};
-target.addEventListener("pointerdown",start);
-["pointercancel","pointerleave"].forEach(name=>target.addEventListener(name,cancel));
-target.addEventListener("pointerup",finish);
-target.addEventListener("contextmenu",event=>{if(timer||armed) event.preventDefault();});
-target.addEventListener("click",event=>{if(opened){event.preventDefault();event.stopPropagation();opened=false;}},true);
+let timer=null,lastTap=0;
+frame.contentWindow.addEventListener("click",event=>{
+if(!target.contains(event.target)) return;
+event.preventDefault();event.stopImmediatePropagation();
+const now=Date.now();
+if(lastTap&&now-lastTap<=400){clearTimeout(timer);timer=null;lastTap=0;openPage("order-admin.html");return;}
+lastTap=now;
+if(event.target.closest("a")) timer=setTimeout(()=>{timer=null;lastTap=0;openPage("index.html");},400);
+},true);
 });
 }
 function show(){
