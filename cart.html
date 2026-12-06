@@ -272,6 +272,32 @@ button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.
 a{color:var(--pz-accent)}
 footer{background:#0b1c26!important;color:#a7bcbd!important}
 </style>
+<style id="cart-review-polish">
+.review-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.review-card{background:linear-gradient(145deg,#17323a,#122b33);border:1px solid #2b4a52;border-radius:18px;padding:clamp(16px,3vw,26px);margin:18px 0;box-shadow:0 12px 32px #0002}
+.review-card h2{font-size:20px;color:#7fcfb4;margin-bottom:14px}
+.review-table{display:grid;gap:12px}
+.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.cart-product{min-width:0}.item-info p{line-height:1.6}
+.quantity-editor{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid #35565b;border-radius:12px;background:#102a31}
+.quantity-editor button{width:36px;height:36px;border:0;border-radius:9px;background:#1f7a5c;color:#fff;font-size:20px;font-weight:bold;cursor:pointer}
+.quantity-editor button.remove{width:auto;height:36px;padding:0 11px;background:#4a2a30;color:#ffc2c2;font-size:13px}
+.quantity-editor input{width:86px;min-height:38px;padding:6px;text-align:center;border:1px solid #456268;border-radius:8px;background:#0e1f26;color:#e2eeeb;font-size:16px;font-weight:bold}
+.quantity-editor input::-webkit-inner-spin-button,.quantity-editor input::-webkit-outer-spin-button{opacity:1}
+.item-subtotal{display:block;margin-top:5px;color:#a6e3cf;font-size:13px;font-weight:bold}
+.review-summary{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0;padding:14px 0;border-top:1px solid #2b4a52}
+.review-summary dt{color:#a7bcbd}.review-summary dd{margin:0;text-align:left;font-weight:bold}
+.review-total{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:14px;border-top:1px solid #2b4a52;font-size:17px;font-weight:bold}
+.review-total strong{color:#7fcfb4;text-align:left}
+.review-note,.cart-notice{font-size:13px;color:#a7bcbd;margin-top:10px}
+.cart-notice{min-height:22px;color:#ffb4b4;font-weight:bold}
+.review-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;color:#a7bcbd;font-size:13px}
+.review-steps span{padding:5px 10px;border:1px solid #2b4a52;border-radius:999px}.review-steps .active{background:#1f7a5c;border-color:#1f7a5c;color:#fff}
+.customer-form .field-hint{font-size:12px;color:#a7bcbd;margin:5px 0 0}
+.customer-form input:invalid:not(:placeholder-shown),.customer-form textarea:invalid:not(:placeholder-shown){border-color:#b95c67!important}
+.order:focus-visible,.quantity-editor button:focus-visible,.quantity-editor input:focus-visible{outline:3px solid #a6e3cf;outline-offset:2px}
+@media(max-width:620px){header.pz .pz-top{flex-wrap:wrap;justify-content:space-between;gap:8px}.pz-top .pz-logo{font-size:19px}.pz-top .pz-track,.pz-top .pz-cart{font-size:12px;padding:6px 9px}.review-intro{align-items:flex-start}.cart-item{grid-template-columns:1fr;gap:12px}.quantity-editor{width:100%;justify-content:space-between}.quantity-editor input{flex:1;max-width:150px}.review-summary{grid-template-columns:1fr auto}.review-total{font-size:15px}.cart-thumb{width:60px;height:58px}}
+</style>
 </head>
 
 <body>
@@ -306,14 +332,19 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 
 <div class="container">
 
-<h2 class="section-title">منتجاتك المختارة</h2>
+<div class="review-intro">
+<h2 class="section-title">مراجعة طلبك</h2>
+<div class="review-steps" aria-label="خطوات الطلب"><span class="active">١. راجع المنتجات</span><span>٢. بيانات التوصيل</span><span>٣. تأكيد الطلب</span></div>
+</div>
 
-<div id="cartItems"></div>
+<div id="cartItems" class="review-table" aria-live="polite"></div>
+<p id="cartNotice" class="cart-notice" role="alert"></p>
 
-<div class="summary" id="summary" style="display:none">
-<h2>ملخص الطلب</h2>
-<p>إجمالي عدد القطع: <strong id="count">0</strong></p>
-<p id="totalLine"></p>
+<div class="review-card" id="summary" style="display:none">
+<h2>ملخص المنتجات</h2>
+<dl class="review-summary"><dt>عدد المنتجات المختلفة</dt><dd id="lineCount">0</dd><dt>إجمالي القطع</dt><dd><span id="count">0</span></dd></dl>
+<div class="review-total"><span>الإجمالي المبدئي</span><strong id="totalLine"></strong></div>
+<p class="review-note">السعر والتوصيل النهائيان يؤكدهما المتجر. المنتجات التي سعرها «عند الطلب» غير داخلة في الإجمالي.</p>
 </div>
 
 <section class="summary" aria-labelledby="trackPromptTitle">
@@ -322,29 +353,30 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <a href="order-track.html" style="display:inline-block;color:#7fcfb4;font-weight:bold">افتح صفحة متابعة الطلب</a>
 </section>
 
-<div class="customer-form" id="customerForm" style="display:none">
+<form class="customer-form" id="customerForm" style="display:none">
 
 <h2>📋 بيانات التوصيل</h2>
 
 <label for="customerName">الاسم بالكامل</label>
-<input type="text" id="customerName" placeholder="اكتب اسمك بالكامل" autocomplete="name">
+<input type="text" id="customerName" placeholder="اكتب اسمك بالكامل" autocomplete="name" minlength="2" maxlength="120" required>
 
 <label for="customerPhone">رقم الموبايل</label>
-<input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel">
+<input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" maxlength="20" required>
+<p class="field-hint">رقم مصري يبدأ بـ 010 أو 011 أو 012 أو 015.</p>
 
 <label for="customerAddress">العنوان بالتفصيل</label>
-<textarea id="customerAddress" placeholder="اكتب عنوان التوصيل بالتفصيل" autocomplete="street-address"></textarea>
+<textarea id="customerAddress" placeholder="اكتب عنوان التوصيل بالتفصيل" autocomplete="street-address" minlength="5" maxlength="500" required></textarea>
 
 <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
-<textarea id="customerNotes" placeholder="أي تفاصيل تساعدنا في تجهيز الطلب"></textarea>
+<textarea id="customerNotes" placeholder="أي تفاصيل تساعدنا في تجهيز الطلب" maxlength="1000"></textarea>
 
-<button class="order" id="submitOrderButton" type="button" onclick="sendOrder()">
+<button class="order" id="submitOrderButton" type="submit">
 حفظ الطلب وإرساله إلى المتجر
 </button>
 <p id="formError" role="alert" style="color:#ff9d9d;font-weight:bold;margin-top:10px"></p>
 <p style="color:#a7bcbd;font-size:13px;margin-top:8px">سيتم حفظ طلبك في النظام. واتساب مخصص للتواصل فقط.</p>
 
-</div>
+</form>
 
 <section class="customer-form" id="orderSuccess" hidden aria-live="polite">
 <h2>تم حفظ طلبك بنجاح</h2>
@@ -426,12 +458,16 @@ document.getElementById("pzCount").textContent=cart.reduce((sum,item)=>sum+Numbe
 }
 
 function hasPrice(item){
-return Number(item.price)>0;
+return Number.isFinite(Number(item.price))&&Number(item.price)>0;
+}
+
+function formatMoney(value){
+return Number(value).toLocaleString("ar-EG",{maximumFractionDigits:2})+" جنيه";
 }
 
 function priceText(item){
 return hasPrice(item)
-? "سعر القطعة: "+Number(item.price)+" جنيه | الإجمالي: "+Number(item.price)*item.quantity+" جنيه"
+? "سعر القطعة: "+formatMoney(item.price)+" | الإجمالي: "+formatMoney(Number(item.price)*item.quantity)
 : "السعر: عند الطلب";
 }
 
@@ -440,8 +476,8 @@ const priced=cart.filter(hasPrice);
 if(priced.length===0) return "الأسعار: عند الطلب من المحل";
 const total=priced.reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
 return priced.length===cart.length
-? "إجمالي السعر: "+total+" جنيه"
-: "إجمالي المنتجات المسعّرة: "+total+" جنيه (الباقي السعر عند الطلب)";
+? formatMoney(total)
+: formatMoney(total)+" (المنتجات غير المسعّرة تُحدد لاحقًا)";
 }
 
 function renderCart(){
@@ -462,14 +498,16 @@ container.innerHTML=`
 
 summary.style.display="none";
 customerForm.style.display="none";
+document.getElementById("lineCount").textContent="0";
 return;
 }
 
 summary.style.display="block";
 customerForm.style.display="block";
+document.getElementById("lineCount").textContent=cart.length.toLocaleString("ar-EG");
 
 container.innerHTML=cart.map((item,index)=>`
-<div class="cart-item">
+<article class="cart-item" aria-label="${escapeHTML(item.name)}">
 <div class="cart-product">
 ${typeof item.image === "string" && (/^data:image\//i.test(item.image) || /^https?:\/\//i.test(item.image)) ? `<img class="cart-thumb" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name + (item.color ? " - اللون " + item.color : ""))}" loading="lazy">` : ""}
 <div class="item-info">
@@ -478,13 +516,14 @@ ${typeof item.image === "string" && (/^data:image\//i.test(item.image) || /^http
 </div>
 </div>
 
-<div class="controls">
-<button onclick="changeQty(${index},-1)" aria-label="تقليل الكمية">−</button>
-<strong>${item.quantity}</strong>
-<button onclick="changeQty(${index},1)" aria-label="زيادة الكمية">+</button>
-<button class="remove" onclick="removeItem(${index})">حذف</button>
+<div class="quantity-editor" aria-label="تعديل كمية ${escapeHTML(item.name)}">
+<button type="button" onclick="changeQty(${index},-1)" aria-label="تقليل الكمية">−</button>
+<input type="number" min="1" step="1" inputmode="numeric" value="${item.quantity}" aria-label="الكمية المطلوبة من ${escapeHTML(item.name)}" onchange="setQty(${index},this.value)">
+<button type="button" onclick="changeQty(${index},1)" aria-label="زيادة الكمية">+</button>
+<button type="button" class="remove" onclick="removeItem(${index})">حذف</button>
 </div>
 </div>
+</article>
 `).join("");
 
 document.getElementById("totalLine").textContent=totalText(cart);
@@ -505,10 +544,19 @@ return {
 });
 }
 
+function setQty(index,value){
+const cart=getCart();
+const quantity=Number(value);
+if(!cart[index]) return;
+if(!Number.isSafeInteger(quantity)||quantity<1){showCartNotice("اكتب كمية صحيحة كعدد صحيح أكبر من صفر.");renderCart();return;}
+cart[index].quantity=quantity;
+saveCart(cart);renderCart();
+}
+
 function changeQty(index,amount){
 const cart=getCart();
 if(!cart[index]) return;
-
+if(!Number.isSafeInteger(cart[index].quantity+amount)||cart[index].quantity+amount<1){if(cart[index].quantity+amount<1)cart.splice(index,1);else showCartNotice("وصلت لأقصى قيمة رقمية آمنة.");saveCart(cart);renderCart();return;}
 cart[index].quantity+=amount;
 
 if(cart[index].quantity<=0){
@@ -518,6 +566,8 @@ cart.splice(index,1);
 saveCart(cart);
 renderCart();
 }
+
+function showCartNotice(text){document.getElementById("cartNotice").textContent=text;setTimeout(()=>{document.getElementById("cartNotice").textContent="";},4000);}
 
 function removeItem(index){
 const cart=getCart();
@@ -588,6 +638,7 @@ button.textContent="حفظ الطلب وإرساله إلى المتجر";
 document.getElementById("customerForm").addEventListener("input",()=>{
 showError("");
 });
+document.getElementById("customerForm").addEventListener("submit",event=>{event.preventDefault();sendOrder();});
 
 document.getElementById("copyTrackingToken").addEventListener("click",async()=>{
 try{await navigator.clipboard.writeText(document.getElementById("trackingTokenOutput").value);document.getElementById("copyTrackingMessage").textContent="تم نسخ الرمز.";}
