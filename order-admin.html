@@ -35,7 +35,19 @@
         <button class="primary" id="loginButton" type="submit">دخول</button>
       </form>
       <p class="help" style="text-align:center;margin:12px 0 0">أول مرة هنا؟ <button class="subtle" id="registerToggle" type="button">إنشاء حساب المسؤول</button></p>
+      <p class="help" style="text-align:center;margin:8px 0 0"><button class="subtle" id="forgotPassword" type="button">نسيت كلمة المرور؟</button></p>
       <p id="loginError" class="error" role="alert"></p>
+    </section>
+    <section class="card login hidden" id="recoveryPanel">
+      <h2>تعيين كلمة مرور جديدة</h2>
+      <p class="help">الرابط صالح لاستعادة الحساب. اختر كلمة مرور جديدة لا تقل عن 12 حرفًا.</p>
+      <form id="recoveryForm">
+        <label for="recoveryPassword">كلمة المرور الجديدة</label><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="recoveryPasswordConfirm">تأكيد كلمة المرور</label><input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" minlength="12" required>
+        <button class="primary" id="recoveryButton" type="submit">حفظ كلمة المرور الجديدة</button>
+      </form>
+      <p id="recoveryMessage" class="error" role="alert"></p>
+      <button class="subtle" id="returnToLogin" type="button">العودة لتسجيل الدخول</button>
     </section>
     <section class="card hidden" id="ordersPanel">
       <div class="toolbar"><div><h2>الطلبات</h2><span class="count" id="orderCount"></span></div><div class="toolbar-actions"><button class="subtle" id="refreshButton" type="button">تحديث</button><button class="logout" id="logoutButton" type="button">تسجيل خروج</button></div></div>
@@ -60,6 +72,7 @@
   <script src="orders.js"></script>
   <script>
     const loginPanel = document.getElementById('loginPanel');
+    const recoveryPanel = document.getElementById('recoveryPanel');
     const ordersPanel = document.getElementById('ordersPanel');
     const loginError = document.getElementById('loginError');
     const dashboardError = document.getElementById('dashboardError');
@@ -68,6 +81,7 @@
     const loginButton = document.getElementById('loginButton');
     const passwordInput = document.getElementById('password');
     let creatingAccount = false;
+    function cleanRecoveryUrl(){const url=new URL(location.href);url.searchParams.delete('recovery');url.hash='';history.replaceState({},document.title,url.pathname+url.search);}
     const statuses = {new:'جديد',processing:'قيد التجهيز',completed:'مكتمل',cancelled:'ملغي'};
     const money = value => Number(value || 0).toLocaleString('ar-EG',{maximumFractionDigits:2}) + ' جنيه';
     const date = value => new Date(value).toLocaleString('ar-EG');
@@ -129,6 +143,33 @@
       event.currentTarget.textContent=creatingAccount?'لديك حساب؟ تسجيل الدخول':'إنشاء حساب المسؤول';
       loginError.textContent='';
     });
+    document.getElementById('forgotPassword').addEventListener('click',async event=>{
+      loginError.textContent='';const button=event.currentTarget;button.disabled=true;
+      try{
+        await PZOrders.sendPasswordReset(document.getElementById('email').value);
+        loginError.textContent='إذا كان البريد مسجلًا، فستصلك رسالة برابط آمن لإعادة تعيين كلمة المرور.';
+      }catch(error){loginError.textContent=error.message||'تعذر إرسال رابط إعادة التعيين.';}
+      finally{button.disabled=false;}
+    });
+    document.getElementById('recoveryForm').addEventListener('submit',async event=>{
+      event.preventDefault();const message=document.getElementById('recoveryMessage');
+      const first=document.getElementById('recoveryPassword').value;
+      const second=document.getElementById('recoveryPasswordConfirm').value;
+      if(first!==second){message.textContent='كلمتا المرور غير متطابقتين.';return;}
+      const button=document.getElementById('recoveryButton');button.disabled=true;message.textContent='';
+      try{
+        await PZOrders.updatePassword(first);await PZOrders.signOut().catch(()=>{});
+        document.getElementById('recoveryPassword').value='';document.getElementById('recoveryPasswordConfirm').value='';
+        recoveryPanel.classList.add('hidden');loginPanel.classList.remove('hidden');
+        loginError.textContent='تم تغيير كلمة المرور. سجّل الدخول باستخدام الجديدة.';
+        cleanRecoveryUrl();
+      }catch(error){message.textContent=error.message||'تعذر تغيير كلمة المرور. اطلب رابطًا جديدًا وحاول مرة أخرى.';}
+      finally{button.disabled=false;}
+    });
+    document.getElementById('returnToLogin').addEventListener('click',()=>{
+      recoveryPanel.classList.add('hidden');loginPanel.classList.remove('hidden');
+      cleanRecoveryUrl();
+    });
     document.getElementById('refreshButton').addEventListener('click',loadOrders);
     document.getElementById('passwordPanelToggle').addEventListener('click',event=>{
       const form=document.getElementById('passwordForm');form.classList.toggle('hidden');
@@ -145,7 +186,18 @@
       finally{button.disabled=false;}
     });
     document.getElementById('logoutButton').addEventListener('click',async()=>{await PZOrders.signOut();showLoggedOut();});
-    (async()=>{try{if(await PZOrders.isAdmin()){showLoggedIn();await loadOrders();}}catch(error){showLoggedOut();}})();
+    (async()=>{
+      try{
+        const flow=new URLSearchParams(location.hash.slice(1));
+        if(flow.get('type')==='recovery'||new URLSearchParams(location.search).get('recovery')==='1'){
+          const session=await PZOrders.getSession();
+          if(session){loginPanel.classList.add('hidden');ordersPanel.classList.add('hidden');recoveryPanel.classList.remove('hidden');}
+          else{loginError.textContent='رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.';}
+          return;
+        }
+        if(await PZOrders.isAdmin()){showLoggedIn();await loadOrders();}
+      }catch(error){showLoggedOut();}
+    })();
   </script>
 </body>
 </html>

@@ -110,6 +110,16 @@
     if (error) throw new Error("تعذر تغيير كلمة المرور. جرّب كلمة أخرى أو سجّل الدخول مجددًا.");
   }
 
+  async function sendPasswordReset(email) {
+    const address = cleanText(email, 254).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      throw new Error("اكتب بريدًا إلكترونيًا صحيحًا أولًا.");
+    }
+    const redirectTo = "https://ykj4689ztj-spec.github.io/power-zone/order-admin.html?recovery=1";
+    const { error } = await getClient().auth.resetPasswordForEmail(address, { redirectTo });
+    if (error) throw new Error("تعذر إرسال رابط التغيير. تأكد من إعداد رابط الاستعادة وحاول مرة أخرى.");
+  }
+
   async function getSession() {
     const { data, error } = await getClient().auth.getSession();
     if (error) throw error;
@@ -145,5 +155,5 @@
     if (error) throw error;
   }
 
-  window.PZOrders = { submitOrder, signIn, signUpAdmin, updatePassword, getSession, isAdmin, listOrders, updateStatus, signOut };
+  window.PZOrders = { submitOrder, signIn, signUpAdmin, updatePassword, sendPasswordReset, getSession, isAdmin, listOrders, updateStatus, signOut };
 })();
