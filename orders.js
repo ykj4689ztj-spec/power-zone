@@ -100,6 +100,16 @@
     return { needsConfirmation: false, user: data.user };
   }
 
+  async function updatePassword(password) {
+    if (typeof password !== "string" || password.length < 12) {
+      throw new Error("اختر كلمة مرور لا تقل عن 12 حرفًا.");
+    }
+    const { data: sessionData, error: sessionError } = await getClient().auth.getSession();
+    if (sessionError || !sessionData.session) throw new Error("سجّل الدخول أولًا لتغيير كلمة المرور.");
+    const { error } = await getClient().auth.updateUser({ password });
+    if (error) throw new Error("تعذر تغيير كلمة المرور. جرّب كلمة أخرى أو سجّل الدخول مجددًا.");
+  }
+
   async function getSession() {
     const { data, error } = await getClient().auth.getSession();
     if (error) throw error;
@@ -135,5 +145,5 @@
     if (error) throw error;
   }
 
-  window.PZOrders = { submitOrder, signIn, signUpAdmin, getSession, isAdmin, listOrders, updateStatus, signOut };
+  window.PZOrders = { submitOrder, signIn, signUpAdmin, updatePassword, getSession, isAdmin, listOrders, updateStatus, signOut };
 })();

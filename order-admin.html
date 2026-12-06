@@ -16,9 +16,10 @@
     button{border:0;border-radius:9px;background:var(--accent);color:#0b1c26;padding:11px 17px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:20px;padding:13px}.subtle{background:#244750;color:var(--text)}.logout{background:#523439;color:#ffe1e1}
     .help,.muted{color:var(--muted);font-size:13px}.error{color:var(--danger);min-height:24px;margin-top:12px}.hidden{display:none!important}
     .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.toolbar h2{margin:0}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.count{color:var(--muted);font-size:13px}
+    .password-panel{margin:0 0 18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#122b33}.password-panel h3{margin:0 0 6px;color:var(--accent)}.password-panel p{margin:0 0 10px;color:var(--muted);font-size:13px}.password-panel form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.password-panel label{display:block;font-weight:bold;font-size:13px}.password-panel input{width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px;background:#0f262e;color:var(--text);font-size:16px}.password-panel .error{grid-column:1/-1;margin:0}.password-panel .subtle{grid-column:1/-1;justify-self:start}.password-panel .primary{width:auto;margin:0;padding:11px 15px}
     .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:850px;background:#122b33}th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th{background:#1d3d45;color:var(--accent);white-space:nowrap}td{max-width:280px;overflow-wrap:anywhere}.items{margin:0;padding:0 18px}.items li{margin:0 0 4px}.phone{direction:ltr;display:inline-block;unicode-bidi:plaintext}.status{border:1px solid var(--line);border-radius:8px;background:#0f262e;color:var(--text);padding:8px;min-width:130px}
     .empty{text-align:center;padding:38px;color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
-    @media(max-width:600px){header{padding:12px 4%}.brand{font-size:17px}.card{padding:16px}main{margin-top:24px}}
+    @media(max-width:600px){header{padding:12px 4%}.brand{font-size:17px}.card{padding:16px}main{margin-top:24px}.password-panel form{grid-template-columns:1fr}.password-panel .primary{width:100%}}
   </style>
 </head>
 <body>
@@ -38,6 +39,17 @@
     </section>
     <section class="card hidden" id="ordersPanel">
       <div class="toolbar"><div><h2>الطلبات</h2><span class="count" id="orderCount"></span></div><div class="toolbar-actions"><button class="subtle" id="refreshButton" type="button">تحديث</button><button class="logout" id="logoutButton" type="button">تسجيل خروج</button></div></div>
+      <section class="password-panel" aria-labelledby="passwordTitle">
+        <h3 id="passwordTitle">أمان الحساب</h3>
+        <p>لتغيير كلمة المرور، اكتب كلمة جديدة مرتين. يجب أن تكون 12 حرفًا على الأقل.</p>
+        <button class="subtle" id="passwordPanelToggle" type="button">تغيير كلمة المرور</button>
+        <form id="passwordForm" class="hidden">
+          <label>كلمة المرور الجديدة<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>تأكيد كلمة المرور<input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+          <button class="primary" id="changePasswordButton" type="submit">حفظ كلمة المرور</button>
+          <p id="passwordMessage" class="error" role="status"></p>
+        </form>
+      </section>
       <p id="dashboardError" class="error" role="alert"></p>
       <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>العميل</th><th>رقم الهاتف</th><th>العنوان</th><th>المنتجات</th><th>الإجمالي التقريبي</th><th>الحالة</th></tr></thead><tbody id="ordersBody"></tbody></table><div class="empty hidden" id="emptyOrders">لا توجد طلبات محفوظة حتى الآن.</div></div>
     </section>
@@ -118,6 +130,20 @@
       loginError.textContent='';
     });
     document.getElementById('refreshButton').addEventListener('click',loadOrders);
+    document.getElementById('passwordPanelToggle').addEventListener('click',event=>{
+      const form=document.getElementById('passwordForm');form.classList.toggle('hidden');
+      event.currentTarget.textContent=form.classList.contains('hidden')?'تغيير كلمة المرور':'إخفاء النموذج';
+      document.getElementById('passwordMessage').textContent='';
+    });
+    document.getElementById('passwordForm').addEventListener('submit',async event=>{
+      event.preventDefault();const message=document.getElementById('passwordMessage');
+      const first=document.getElementById('newPassword').value;const second=document.getElementById('confirmPassword').value;
+      if(first!==second){message.textContent='كلمتا المرور غير متطابقتين.';return;}
+      const button=document.getElementById('changePasswordButton');button.disabled=true;message.textContent='';
+      try{await PZOrders.updatePassword(first);message.textContent='تم تغيير كلمة المرور بنجاح. استخدمها في تسجيل الدخول القادم.';document.getElementById('newPassword').value='';document.getElementById('confirmPassword').value='';}
+      catch(error){message.textContent=error.message||'تعذر تغيير كلمة المرور.';}
+      finally{button.disabled=false;}
+    });
     document.getElementById('logoutButton').addEventListener('click',async()=>{await PZOrders.signOut();showLoggedOut();});
     (async()=>{try{if(await PZOrders.isAdmin()){showLoggedIn();await loadOrders();}}catch(error){showLoggedOut();}})();
   </script>
