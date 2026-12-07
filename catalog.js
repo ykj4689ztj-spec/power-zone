@@ -1,7 +1,8 @@
 (function(){
   const client=window.PZOrders;
   if(!client) return;
-  const file=decodeURIComponent(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  let file=decodeURIComponent(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  try{if(window.parent!==window){const embedded=decodeURIComponent(window.parent.location.hash.slice(1));if(embedded)file=(embedded.endsWith('.html')?embedded:embedded+'.html').toLowerCase()}}catch(_){}
   const money=value=>Number(value).toLocaleString('ar-EG',{maximumFractionDigits:2})+' جنيه';
   const validImage=value=>typeof value==='string'&&/^https:\/\//i.test(value);
   const getCart=()=>{try{const x=JSON.parse(localStorage.getItem('powerZoneCart')||'[]');return Array.isArray(x)?x:[]}catch(_){return[]}};
@@ -9,7 +10,7 @@
   function updateExisting(card,item){
     card.dataset.catalogId=item.id;card.dataset.catalogSlug=item.slug;
     const heading=card.querySelector('h2,h3,h4');if(heading)heading.textContent=item.name;
-    if(item.price!==null&&item.price!==undefined){let p=card.querySelector('.price');if(!p){p=document.createElement('div');p.className='price';(card.querySelector('.info,.product-info')||card).append(p)}p.textContent=money(item.price)}
+    let p=card.querySelector('.price');if(item.price===null||item.price===undefined){if(p)p.textContent='السعر عند الطلب'}else{if(!p){p=document.createElement('div');p.className='price';(card.querySelector('.info,.product-info')||card).append(p)}p.textContent=money(item.price)}
     const img=card.querySelector('img');if(img&&validImage(item.image_url)){img.src=item.image_url;img.alt=item.name}
     card.hidden=!item.active;
   }
