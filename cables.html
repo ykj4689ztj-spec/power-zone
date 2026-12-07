@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102a3d">
-<title>الأسلاك والكابلات | POWER ZONE</title>
 
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#102a3d" name="theme-color"/>
+<title>الأسلاك والكابلات | POWER ZONE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -143,7 +143,6 @@ header.pz .pz-names{flex-wrap:nowrap;justify-content:flex-start}
 p[style*="64748b"]{color:#a7bcbd!important}
 .add-cart,.add-btn,.send-order,button.add{background:#1f7a5c!important;color:#fff!important}
 </style>
-
 <style id="pz-unified-theme">
 :root{color-scheme:dark;--pz-bg:#0e1f26;--pz-surface:#17323a;--pz-nav:#102a3d;--pz-accent:#7fcfb4;--pz-text:#e2eeeb;--pz-muted:#a7bcbd}
 html,body{background:var(--pz-bg)!important;color:var(--pz-text)!important}
@@ -164,63 +163,51 @@ a{color:var(--pz-accent)}
 footer{background:#0b1c26!important;color:#a7bcbd!important}
 </style>
 </head>
-
 <body>
-
 <header class="pz">
 <div class="pz-top">
 <a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
 <a class="pz-cart" href="cart.html">🛒 السلة (<span id="cartCount">0</span>)</a>
 </div>
-<nav class="pz-names" aria-label="الأقسام">
+<nav aria-label="الأقسام" class="pz-names">
 <a href="index.html">الرئيسية</a>
 <a href="Venus.html">فينوس</a>
 <a href="Sanchi.html">سانشي</a>
 <a href="kyon.html">كيون</a>
 <a href="hoses.html">الخراطيم</a>
 <a href="lighting.html">الإضاءة</a>
-<a href="cables.html" aria-current="page">الأسلاك والكابلات</a>
+<a aria-current="page" href="cables.html">الأسلاك والكابلات</a>
 <a href="tools.html">الأدوات</a>
 <a href="breakers.html">القواطع</a>
 <a href="magnetic-led.html">ماجنتك ليد</a>
 <a href="profile.html">البروفايل</a>
 </nav>
-<div class="pz-line" aria-hidden="true"><i></i></div>
+<div aria-hidden="true" class="pz-line"><i></i></div>
 </header>
-
 <div class="hero">
 <div class="hero-label">POWER ZONE COLLECTION</div>
 <h1>الأسلاك والكابلات</h1>
-<p>أسلاك سويدي وميجا بمقاسات مختلفة<br>السعر حسب سعر اليوم</p>
+<p>أسلاك سويدي وميجا بمقاسات مختلفة<br/>السعر حسب سعر اليوم</p>
 </div>
-
 <section>
-
 <div class="section-heading">
-<small>WIRES & CABLES</small>
+<small>WIRES &amp; CABLES</small>
 <h2>منتجات الأسلاك</h2>
 <p>اختار الشركة والمقاس والكمية واكتب ملاحظتك لكل صنف</p>
 </div>
-
 <div class="brand-title">⚡ أولاً: أسلاك السويدي الأصلي</div>
 <div class="products" id="swediProducts"></div>
-
 <div class="brand-title">⚡ ثانياً: أسلاك ميجا</div>
 <div class="products" id="megaProducts"></div>
-
 <div class="price-note">
 📌 أسعار الأسلاك متغيرة حسب سعر اليوم، برجاء التواصل معنا لتأكيد السعر قبل الطلب.
 </div>
-
 </section>
-
 <footer>
 <p>© 2026 <strong>POWER ZONE</strong> - جميع الحقوق محفوظة</p>
 <p>متجرك للأدوات الكهربائية ⚡</p>
 </footer>
-
-<a class="whatsapp" href="https://wa.me/201155284381" target="_blank" rel="noopener noreferrer">واتساب 💬</a>
-
+<a class="whatsapp" href="https://wa.me/201155284381" rel="noopener noreferrer" target="_blank">واتساب 💬</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 (function(){
@@ -385,7 +372,6 @@ createProducts("سويدي","swediProducts");
 createProducts("ميجا","megaProducts");
 updateCartCount();
 </script>
-
 <script>
 (function(){
 const pics=document.querySelectorAll(".product img,.product-image img");
@@ -562,5 +548,10 @@ window.parent.openPage(h);
   }, true);
 })();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="orders-config.js"></script>
+<script src="orders.js"></script>
+<script src="catalog.js"></script>
 </body>
 </html>
