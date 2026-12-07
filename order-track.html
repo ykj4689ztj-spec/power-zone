@@ -22,10 +22,10 @@
 <main>
   <section class="card">
     <h1>تابع حالة طلبك</h1>
-    <p>أدخل رمز المتابعة الذي ظهر بعد تسجيل الطلب. الرمز سري؛ احتفظ به ولا تشاركه. سنعرض الحالة وتاريخ الطلب فقط، دون أي بيانات شخصية.</p>
+    <p>أدخل رمز المتابعة المكوّن من 32 خانة (وتظل الرموز القديمة ذات 64 خانة صالحة). احتفظ به ولا تشاركه. سنعرض الحالة وتاريخ الطلب فقط، دون بيانات شخصية.</p>
     <form id="trackingForm">
-      <label for="trackingToken">رمز المتابعة (64 خانة)</label>
-      <input id="trackingToken" name="trackingToken" type="text" minlength="64" maxlength="64" pattern="[a-fA-F0-9]{64}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <label for="trackingToken">رمز المتابعة</label>
+      <input id="trackingToken" name="trackingToken" type="text" maxlength="80" inputmode="text" placeholder="الصق رمز المتابعة هنا" autocomplete="off" autocapitalize="off" spellcheck="false" required>
       <button id="trackButton" type="submit">عرض حالة الطلب</button>
     </form>
     <p id="trackingMessage" class="message" role="alert"></p>
