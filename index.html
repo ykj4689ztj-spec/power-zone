@@ -23,7 +23,7 @@ frame.contentWindow.addEventListener("click",event=>{
 if(!target.contains(event.target)) return;
 event.preventDefault();event.stopImmediatePropagation();
 const now=Date.now();
-if(lastTap&&now-lastTap<=400){clearTimeout(timer);timer=null;lastTap=0;openPage("order-admin.html");return;}
+if(lastTap&&now-lastTap<=400){clearTimeout(timer);timer=null;lastTap=0;window.location.href="order-admin.html?staff=1&v=de9b65d";return;}
 lastTap=now;
 if(event.target.closest("a")) timer=setTimeout(()=>{timer=null;lastTap=0;openPage("index.html");},400);
 },true);
