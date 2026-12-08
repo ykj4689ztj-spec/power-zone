@@ -15,6 +15,16 @@
 
   function cleanText(value, maxLength) { return String(value ?? "").trim().slice(0, maxLength); }
   function normalizeTrackingToken(value) { return cleanText(value, 120).normalize("NFKC").toLowerCase().replace(/[\s\-\u00a0\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, ""); }
+  function generateTrackingToken() {
+    let digits = "";
+    while (digits.length < 24) {
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      for (let i = 0; i < bytes.length && digits.length < 24; i++) {
+        if (bytes[i] < 250) digits += String(bytes[i] % 10);
+      }
+    }
+    return digits;
+  }
   function prepareOrder(input) {
     const customerName=cleanText(input.name,120), customerPhone=cleanText(input.phone,30).replace(/[\s-]/g,""), customerAddress=cleanText(input.address,500), customerNotes=cleanText(input.notes,1000), cart=Array.isArray(input.items)?input.items:[];
     if(customerName.length<2) throw new Error("اكتب الاسم بالكامل.");
@@ -26,8 +36,8 @@
     if(!Number.isFinite(total))throw new Error("قيمة الطلب كبيرة جدًا. قسّم الكمية على أكثر من طلب.");
     return{customer_name:customerName,customer_phone:customerPhone,customer_address:customerAddress,customer_notes:customerNotes,items,total};
   }
-  async function submitOrder(input){const payload=prepareOrder(input),random=crypto.getRandomValues(new Uint8Array(16)),trackingToken=Array.from(random,b=>b.toString(16).padStart(2,"0")).join(""),digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(trackingToken)),trackingTokenHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");const{error}=await getClient().from("orders").insert({...payload,tracking_token_hash:trackingTokenHash});if(error)throw new Error("لم يتم حفظ الطلب. "+(error.message||"حاول مرة أخرى."));return trackingToken;}
-  async function trackOrder(token){token=normalizeTrackingToken(token);if(!/^(?:[a-f0-9]{32}|[a-f0-9]{64})$/.test(token))throw new Error("اكتب رمزًا صحيحًا من 32 خانة أو 64 خانة للرموز القديمة.");const{data,error}=await getClient().rpc("track_powerzone_order",{p_tracking_token:token});if(error)throw new Error("تعذر التحقق من الرمز الآن. حاول مرة أخرى.");if(!Array.isArray(data)||!data.length)throw new Error("لم نعثر على طلب بهذا الرمز. راجع الرمز وحاول مرة أخرى.");return{status:data[0].order_status,createdAt:data[0].order_created_at};}
+  async function submitOrder(input){const payload=prepareOrder(input),trackingToken=generateTrackingToken(),digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(trackingToken)),trackingTokenHash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");const{error}=await getClient().from("orders").insert({...payload,tracking_token_hash:trackingTokenHash});if(error)throw new Error("لم يتم حفظ الطلب. "+(error.message||"حاول مرة أخرى."));return trackingToken;}
+  async function trackOrder(token){token=normalizeTrackingToken(token);if(!/^(?:[0-9]{24}|[a-f0-9]{32}|[a-f0-9]{64})$/.test(token))throw new Error("اكتب الرمز الجديد المكوّن من 24 رقمًا، أو الصق رمزًا قديمًا.");const{data,error}=await getClient().rpc("track_powerzone_order",{p_tracking_token:token});if(error)throw new Error("تعذر التحقق من الرمز الآن. حاول مرة أخرى.");if(!Array.isArray(data)||!data.length)throw new Error("لم نعثر على طلب بهذا الرمز. راجع الرمز وحاول مرة أخرى.");return{status:data[0].order_status,createdAt:data[0].order_created_at};}
   async function signIn(email,password){const{data,error}=await getClient().auth.signInWithPassword({email:cleanText(email,254).toLowerCase(),password});if(error)throw new Error("تعذر تسجيل الدخول. راجع البريد وكلمة المرور.");const{data:allowed,error:permissionError}=await getClient().rpc("is_powerzone_admin");if(permissionError||allowed!==true){await getClient().auth.signOut();throw new Error("هذا الحساب غير مصرح له بعرض الطلبات.");}return data.user;}
   async function signUpAdmin(email,password){let redirectTo=window.location.href.split('#')[0];if(window.parent!==window){try{redirectTo=new URL('order-admin.html',window.parent.location.href).href;}catch(_){}}const{data,error}=await getClient().auth.signUp({email:cleanText(email,254).toLowerCase(),password,options:{emailRedirectTo:redirectTo}});if(error)throw new Error("تعذر إنشاء الحساب. تحقق من البريد وكلمة المرور وإعداد تأكيد البريد.");if(!data.session)return{needsConfirmation:true};const{data:allowed,error:permissionError}=await getClient().rpc("is_powerzone_admin");if(permissionError||allowed!==true){await getClient().auth.signOut();throw new Error("تم إنشاء الحساب، لكن هذا البريد غير مصرح له كمسؤول.");}return{needsConfirmation:false,user:data.user};}
   async function updatePassword(password){if(typeof password!=="string"||password.length<12)throw new Error("اختر كلمة مرور لا تقل عن 12 حرفًا.");const{data,error}=await getClient().auth.getSession();if(error||!data.session)throw new Error("سجّل الدخول أولًا لتغيير كلمة المرور.");const{error:updateError}=await getClient().auth.updateUser({password});if(updateError)throw new Error("تعذر تغيير كلمة المرور. جرّب كلمة أخرى أو سجّل الدخول مجددًا.");}

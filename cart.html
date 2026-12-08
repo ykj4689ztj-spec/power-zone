@@ -298,8 +298,8 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 .order:focus-visible,.quantity-editor button:focus-visible,.quantity-editor input:focus-visible{outline:3px solid #a6e3cf;outline-offset:2px}
 @media(max-width:620px){header.pz .pz-top{flex-wrap:wrap;justify-content:space-between;gap:8px}.pz-top .pz-logo{font-size:19px}.pz-top .pz-track,.pz-top .pz-cart{font-size:12px;padding:6px 9px}.review-intro{align-items:flex-start}.cart-item{grid-template-columns:1fr;gap:12px}.quantity-editor{width:100%;justify-content:space-between}.quantity-editor input{flex:1;max-width:150px}.review-summary{grid-template-columns:1fr auto}.review-total{font-size:15px}.cart-thumb{width:60px;height:58px}}
 
-.tracking-token{width:100%;min-height:48px;margin:6px 0;padding:10px 8px;text-align:center;direction:ltr;font:600 14px/1.5 monospace;letter-spacing:.03em;color:#e2eeeb;border:1px solid #35565b;border-radius:10px;background:#102a31;user-select:all}
-@media(max-width:420px){.tracking-token{font-size:13px;letter-spacing:0;padding:9px 6px}}
+.customer-form input.tracking-token{width:100%;min-height:40px;margin:5px 0;padding:7px 8px;text-align:center;direction:ltr;font:600 12px/1.4 monospace;letter-spacing:.01em;color:#e2eeeb;border:1px solid #35565b;border-radius:10px;background:#102a31;user-select:all}
+@media(max-width:420px){.customer-form input.tracking-token{font-size:12px;letter-spacing:0;padding:7px 6px}}
   </style>
 </head>
 
@@ -383,9 +383,9 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 
 <section class="customer-form" id="orderSuccess" hidden aria-live="polite">
 <h2>تم حفظ طلبك بنجاح</h2>
-<p>احتفظ برمز المتابعة المكوّن من 32 خانة؛ هتحتاجه لمتابعة الحالة. الرمز لا يعرض بياناتك الشخصية.</p>
-<label for="trackingTokenOutput">رمز متابعة طلبك (32 خانة)</label>
-<input id="trackingTokenOutput" class="tracking-token" readonly dir="ltr" aria-label="رمز متابعة الطلب المكوّن من 32 خانة">
+<p>احتفظ برمز المتابعة المكوّن من 24 رقمًا فقط؛ هتحتاجه لمتابعة الحالة. الرمز لا يعرض بياناتك الشخصية.</p>
+<label for="trackingTokenOutput">رمز متابعة طلبك (24 رقمًا)</label>
+<input id="trackingTokenOutput" class="tracking-token" readonly dir="ltr" aria-label="رمز متابعة الطلب المكوّن من 24 رقمًا">
 <button class="order" type="button" id="copyTrackingToken">نسخ الرمز</button>
 <a href="order-track.html" class="order" style="display:block;text-align:center;text-decoration:none">تابع حالة الطلب</a>
 <p id="copyTrackingMessage" role="status" style="margin-top:8px"></p>
@@ -627,7 +627,7 @@ document.getElementById("customerPhone").value="";
 document.getElementById("customerAddress").value="";
 document.getElementById("customerNotes").value="";
 renderCart();
-const tokenOutput=document.getElementById("trackingTokenOutput");tokenOutput.dataset.rawToken=trackingToken;tokenOutput.value=(trackingToken.match(/.{1,8}/g)||[trackingToken]).join("-");
+const tokenOutput=document.getElementById("trackingTokenOutput");tokenOutput.dataset.rawToken=trackingToken;tokenOutput.value=trackingToken;
 document.getElementById("orderSuccess").hidden=false;
 document.getElementById("cartItems").innerHTML='<div class="empty"><h2>تم حفظ طلبك بنجاح ✅</h2><p>سيتواصل معك المتجر لتأكيد التفاصيل. واتساب متاح للتواصل فقط.</p><a href="index.html">العودة إلى المتجر</a></div>';
 }catch(error){
