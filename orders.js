@@ -14,7 +14,7 @@
   }
 
   function cleanText(value, maxLength) { return String(value ?? "").trim().slice(0, maxLength); }
-  function normalizeTrackingToken(value) { return cleanText(value, 160).normalize("NFKC").toLowerCase().replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) - 0x06f0)).replace(/[^a-f0-9]/g, ""); }
+  function normalizeTrackingToken(value) { const text = cleanText(value, 160).normalize("NFKC").replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) - 0x06f0)); const digits = text.replace(/[^0-9]/g, ""); return digits.length === 24 ? digits : text.toLowerCase().replace(/[^a-f0-9]/g, ""); }
   function generateTrackingToken() {
     let digits = "";
     while (digits.length < 24) {
