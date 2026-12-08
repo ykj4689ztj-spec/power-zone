@@ -14,7 +14,7 @@
   }
 
   function cleanText(value, maxLength) { return String(value ?? "").trim().slice(0, maxLength); }
-  function normalizeTrackingToken(value) { return cleanText(value, 120).normalize("NFKC").toLowerCase().replace(/[\s\-\u00a0\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, ""); }
+  function normalizeTrackingToken(value) { return cleanText(value, 160).normalize("NFKC").toLowerCase().replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) - 0x06f0)).replace(/[^a-f0-9]/g, ""); }
   function generateTrackingToken() {
     let digits = "";
     while (digits.length < 24) {
