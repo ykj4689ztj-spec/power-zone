@@ -308,6 +308,20 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 .payment-option span{display:grid;gap:2px}.payment-option strong{color:#e2eeeb}.payment-option small,.payment-hint{color:#a7bcbd;font-size:12px;font-weight:normal}
 .payment-hint{padding:11px 13px;border-radius:9px;background:#3b3420;color:#f4d58b!important;line-height:1.7;margin:10px 0 0}
 </style>
+<style id="pz-order-confirmation">
+.order-confirmation[hidden]{display:none!important}.order-confirmation{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:#061219d9;backdrop-filter:blur(7px);overflow-y:auto}
+.confirmation-panel{width:min(100%,620px);max-height:90vh;overflow:auto;background:#122b33;border:1px solid #426168;border-radius:20px;padding:clamp(18px,4vw,28px);box-shadow:0 24px 80px #0008}
+.confirmation-heading{display:flex;align-items:center;gap:13px;margin-bottom:18px}.confirmation-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:50%;background:#1f7a5c;color:#fff;font-size:23px;font-weight:bold}
+.confirmation-heading h2{font-size:21px;color:#e2eeeb;margin:0 0 3px}.confirmation-heading p{font-size:13px;color:#a7bcbd;margin:0}
+.confirmation-items{display:grid;gap:8px}.confirmation-item{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;background:#17323a;border:1px solid #2b4a52;border-radius:11px}
+.confirmation-item strong{display:block;color:#e2eeeb;font-size:14px}.confirmation-item small{display:block;color:#a7bcbd;margin-top:3px}.confirmation-item b{color:#a6e3cf;white-space:nowrap;font-size:13px}
+.confirmation-total{display:flex;justify-content:space-between;gap:12px;padding:16px 2px;border-bottom:1px solid #35565b;font-weight:bold}.confirmation-total strong{color:#7fcfb4;text-align:left}
+.confirmation-caveat{font-size:12px;color:#e6c985!important;line-height:1.7;margin:10px 0 14px}
+.confirmation-details{display:grid;gap:8px;padding:13px;background:#0e1f26;border:1px solid #2b4a52;border-radius:12px;font-size:13px}.confirmation-details p{margin:0;color:#c7d8d5;overflow-wrap:anywhere}.confirmation-details strong{color:#7fcfb4}
+.confirmation-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:18px}.confirmation-actions button{min-height:46px;border:0;border-radius:11px;padding:10px 14px;font:700 14px Arial;cursor:pointer}
+.confirmation-edit{background:#29434a!important;color:#e2eeeb!important}.confirmation-submit{background:#1f7a5c!important;color:#fff!important}.confirmation-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:420px){.confirmation-actions{grid-template-columns:1fr}.confirmation-heading h2{font-size:18px}.confirmation-panel{border-radius:16px}}
+</style>
 </head>
 
 <body>
@@ -388,12 +402,22 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 <textarea id="customerNotes" placeholder="أي تفاصيل تساعدنا في تجهيز الطلب" maxlength="1000"></textarea>
 
 <button class="order" id="submitOrderButton" type="submit">
-حفظ الطلب وإرساله إلى المتجر
+مراجعة الطلب قبل الإرسال
 </button>
 <p id="formError" role="alert" style="color:#ff9d9d;font-weight:bold;margin-top:10px"></p>
 <p style="color:#a7bcbd;font-size:13px;margin-top:8px">سيتم حفظ طلبك في النظام. واتساب مخصص للتواصل فقط.</p>
 
 </form>
+
+<section class="order-confirmation" id="orderConfirmation" hidden role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+<div class="confirmation-panel">
+<div class="confirmation-heading"><span class="confirmation-icon">✓</span><div><h2 id="confirmationTitle">راجع طلبك قبل الإرسال</h2><p>تأكد من المنتجات وبيانات التوصيل وطريقة الدفع.</p></div></div>
+<div id="confirmationItems" class="confirmation-items"></div>
+<div class="confirmation-total"><span>الإجمالي المبدئي</span><strong id="confirmationTotal"></strong></div>
+<p class="confirmation-caveat">أي منتج سعره «عند الطلب» سيتم تأكيد سعره معك من المتجر. السعر والتوصيل النهائيان يؤكدهما المتجر.</p>
+<div class="confirmation-details" id="confirmationDetails"></div>
+<div class="confirmation-actions"><button type="button" class="confirmation-edit" id="editOrderButton">رجوع للتعديل</button><button type="button" class="confirmation-submit" id="confirmOrderButton">تأكيد وإرسال الطلب</button></div>
+</div></section>
 
 <section class="customer-form" id="orderSuccess" hidden aria-live="polite">
 <h2>تم حفظ طلبك بنجاح</h2>
@@ -658,6 +682,33 @@ button.textContent="حفظ الطلب وإرساله إلى المتجر";
 }
 }
 
+function openOrderConfirmation(){
+const form=document.getElementById("customerForm");
+if(!form.reportValidity()) return;
+const phone=document.getElementById("customerPhone").value.trim().replace(/[\\s-]/g,"");
+if(!/^01[0125][0-9]{8}$/.test(phone)){showError("من فضلك أدخل رقم موبايل مصري صحيح.");document.getElementById("customerPhone").focus();return;}
+const cart=getCart();
+if(!cart.length){showError("السلة فارغة.");return;}
+const payment=document.querySelector('input[name="paymentMethod"]:checked');
+if(!payment){showError("من فضلك اختر طريقة الدفع.");return;}
+document.getElementById("confirmationItems").innerHTML=cart.map(item=>{
+const name=escapeHTML(item.name+(item.color?" — "+item.color:""));
+const amount=hasPrice(item)?formatMoney(Number(item.price)*item.quantity):"السعر عند الطلب";
+return '<div class="confirmation-item"><div><strong>'+name+'</strong><small>الكمية: '+item.quantity.toLocaleString("ar-EG")+'</small></div><b>'+escapeHTML(amount)+'</b></div>';
+}).join("");
+document.getElementById("confirmationTotal").textContent=totalText(cart);
+const paymentLabel=payment.value==="instapay"?"تحويل InstaPay (بانتظار تأكيد بيانات التحويل)":"كاش عند الاستلام";
+const details=[["الاسم",document.getElementById("customerName").value.trim()],["رقم الموبايل",phone],["العنوان",document.getElementById("customerAddress").value.trim()],["طريقة الدفع",paymentLabel]];
+const notes=document.getElementById("customerNotes").value.trim();if(notes) details.push(["ملاحظات",notes]);
+document.getElementById("confirmationDetails").innerHTML=details.map(pair=>'<p><strong>'+pair[0]+':</strong> '+escapeHTML(pair[1])+'</p>').join("");
+document.getElementById("orderConfirmation").hidden=false;
+document.getElementById("confirmOrderButton").focus();
+}
+document.getElementById("editOrderButton").addEventListener("click",()=>{document.getElementById("orderConfirmation").hidden=true;document.getElementById("submitOrderButton").focus();});
+document.getElementById("confirmOrderButton").addEventListener("click",async()=>{document.getElementById("orderConfirmation").hidden=true;await sendOrder();});
+document.getElementById("customerForm").addEventListener("submit",event=>{event.preventDefault();openOrderConfirmation();});
+document.getElementById("orderConfirmation").addEventListener("click",event=>{if(event.target.id==="orderConfirmation") event.currentTarget.hidden=true;});
+
 document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.addEventListener("change",()=>{
 document.getElementById("instapayHint").hidden=input.value!=="instapay"||!input.checked;
 showError("");
@@ -665,7 +716,6 @@ showError("");
 document.getElementById("customerForm").addEventListener("input",()=>{
 showError("");
 });
-document.getElementById("customerForm").addEventListener("submit",event=>{event.preventDefault();sendOrder();});
 
 document.getElementById("copyTrackingToken").addEventListener("click",async()=>{
 try{const tokenOutput=document.getElementById("trackingTokenOutput");await navigator.clipboard.writeText(tokenOutput.dataset.rawToken||tokenOutput.value.replace(/[\s-]/g,""));document.getElementById("copyTrackingMessage").textContent="تم نسخ الرمز.";}
