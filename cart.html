@@ -300,7 +300,14 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 
 .customer-form input.tracking-token{width:100%;min-height:40px;margin:5px 0;padding:7px 8px;text-align:center;direction:ltr;font:600 12px/1.4 monospace;letter-spacing:.01em;color:#e2eeeb;border:1px solid #35565b;border-radius:10px;background:#102a31;user-select:all}
 @media(max-width:420px){.customer-form input.tracking-token{font-size:12px;letter-spacing:0;padding:7px 6px}}
-  </style>
+  .payment-method{border:1px solid #2b4a52;border-radius:14px;padding:15px;margin:20px 0 8px;min-width:0}
+.payment-method legend{padding:0 8px;color:#7fcfb4;font-weight:800}
+.payment-option{display:flex!important;align-items:center;gap:12px;padding:13px;margin:9px 0!important;border:1px solid #35565b;border-radius:11px;background:#102a31;cursor:pointer}
+.payment-option:has(input:checked){border-color:#7fcfb4;background:#163b3a;box-shadow:0 0 0 1px #7fcfb455}
+.payment-option input[type=radio]{width:19px!important;height:19px;flex:0 0 19px;accent-color:#7fcfb4;margin:0}
+.payment-option span{display:grid;gap:2px}.payment-option strong{color:#e2eeeb}.payment-option small,.payment-hint{color:#a7bcbd;font-size:12px;font-weight:normal}
+.payment-hint{padding:11px 13px;border-radius:9px;background:#3b3420;color:#f4d58b!important;line-height:1.7;margin:10px 0 0}
+</style>
 </head>
 
 <body>
@@ -369,6 +376,13 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 
 <label for="customerAddress">العنوان بالتفصيل</label>
 <textarea id="customerAddress" placeholder="اكتب عنوان التوصيل بالتفصيل" autocomplete="street-address" minlength="5" maxlength="500" required></textarea>
+
+<fieldset class="payment-method" aria-labelledby="paymentTitle">
+<legend id="paymentTitle">💳 طريقة الدفع</legend>
+<label class="payment-option"><input type="radio" name="paymentMethod" value="cash_on_delivery" required><span><strong>كاش عند الاستلام</strong><small>ادفع نقدًا عند استلام الطلب.</small></span></label>
+<label class="payment-option"><input type="radio" name="paymentMethod" value="instapay" required><span><strong>تحويل InstaPay</strong><small>بيانات التحويل غير مضافة حاليًا. سيؤكد المتجر معك التفاصيل قبل التحويل.</small></span></label>
+<p class="payment-hint" id="instapayHint" hidden>لم نضف عنوان InstaPay أو رقم الحساب بعد. من فضلك لا تحوّل أي مبلغ قبل التواصل مع المتجر وتأكيد البيانات.</p>
+</fieldset>
 
 <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
 <textarea id="customerNotes" placeholder="أي تفاصيل تساعدنا في تجهيز الطلب" maxlength="1000"></textarea>
@@ -595,6 +609,9 @@ return;
 const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
+const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked')?.value;
+if(!paymentMethod){showError("من فضلك اختر طريقة الدفع.");return;}
+
 
 if(!name||!phone||!address){
 showError("من فضلك أكمل جميع بيانات العميل");
@@ -617,7 +634,7 @@ const trackingToken=await PZOrders.submitOrder({
 name,
 phone:normalizedPhone,
 address,
-notes:document.getElementById("customerNotes").value,
+notes:"طريقة الدفع: "+(paymentMethod==="instapay"?"تحويل InstaPay (بانتظار تأكيد بيانات التحويل)":"كاش عند الاستلام")+(document.getElementById("customerNotes").value.trim()?"\\nملاحظات العميل: "+document.getElementById("customerNotes").value.trim():""),
 items:cart
 });
 localStorage.removeItem(cartKey);
@@ -626,6 +643,9 @@ document.getElementById("customerName").value="";
 document.getElementById("customerPhone").value="";
 document.getElementById("customerAddress").value="";
 document.getElementById("customerNotes").value="";
+document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.checked=false);
+document.getElementById("instapayHint").hidden=true;
+
 renderCart();
 const tokenOutput=document.getElementById("trackingTokenOutput");tokenOutput.dataset.rawToken=trackingToken;tokenOutput.value=trackingToken;
 document.getElementById("orderSuccess").hidden=false;
@@ -638,6 +658,10 @@ button.textContent="حفظ الطلب وإرساله إلى المتجر";
 }
 }
 
+document.querySelectorAll('input[name="paymentMethod"]').forEach(input=>input.addEventListener("change",()=>{
+document.getElementById("instapayHint").hidden=input.value!=="instapay"||!input.checked;
+showError("");
+}));
 document.getElementById("customerForm").addEventListener("input",()=>{
 showError("");
 });
