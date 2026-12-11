@@ -42,7 +42,7 @@
 <script src="orders-config.js"></script>
 <script src="orders-iphone-20261208.js?v=ios-20261208"></script>
 <script>
-const labels={new:"تم استلام الطلب",processing:"الطلب قيد التجهيز",completed:"الطلب مكتمل",cancelled:"الطلب ملغي"};
+const labels={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",processing:"جاري تجهيز الطلب",preparing:"تم تجهيز الطلب",shipped:"خرج الطلب للتوصيل",delivered:"تم تسليم الطلب",completed:"الطلب مكتمل",cancelled:"الطلب ملغي"};
 document.getElementById("trackingForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=document.getElementById("trackButton"), message=document.getElementById("trackingMessage"), result=document.getElementById("trackingResult");
