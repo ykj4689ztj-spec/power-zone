@@ -2,7 +2,7 @@
   // POWER ZONE: إخفاء جميع أصناف المتجر مؤقتًا مع الإبقاء على الأقسام والتصميم.
   // لا يتم حذف سجلات المنتجات أو الطلبات من قاعدة البيانات.
   function clearStoreProducts(){
-    document.querySelectorAll('.product, .product-card, .product-item, [data-catalog-product]')
+    document.querySelectorAll('.product:not([data-catalog-slug="item-056ad78ee2fdb660"]), .product-card, .product-item, [data-catalog-product]')
       .forEach(card => card.remove());
     document.querySelectorAll('.products, .product-grid, .products-grid').forEach(container => {
       if(!container.querySelector('.category')) container.replaceChildren();
