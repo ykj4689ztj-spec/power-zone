@@ -13,26 +13,23 @@ function current(){
 const name=location.hash.slice(1)+".html";
 return Object.prototype.hasOwnProperty.call(pages,name)?name:"index.html";
 }
-function enableHiddenAdminEntry(frame){
+function enableHomeLogo(frame){
 frame.addEventListener("load",()=>{
 if(current()==="order-admin.html") return;
 const target=frame.contentDocument?.querySelector(".pz-logo,header .brand,header h1");
 if(!target) return;
-let timer=null,lastTap=0;
 frame.contentWindow.addEventListener("click",event=>{
 if(!target.contains(event.target)) return;
-event.preventDefault();event.stopImmediatePropagation();
-const now=Date.now();
-if(lastTap&&now-lastTap<=400){clearTimeout(timer);timer=null;lastTap=0;window.location.href="order-admin.html?staff=1&v=de9b65d";return;}
-lastTap=now;
-if(event.target.closest("a")) timer=setTimeout(()=>{timer=null;lastTap=0;openPage("index.html");},400);
+const anchor=event.target.closest("a")||target.closest("a");
+if(!anchor) return;
+event.preventDefault();event.stopImmediatePropagation();openPage("index.html");
 },true);
 });
 }
 function show(){
 const frame=document.createElement("iframe");
 frame.title="POWER ZONE";
-enableHiddenAdminEntry(frame);
+enableHomeLogo(frame);
 frame.srcdoc=pages[current()].replace(/<\/body>/i,'<script src="./language.js"><\/script></body>');
 document.body.querySelector("iframe")?.remove();
 document.body.appendChild(frame);
