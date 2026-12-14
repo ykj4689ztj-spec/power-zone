@@ -46,7 +46,7 @@ if(current()==="order-admin.html"){
 frame.src="./order-admin.html?v=adminfix1214";
 }else{
 enableHomeLogo(frame);
-frame.srcdoc=pages[current()].replace(/<\\/body>/i,'<script src="./language.js"><\\/script></body>');
+frame.srcdoc=pages[current()].replace(/<\/body>/i,'<script src="./language.js"><\/script></body>');
 }
 document.body.querySelector("iframe")?.remove();
 document.body.appendChild(frame);
