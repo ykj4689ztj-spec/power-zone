@@ -14,6 +14,7 @@ const name=location.hash.slice(1)+".html";
 return Object.prototype.hasOwnProperty.call(pages,name)?name:"index.html";
 }
 function enableHomeLogo(frame){
+let logoClicks=0;
 frame.addEventListener("load",()=>{
 if(current()==="order-admin.html") return;
 const target=frame.contentDocument?.querySelector(".pz-logo,header .brand,header h1");
@@ -22,7 +23,14 @@ frame.contentWindow.addEventListener("click",event=>{
 if(!target.contains(event.target)) return;
 const anchor=event.target.closest("a")||target.closest("a");
 if(!anchor) return;
-event.preventDefault();event.stopImmediatePropagation();openPage("index.html");
+event.preventDefault();event.stopImmediatePropagation();
+logoClicks++;
+if(logoClicks>=5){
+logoClicks=0;
+openPage("order-admin.html");
+}else if(current()!=="index.html"){
+openPage("index.html");
+}
 },true);
 });
 }
