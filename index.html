@@ -14,22 +14,24 @@ const name=location.hash.slice(1)+".html";
 return Object.prototype.hasOwnProperty.call(pages,name)?name:"index.html";
 }
 function enableHomeLogo(frame){
-let logoClicks=0;
+let aboutClickAt=0;
 frame.addEventListener("load",()=>{
 if(current()==="order-admin.html") return;
-const target=frame.contentDocument?.querySelector(".pz-logo,header .brand,header h1");
-if(!target) return;
+const doc=frame.contentDocument;
+if(!doc) return;
 frame.contentWindow.addEventListener("click",event=>{
-if(!target.contains(event.target)) return;
-const anchor=event.target.closest("a")||target.closest("a");
-if(!anchor) return;
-event.preventDefault();event.stopImmediatePropagation();
-logoClicks++;
-if(logoClicks>=5){
-logoClicks=0;
+const target=event.target;
+const aboutLink=target.closest?.('a[href="#about"]');
+const aboutHeading=target.closest?.("#about h2");
+if(!aboutLink && !aboutHeading) return;
+const now=Date.now();
+if(now-aboutClickAt<=900){
+event.preventDefault();
+event.stopImmediatePropagation();
+aboutClickAt=0;
 openPage("order-admin.html");
-}else if(current()!=="index.html"){
-openPage("index.html");
+}else{
+aboutClickAt=now;
 }
 },true);
 });
