@@ -96,3 +96,15 @@ input:focus,select:focus,textarea:focus{outline:none; box-shadow:0 0 0 2px var(-
   -moz-appearance:textfield;appearance:textfield;
 }
 .qty-stepper input.quantity::-webkit-outer-spin-button,.qty-stepper input.quantity::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Text glow to match the buttons */
+h1,h2,h3,.section-title,.hero h1,.logo,.pz-logo,.price{
+  text-shadow:0 0 10px var(--pz-glow), 0 0 2px rgba(127,207,180,.6);
+}
+.product h2,.product h3,.product-card h2,.product-card h3,.product-item h3,.info h3{
+  color:var(--pz-text)!important;
+  text-shadow:0 0 8px rgba(127,207,180,.45);
+}
+p,label,.quantity-label,.description,.message,nav a,header a{
+  text-shadow:0 0 6px rgba(127,207,180,.25);
+}
