@@ -108,3 +108,12 @@ h1,h2,h3,.section-title,.hero h1,.logo,.pz-logo,.price{
 p,label,.quantity-label,.description,.message,nav a,header a{
   text-shadow:0 0 6px rgba(127,207,180,.25);
 }
+
+/* Top line: static glowing bar (no moving animation) */
+.pz-line{height:3px;background:#ffffff14!important;overflow:hidden}
+.pz-line i{
+  display:block!important;width:100%!important;height:100%!important;
+  background:linear-gradient(90deg,#7fcfb4,#a6e3cf,#7fcfb4)!important;
+  box-shadow:0 0 12px #7fcfb4!important;
+  transform:none!important;animation:none!important;
+}
