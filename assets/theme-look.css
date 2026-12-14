@@ -121,3 +121,15 @@ p,label,.quantity-label,.description,.message,nav a,header a{
 /* Below-the-top animations (option 1): cards still rise in one by one, no endless motion */
 .sparks i{display:none!important}
 .lamp{transform:none!important;animation:none!important}
+
+/* Category nav: pills, active one glows (option 1) */
+header.pz .pz-names,nav.pz-names{gap:8px!important;padding:10px 8px!important}
+header.pz .pz-names a,nav.pz-names a{
+  padding:6px 12px; border-radius:999px; border:1px solid var(--pz-border);
+  background:#0f262e; color:var(--pz-text)!important; font-size:13px; transition:all .2s ease;
+}
+header.pz .pz-names a:hover,nav.pz-names a:hover{border-color:var(--pz-accent); color:var(--pz-accent)!important}
+header.pz .pz-names a[aria-current],nav.pz-names a[aria-current]{
+  background:var(--pz-accent)!important; color:#0b1c26!important; border-color:var(--pz-accent)!important;
+  font-weight:800; box-shadow:0 0 12px var(--pz-glow);
+}
