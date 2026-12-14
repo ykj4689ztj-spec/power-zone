@@ -133,3 +133,27 @@ header.pz .pz-names a[aria-current],nav.pz-names a[aria-current]{
   background:var(--pz-accent)!important; color:#0b1c26!important; border-color:var(--pz-accent)!important;
   font-weight:800; box-shadow:0 0 12px var(--pz-glow);
 }
+
+/* Category nav: square icon tiles in a grid (option 3) */
+header.pz .pz-names,nav.pz-names{
+  display:grid!important; grid-template-columns:repeat(4,1fr)!important; gap:8px!important;
+  padding:10px 8px!important; justify-items:stretch;
+}
+header.pz .pz-names a,nav.pz-names a{
+  display:flex!important; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:8px 4px!important; border-radius:12px!important; border:1px solid var(--pz-border);
+  background:#0f262e; color:var(--pz-text)!important; font-size:11px; text-align:center; line-height:1.2;
+}
+header.pz .pz-names a::before,nav.pz-names a::before{font-size:20px; line-height:1}
+header.pz .pz-names a[href="index.html"]::before{content:"🏠"}
+header.pz .pz-names a[href="Venus.html"]::before{content:"🔌"}
+header.pz .pz-names a[href="Sanchi.html"]::before{content:"🛠️"}
+header.pz .pz-names a[href="kyon.html"]::before{content:"🔑"}
+header.pz .pz-names a[href="lighting.html"]::before{content:"💡"}
+header.pz .pz-names a[href="breakers.html"]::before{content:"⚡"}
+header.pz .pz-names a[href="cables.html"]::before{content:"🧵"}
+header.pz .pz-names a[href="hoses.html"]::before{content:"🚿"}
+header.pz .pz-names a[href="magnetic-led.html"]::before{content:"🔦"}
+header.pz .pz-names a[href="tools.html"]::before{content:"🧰"}
+header.pz .pz-names a[href="profile.html"]::before{content:"👤"}
+header.pz .pz-names a[aria-current]{background:var(--pz-accent)!important; color:#0b1c26!important; border-color:var(--pz-accent)!important; font-weight:800; box-shadow:0 0 12px var(--pz-glow)}
