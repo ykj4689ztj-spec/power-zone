@@ -117,3 +117,7 @@ p,label,.quantity-label,.description,.message,nav a,header a{
   box-shadow:0 0 12px #7fcfb4!important;
   transform:none!important;animation:none!important;
 }
+
+/* Below-the-top animations (option 1): cards still rise in one by one, no endless motion */
+.sparks i{display:none!important}
+.lamp{transform:none!important;animation:none!important}
