@@ -82,3 +82,17 @@ input,select,textarea{
   border:1px solid var(--pz-border)!important; border-radius:10px!important;
 }
 input:focus,select:focus,textarea:focus{outline:none; box-shadow:0 0 0 2px var(--pz-glow)}
+
+/* Quantity stepper: [ − ] [ n ] [ + ] */
+.qty-stepper{display:inline-flex;align-items:center;gap:0;border:1px solid var(--pz-border);border-radius:999px;overflow:hidden;background:#0f262e;margin:6px 0}
+.qty-stepper button.qty-minus,.qty-stepper button.qty-plus{
+  width:38px;height:38px;border:0!important;border-radius:0!important;padding:0;margin:0;
+  background:var(--pz-btn)!important;color:#fff!important;font-size:20px;font-weight:800;box-shadow:none!important;
+}
+.qty-stepper button.qty-minus:hover,.qty-stepper button.qty-plus:hover{background:var(--pz-accent)!important;color:#0b1c26!important}
+.qty-stepper input.quantity{
+  width:56px!important;height:38px;margin:0!important;border:0!important;border-radius:0!important;
+  text-align:center;font-weight:800;font-size:16px;background:transparent!important;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.qty-stepper input.quantity::-webkit-outer-spin-button,.qty-stepper input.quantity::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
