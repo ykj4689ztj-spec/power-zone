@@ -43,8 +43,7 @@ function show(){
 const frame=document.createElement("iframe");
 frame.title="POWER ZONE";
 enableHomeLogo(frame);
-frame.srcdoc=pages[current()].replace(/<\\/body>/i,'<script src="./language.js"><\\/script></body>');var link=document.querySelector(".pz-admin-only");if(link&&until>Date.now()){link.hidden=false;}else if(until){localStorage.removeItem("pz_admin_visible_until");}}catch(_){}})();<\/script>
-<\/body>/i,'<script src="./language.js"><\/script></body>');
+frame.srcdoc=pages[current()].replace(/<\\/body>/i,'<script src="./language.js"><\\/script></body>');
 document.body.querySelector("iframe")?.remove();
 document.body.appendChild(frame);
 }
