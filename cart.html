@@ -325,12 +325,65 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 @media(max-width:420px){.confirmation-actions{grid-template-columns:1fr}.confirmation-heading h2{font-size:18px}.confirmation-panel{border-radius:16px}}
 </style>
 </head>
+<style>
+.pz-logo{display:inline-flex;align-items:center;gap:7px}
+.pz-badge{width:1.15em;height:1.15em;flex:none;display:inline-flex;color:#7fcfb4;filter:drop-shadow(0 0 6px rgba(127,207,180,.6))}
+.pz-badge svg{width:100%;height:100%;display:block}
+.pz-logo b{color:#7fcfb4}
+.pz-cart{transition:transform .15s}
+.pz-cart.pz-pulse{animation:pzPulse .5s ease}
+@keyframes pzPulse{0%{transform:scale(1)}35%{transform:scale(1.16);box-shadow:0 0 16px rgba(127,207,180,.75)}100%{transform:scale(1)}}
+.pz-spark{position:fixed;width:5px;height:5px;border-radius:50%;background:#7fcfb4;box-shadow:0 0 6px #7fcfb4;pointer-events:none;z-index:9999;animation:pzSparkFly .55s ease-out forwards}
+@keyframes pzSparkFly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.product{transition:box-shadow .2s,border-color .2s}
+.product:hover,.product:focus-within{box-shadow:0 0 0 1px #7fcfb4,0 10px 26px rgba(127,207,180,.35)}
+</style>
+<script>
+(function(){
+  function cartCount(){
+    try{
+      var c=JSON.parse(localStorage.getItem('powerZoneCart')||'[]');
+      return Array.isArray(c)?c.reduce(function(s,i){return s+Number(i.quantity||i.qty||0)},0):0;
+    }catch(e){return 0}
+  }
+  function pulseCartBadge(){
+    var link=document.querySelector('.pz-cart');
+    if(!link) return;
+    link.classList.remove('pz-pulse');
+    void link.offsetWidth;
+    link.classList.add('pz-pulse');
+  }
+  function spawnSparks(btn){
+    var r=btn.getBoundingClientRect();
+    for(var k=0;k<5;k++){
+      var s=document.createElement('span');
+      s.className='pz-spark';
+      s.style.left=(r.left+r.width/2)+'px';
+      s.style.top=(r.top+r.height/2)+'px';
+      var angle=Math.random()*Math.PI*2, dist=22+Math.random()*26;
+      s.style.setProperty('--dx',(Math.cos(angle)*dist).toFixed(1)+'px');
+      s.style.setProperty('--dy',(Math.sin(angle)*dist).toFixed(1)+'px');
+      document.body.appendChild(s);
+      s.addEventListener('animationend',function(){this.remove();});
+    }
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.add-btn');
+    if(!btn) return;
+    var before=cartCount();
+    setTimeout(function(){
+      if(cartCount()>before){ pulseCartBadge(); spawnSparks(btn); }
+    },30);
+  });
+})();
+</script>
+
 
 <body>
 
 <header class="pz">
 <div class="pz-top">
-<a class="pz-logo" href="index.html">⚡ POWER ZONE</a>
+<a class="pz-logo" href="index.html"><span class="pz-badge" aria-hidden="true"><svg viewBox="0 0 52 52"><polygon points="26,3 47,14.5 47,37.5 26,49 5,37.5 5,14.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 11 L17 29 H26 L21 41 L37 21 H27 Z" fill="currentColor"/></svg></span>POWER <b>ZONE</b></a>
 <a class="pz-track" href="order-track.html">متابعة طلب</a>
 <a class="pz-cart" href="cart.html">🛒 السلة (<span id="pzCount">0</span>)</a>
 </div>
