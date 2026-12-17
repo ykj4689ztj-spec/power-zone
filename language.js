@@ -18,7 +18,7 @@
     '- جميع الحقوق محفوظة': '- All rights reserved', 'واتساب 💬': 'WhatsApp 💬', 'تواصل واتساب': 'Contact us on WhatsApp',
     'POWER ZONE | متجر الأدوات الكهربائية': 'POWER ZONE | Electrical Supplies Store',
     'كل احتياجاتك من الأدوات الكهربائية في مكان واحد': 'Everything you need for electrical work in one place',
-    'تصفح المنتجات': 'Browse Products', '💡 اطفي النور': '💡 Turn Off the Lights', 'ابحث عن المنتج': 'Search products',
+    'تصفح المنتجات': 'Browse Products', '⚡ متجر الأدوات الكهربائية': '⚡ Electrical Supplies Store', '💡 اطفي النور': '💡 Turn Off the Lights', 'ابحث عن المنتج': 'Search products',
     'أقسام POWER ZONE': 'POWER ZONE Categories', 'الماركات': 'Brands', 'مفاتيح وبرايز فينوس': 'Venus Switches & Sockets',
     'عرض المنتجات ←': 'View Products ←', 'منتجات ومستلزمات سانشي': 'Sanchi Products & Supplies', 'مفاتيح كيون': 'Kyon Switches',
     'مفاتيح كهربائية من كيون': 'Electrical switches by Kyon', 'لمبات وسبوتات ووحدات إضاءة': 'Bulbs, Spotlights & Lighting Fixtures',
