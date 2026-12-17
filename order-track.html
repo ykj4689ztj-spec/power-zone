@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<style>html{background:#0e1f26}</style>
+<style>html{background:#141414}</style>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a3d">
+  <meta name="theme-color" content="#0b0b0b">
   <title>متابعة الطلب | POWER ZONE</title>
   <style>
-    :root{color-scheme:dark;--bg:#0e1f26;--surface:#17323a;--nav:#102a3d;--accent:#7fcfb4;--text:#e2eeeb;--muted:#a7bcbd;--line:#2b4a52}
+    :root{color-scheme:dark;--bg:#141414;--surface:#222222;--nav:#0b0b0b;--accent:#ffc400;--text:#f4f1e8;--muted:#bdb8aa;--line:#45423a}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 Arial,sans-serif}
     header{background:var(--nav);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:var(--accent);text-decoration:none;font-weight:bold}.brand{direction:ltr;font-size:20px}
     main{width:min(620px,92%);margin:45px auto}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px #0003}
     h1{color:var(--accent);font-size:clamp(25px,5vw,34px);margin:0 0 8px}p{color:var(--muted);margin:8px 0 18px}label{display:block;font-weight:bold;margin:14px 0 6px}
-    input{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:#0f262e;color:var(--text);font:16px monospace;direction:ltr;text-align:left}
+    input{width:100%;padding:14px;border:1px solid var(--line);border-radius:9px;background:#191919;color:var(--text);font:16px monospace;direction:ltr;text-align:left}
     #trackingToken{font-size:13px;text-align:center;letter-spacing:.02em}
-    button{width:100%;padding:13px;margin-top:15px;border:0;border-radius:9px;background:#1f7a5c;color:white;font-weight:bold;font-size:16px;cursor:pointer}button:disabled{opacity:.6}
-    .message{min-height:28px;margin-top:12px;color:#ffb4b4}.result{margin-top:18px;padding:18px;border-radius:12px;border:1px solid var(--line);background:#102a3d}.result h2{margin:0;color:var(--accent)}.status{font-size:21px;font-weight:bold;color:var(--text)}.date{font-size:14px}
+    button{width:100%;padding:13px;margin-top:15px;border:0;border-radius:9px;background:#ffc400;color:white;font-weight:bold;font-size:16px;cursor:pointer}button:disabled{opacity:.6}
+    .message{min-height:28px;margin-top:12px;color:#ffb4b4}.result{margin-top:18px;padding:18px;border-radius:12px;border:1px solid var(--line);background:#0b0b0b}.result h2{margin:0;color:var(--accent)}.status{font-size:21px;font-weight:bold;color:var(--text)}.date{font-size:14px}
     footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
   </style>
 </head>
@@ -58,5 +58,19 @@ document.getElementById("trackingForm").addEventListener("submit",async event=>{
   finally{button.disabled=false;button.textContent="عرض حالة الطلب";}
 });
 </script>
+<style id="pz-industrial">
+body{font-family:Tahoma,Arial,sans-serif!important}
+body *:not(.pz-spark){border-radius:0!important}
+h1,h2,h3{font-weight:900!important}
+header,header.pz{border-bottom:8px solid transparent!important;border-image:repeating-linear-gradient(45deg,#ffc400 0 14px,#111 14px 28px) 8!important}
+button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp,header.pz .pz-names a[aria-current],#categories .categories .category .more{color:#111!important;font-weight:900!important}
+header.pz .pz-names a{border-width:2px!important}
+.product,.product-card,.category,.feature,.notice,.cart-item,.cart-summary{border:2px solid #45423a!important;border-top:6px solid #ffc400!important;box-shadow:6px 6px 0 #000!important}
+.section-title{border-bottom:4px solid #ffc400;width:fit-content;margin-inline:auto!important;padding-bottom:6px}
+.hero{border:3px solid #ffc400!important}
+.h-art img{border:4px solid #ffc400!important;aspect-ratio:4/3}
+#categories .categories .category::after{background:linear-gradient(transparent 30%,#000000f2 85%)!important}
+#categories .categories .category .more{background:#ffc400!important;padding:3px 10px!important}
+</style>
 </body>
 </html>

@@ -20,30 +20,30 @@ button{background:#f59e0b;color:#111;padding:12px;border:0;border-radius:7px;wid
 .color-options{display:flex;flex-wrap:wrap;gap:7px}
 .color-option{cursor:pointer}
 .color-option input{position:absolute;opacity:0;width:1px;height:1px}
-.color-option span{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #2b4a52;border-radius:8px;background:#0f262e;color:#e2eeeb}
-.color-option input:checked+span{border-color:#7fcfb4;background:#1f7a5c}
-.color-option input:focus-visible+span{outline:2px solid #a6e3cf}
+.color-option span{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #45423a;border-radius:8px;background:#191919;color:#f4f1e8}
+.color-option input:checked+span{border-color:#ffc400;background:#ffc400}
+.color-option input:focus-visible+span{outline:2px solid #ffd84d}
 .color-option i{width:15px;height:15px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff88}
 a{color:white;text-decoration:none}
 </style>
 <style id="pz-unified-theme">
-:root{color-scheme:dark;--pz-bg:#0e1f26;--pz-surface:#17323a;--pz-nav:#102a3d;--pz-accent:#7fcfb4;--pz-text:#e2eeeb;--pz-muted:#a7bcbd}
+:root{color-scheme:dark;--pz-bg:#141414;--pz-surface:#222222;--pz-nav:#0b0b0b;--pz-accent:#ffc400;--pz-text:#f4f1e8;--pz-muted:#bdb8aa}
 html,body{background:var(--pz-bg)!important;color:var(--pz-text)!important}
 body{font-family:Arial,sans-serif!important}
 body :is(main,section,.container,.content,.main-content,.products,.cart-container,.cart-box){color:var(--pz-text)!important}
-header,header:not(.pz),header.pz{background:var(--pz-nav)!important;color:#fff!important;border-color:#2b4a52!important}
-header a,header nav a,header.pz .pz-names a{color:#e2eeeb!important}
+header,header:not(.pz),header.pz{background:var(--pz-nav)!important;color:#fff!important;border-color:#45423a!important}
+header a,header nav a,header.pz .pz-names a{color:#f4f1e8!important}
 header .logo,header .pz-logo,.pz-logo,.hero h1,.hero-label,.hero small,.section-title,.section-heading h2,.section-heading small,.price,.category .more{color:var(--pz-accent)!important}
-.hero{background:linear-gradient(135deg,#102a3d,#12433a)!important;color:var(--pz-text)!important}
-.hero.off{background:#07131a!important;color:#fff!important}
+.hero{background:linear-gradient(135deg,#0b0b0b,#2a2408)!important;color:var(--pz-text)!important}
+.hero.off{background:#050505!important;color:#fff!important}
 .hero p,.section-heading p,body p{color:var(--pz-muted)!important}
-.product,.product-card,.product-item,.category,.feature,.notice,.cart-item,.cart-summary,.product-info,.info{background:var(--pz-surface)!important;color:var(--pz-text)!important;border-color:#2b4a52!important;box-shadow:0 6px 20px #0003!important}
+.product,.product-card,.product-item,.category,.feature,.notice,.cart-item,.cart-summary,.product-info,.info{background:var(--pz-surface)!important;color:var(--pz-text)!important;border-color:#45423a!important;box-shadow:0 6px 20px #0003!important}
 .product h2,.product h3,.product-card h2,.product-card h3,.category h3,.feature h3,body h2,body h3,body label{color:var(--pz-text)!important}
-.product-image,.product img,.product-card img{background:#1d3b44!important}
-input,select,textarea{background:#0f262e!important;color:var(--pz-text)!important;border:1px solid #2b4a52!important}
-button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp{background:#1f7a5c!important;color:#fff!important;border-color:#1f7a5c!important}
+.product-image,.product img,.product-card img{background:#2e2e2e!important}
+input,select,textarea{background:#191919!important;color:var(--pz-text)!important;border:1px solid #45423a!important}
+button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp{background:#ffc400!important;color:#fff!important;border-color:#ffc400!important}
 a{color:var(--pz-accent)}
-footer{background:#0b1c26!important;color:#a7bcbd!important}
+footer{background:#111111!important;color:#bdb8aa!important}
 </style>
 </head>
 <body>
@@ -75,5 +75,19 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="orders-config.js"></script><script src="orders.js"></script><script src="catalog.js"></script>
+<style id="pz-industrial">
+body{font-family:Tahoma,Arial,sans-serif!important}
+body *:not(.pz-spark){border-radius:0!important}
+h1,h2,h3{font-weight:900!important}
+header,header.pz{border-bottom:8px solid transparent!important;border-image:repeating-linear-gradient(45deg,#ffc400 0 14px,#111 14px 28px) 8!important}
+button,.add-cart,.add-btn,.send-order,button.add,.main-btn,.cart-link,.pz-cart,.whatsapp,header.pz .pz-names a[aria-current],#categories .categories .category .more{color:#111!important;font-weight:900!important}
+header.pz .pz-names a{border-width:2px!important}
+.product,.product-card,.category,.feature,.notice,.cart-item,.cart-summary{border:2px solid #45423a!important;border-top:6px solid #ffc400!important;box-shadow:6px 6px 0 #000!important}
+.section-title{border-bottom:4px solid #ffc400;width:fit-content;margin-inline:auto!important;padding-bottom:6px}
+.hero{border:3px solid #ffc400!important}
+.h-art img{border:4px solid #ffc400!important;aspect-ratio:4/3}
+#categories .categories .category::after{background:linear-gradient(transparent 30%,#000000f2 85%)!important}
+#categories .categories .category .more{background:#ffc400!important;padding:3px 10px!important}
+</style>
 </body>
 </html>
