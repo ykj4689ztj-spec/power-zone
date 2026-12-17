@@ -144,7 +144,7 @@
     });
     top.appendChild(button);
     const style = document.createElement('style');
-    style.textContent = 'header.pz .pz-top{flex-wrap:wrap}header.pz .pz-lang-switch{flex:none;border:1px solid #ffc400;background:#222222;color:#ffc400;border-radius:22px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}header.pz .pz-lang-switch:hover{background:#ffc400;color:#111111}body.pz-english{direction:ltr}body.pz-english header.pz{text-align:left}body.pz-english .pz-names{direction:ltr}body.pz-english input,body.pz-english textarea{direction:ltr}';
+    style.textContent = 'header.pz .pz-top{flex-wrap:wrap}header.pz .pz-lang-switch{flex:none;border:1px solid #3b9cff;background:#222222;color:#3b9cff;border-radius:22px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}header.pz .pz-lang-switch:hover{background:#3b9cff;color:#111111}body.pz-english{direction:ltr}body.pz-english header.pz{text-align:left}body.pz-english .pz-names{direction:ltr}body.pz-english input,body.pz-english textarea{direction:ltr}';
     document.head.appendChild(style);
     applyLanguage();
     return true;
