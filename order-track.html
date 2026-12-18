@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a3d">
   <title>متابعة الطلب | POWER ZONE</title>
+<meta name="description" content="تابع حالة طلبك من POWER ZONE.">
   <style>
     :root{color-scheme:dark;--bg:#0e1f26;--surface:#17323a;--nav:#102a3d;--accent:#7fcfb4;--text:#e2eeeb;--muted:#a7bcbd;--line:#2b4a52}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 Arial,sans-serif}
@@ -41,8 +42,8 @@
 </main>
 <footer>POWER ZONE © 2026 | واتساب للتواصل فقط</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="orders-config.js"></script>
-<script src="orders-iphone-20261208.js?v=order-status-20261212"></script>
+<script src="orders-config.js?v=20261218"></script>
+<script src="orders.js?v=20261218"></script>
 <script>
 const labels={new:"تم استلام الطلب",confirmed:"تم تأكيد الطلب",processing:"جاري تجهيز الطلب",preparing:"تم تجهيز الطلب",shipped:"خرج الطلب للتوصيل",delivered:"تم تسليم الطلب",completed:"الطلب مكتمل",cancelled:"الطلب ملغي"};
 document.getElementById("trackingForm").addEventListener("submit",async event=>{
