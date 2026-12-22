@@ -406,6 +406,14 @@ a{color:var(--pz-accent)}
 footer{background:#0b1c26!important;color:#a7bcbd!important}
 </style>
 <style>@media (max-width:600px){body{padding-bottom:84px}}</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://clesdctkkzkmkycqaafs.supabase.co" crossorigin>
+<style id="pz-a11y">
+header.pz .pz-names a[aria-current]{color:#0b1c26!important}
+:focus-visible{outline:2px solid #7fcfb4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <style>.hero{position:relative}.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,207,180,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(127,207,180,.12) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 50% 35%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 35%,#000,transparent 72%);pointer-events:none}</style>
 
@@ -487,12 +495,13 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
 </nav>
 <div class="pz-line" aria-hidden="true"><i></i></div>
 </header>
+<main id="main">
 
 <div class="hero">
   <span class="h-tag">⚡ متجر الأدوات الكهربائية</span>
   <h1>POWER <b>ZONE</b></h1>
   <p>كل احتياجاتك من الأدوات الكهربائية في مكان واحد</p>
-  <div class="search-box"><input type="search" id="searchInput" placeholder="ابحث عن منتج أو قسم..." oninput="searchProducts()"></div>
+  <div class="search-box"><input type="search" id="searchInput" aria-label="ابحث عن منتج أو قسم" placeholder="ابحث عن منتج أو قسم..." oninput="searchProducts()"></div>
   <div class="chips"><a href="Venus.html">فينوس</a><a href="Sanchi.html">سانشي</a><a href="kyon.html">كيون</a><a href="lighting.html">الإضاءة</a><a href="cables.html">الأسلاك</a><a href="breakers.html">القواطع</a><a href="tools.html">الأدوات</a></div>
 </div>
 
@@ -504,7 +513,7 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
     <p>منتج تجريبي لاختبار إضافة المنتجات إلى السلة ومراجعة الطلب.</p>
     <p class="price">السعر عند الطلب</p>
     <label for="pzDemoQty">الكمية:</label>
-    <input id="pzDemoQty" type="number" min="1" value="1" style="width:85px;margin:10px;padding:9px">
+    <input id="pzDemoQty" type="number" min="1" value="1" style="width:85px;margin:10px;padding:9px;font-size:16px">
     <button type="button" onclick="(function(){var q=Number(document.getElementById('pzDemoQty').value);if(!Number.isSafeInteger(q)||q<1){alert('اكتب كمية صحيحة');return;}var c=[];try{c=JSON.parse(localStorage.getItem('powerZoneCart')||'[]');if(!Array.isArray(c))c=[];}catch(e){}var x=c.find(function(z){return z.name==='بروفايل إضاءة LED';});if(x)x.quantity=Number(x.quantity||x.qty||0)+q;else c.push({name:'بروفايل إضاءة LED',quantity:q});localStorage.setItem('powerZoneCart',JSON.stringify(c));alert('تمت إضافة المنتج إلى السلة بنجاح');})();">أضف إلى السلة 🛒</button>
   </div>
 </section>
@@ -625,6 +634,7 @@ footer{background:#0b1c26!important;color:#a7bcbd!important}
   </div>
 </section>
 
+</main>
 <footer>
   <p>جميع الحقوق محفوظة © <span>POWER ZONE</span></p>
   <p>متجر الأدوات الكهربائية ⚡</p>
