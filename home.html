@@ -496,6 +496,85 @@ header.pz .pz-names a[aria-current]{color:#0b1c26!important}
 <div class="pz-line" aria-hidden="true"><i></i></div>
 </header>
 <main id="main">
+<!-- غرفة الإضاءة التفاعلية -->
+<style>
+.lr{padding:0!important;max-width:900px;margin:0 auto!important;background:#0b1216;overflow:hidden}
+.lr svg{display:block;width:100%;height:auto}
+.lr .l{opacity:0;transition:opacity .7s ease}
+.lr .shade{fill:#03070b;opacity:.68;transition:opacity .7s ease}
+.lr.c .l-c,.lr.w .l-w,.lr.a .l-a{opacity:1}
+.lr.c .shade{opacity:.48}.lr.w .shade{opacity:.5}.lr.a .shade{opacity:.46}
+.lr.c.w .shade,.lr.c.a .shade,.lr.w.a .shade{opacity:.28}
+.lr.c.w.a .shade{opacity:.06}
+.lr-panel{padding:14px 16px 20px;text-align:center}
+.lr-panel h1{margin:0 0 12px;font-size:24px;color:#e2eeeb!important}
+.lr-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lr-btns button{min-height:44px;padding:8px 16px;border-radius:30px;border:1px solid #2b4a52;background:#17323a!important;color:#a6e3cf!important;font:inherit;font-size:14px;cursor:pointer}
+.lr-btns button[aria-pressed="true"]{background:#ffe3b0!important;border-color:#ffe3b0;color:#1b1206!important;font-weight:700}
+.lr-shop{display:inline-block;margin-top:14px;color:#7fcfb4;text-decoration:none;font-weight:700}
+@media(prefers-reduced-motion:reduce){.lr .l,.lr .shade{transition:none}}
+</style>
+<section class="lr" id="lightRoom" aria-label="جرّب الإضاءة">
+  <svg viewBox="0 0 390 310" aria-hidden="true">
+    <defs>
+      <linearGradient id="lrDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd99a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="lrUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd99a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></linearGradient>
+      <radialGradient id="lrGlow"><stop offset="0" stop-color="#ffc56b" stop-opacity=".75"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="390" height="250" fill="#b49a80"/>
+    <rect y="250" width="390" height="60" fill="#6d4d38"/>
+    <rect width="390" height="34" fill="#8f7a66"/>
+    <rect x="140" y="70" width="116" height="150" fill="#2f1f15"/><rect x="146" y="70" width="6" height="150" fill="#5b3b27"/><rect x="158" y="70" width="6" height="150" fill="#5b3b27"/><rect x="170" y="70" width="6" height="150" fill="#5b3b27"/><rect x="182" y="70" width="6" height="150" fill="#5b3b27"/><rect x="194" y="70" width="6" height="150" fill="#5b3b27"/><rect x="206" y="70" width="6" height="150" fill="#5b3b27"/><rect x="218" y="70" width="6" height="150" fill="#5b3b27"/><rect x="230" y="70" width="6" height="150" fill="#5b3b27"/><rect x="242" y="70" width="6" height="150" fill="#5b3b27"/>
+    <rect x="70" y="190" width="250" height="52" rx="14" fill="#d9ccbb"/>
+    <rect x="58" y="212" width="274" height="48" rx="14" fill="#e8ddcd"/>
+    <path d="M195 214v40" stroke="#c3b29d" stroke-width="2"/>
+    <ellipse cx="195" cy="282" rx="72" ry="15" fill="#3d2b20"/>
+    <path d="M356 250l6-40h18l6 40z" fill="#33261d"/>
+    <g fill="#3f6b4f"><circle cx="371" cy="186" r="20"/><circle cx="360" cy="160" r="14"/><circle cx="377" cy="145" r="12"/></g>
+    <rect class="shade" width="390" height="310"/>
+    <g class="l l-c"><rect x="0" y="34" width="390" height="44" fill="url(#lrDown)"/><rect y="32" width="390" height="4" fill="#fff3d6"/></g>
+    <g class="l l-w">
+      <path d="M108 122L82 66h52z M288 122L262 66h52z" fill="url(#lrUp)"/>
+      <path d="M108 140L82 200h52z M288 140L262 200h52z" fill="url(#lrDown)"/>
+      <rect x="102" y="122" width="12" height="18" rx="2" fill="#1a1a1a"/><rect x="282" y="122" width="12" height="18" rx="2" fill="#1a1a1a"/>
+    </g>
+    <g class="l l-a">
+      <ellipse cx="195" cy="258" rx="180" ry="34" fill="url(#lrGlow)"/>
+      <circle cx="30" cy="196" r="62" fill="url(#lrGlow)"/>
+      <path d="M30 206v52" stroke="#222" stroke-width="3"/><path d="M14 208l7-28h18l7 28z" fill="#ffe8bd"/>
+    </g>
+  </svg>
+  <div class="lr-panel">
+    <h1>نوّر مكانك مع POWER ZONE</h1>
+    <div class="lr-btns">
+      <button type="button" data-light="c" aria-pressed="false">إضاءة السقف المخفية</button>
+      <button type="button" data-light="w" aria-pressed="false">أبليكات الحائط</button>
+      <button type="button" data-light="a" aria-pressed="false">الإضاءة الهادية</button>
+      <button type="button" data-light="all" aria-pressed="false">💡 نوّر الكل</button>
+    </div>
+    <a class="lr-shop" href="lighting.html">تسوّق الإضاءة ←</a>
+  </div>
+</section>
+<script>
+(function(){
+  var room=document.getElementById('lightRoom'),btns=room.querySelectorAll('[data-light]');
+  function sync(){
+    var all=['c','w','a'].every(function(k){return room.classList.contains(k)});
+    btns.forEach(function(b){
+      var k=b.dataset.light;
+      b.setAttribute('aria-pressed',k==='all'?all:room.classList.contains(k));
+      if(k==='all')b.textContent=all?'طفّي الكل':'💡 نوّر الكل';
+    });
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.light;
+    if(k==='all'){var on=b.getAttribute('aria-pressed')!=='true';['c','w','a'].forEach(function(x){room.classList.toggle(x,on)});}
+    else room.classList.toggle(k);
+    sync();
+  });});
+})();
+</script>
+
 
 <section id="test-product" style="padding:28px 5%;text-align:center">
   <h2 class="section-title">منتج متاح للتجربة</h2>
