@@ -508,13 +508,10 @@ header.pz .pz-names a[aria-current]{color:#0b1c26!important}
 .lr.c.w.a .shade{opacity:.06}
 .lr-panel{padding:14px 16px 20px;text-align:center}
 .lr-panel h1{margin:0 0 12px;font-size:24px;color:#e2eeeb!important}
-.lr-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.lr-btns button{min-height:44px;padding:8px 16px;border-radius:30px;border:1px solid #2b4a52;background:#17323a!important;color:#a6e3cf!important;font:inherit;font-size:14px;cursor:pointer}
-.lr-btns button[aria-pressed="true"]{background:#ffe3b0!important;border-color:#ffe3b0;color:#1b1206!important;font-weight:700}
 .lr-shop{display:inline-block;margin-top:14px;color:#7fcfb4;text-decoration:none;font-weight:700}
 @media(prefers-reduced-motion:reduce){.lr .l,.lr .shade{transition:none}}
 </style>
-<section class="lr" id="lightRoom" aria-label="جرّب الإضاءة">
+<section class="lr" id="lightRoom" aria-label="إضاءة POWER ZONE">
   <svg viewBox="0 0 390 310" aria-hidden="true">
     <defs>
       <linearGradient id="lrDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd99a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></linearGradient>
@@ -546,32 +543,13 @@ header.pz .pz-names a[aria-current]{color:#0b1c26!important}
   </svg>
   <div class="lr-panel">
     <h1>نوّر مكانك مع POWER ZONE</h1>
-    <div class="lr-btns">
-      <button type="button" data-light="c" aria-pressed="false">إضاءة السقف المخفية</button>
-      <button type="button" data-light="w" aria-pressed="false">أبليكات الحائط</button>
-      <button type="button" data-light="a" aria-pressed="false">الإضاءة الهادية</button>
-      <button type="button" data-light="all" aria-pressed="false">💡 نوّر الكل</button>
-    </div>
     <a class="lr-shop" href="lighting.html">تسوّق الإضاءة ←</a>
   </div>
 </section>
 <script>
 (function(){
-  var room=document.getElementById('lightRoom'),btns=room.querySelectorAll('[data-light]');
-  function sync(){
-    var all=['c','w','a'].every(function(k){return room.classList.contains(k)});
-    btns.forEach(function(b){
-      var k=b.dataset.light;
-      b.setAttribute('aria-pressed',k==='all'?all:room.classList.contains(k));
-      if(k==='all')b.textContent=all?'طفّي الكل':'💡 نوّر الكل';
-    });
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){
-    var k=b.dataset.light;
-    if(k==='all'){var on=b.getAttribute('aria-pressed')!=='true';['c','w','a'].forEach(function(x){room.classList.toggle(x,on)});}
-    else room.classList.toggle(k);
-    sync();
-  });});
+  var room=document.getElementById('lightRoom');
+  ['c','w','a'].forEach(function(k,i){setTimeout(function(){room.classList.add(k);},700+i*800);});
 })();
 </script>
 
